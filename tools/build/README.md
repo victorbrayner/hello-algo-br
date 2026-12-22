@@ -21,6 +21,14 @@ Para visualizar: `node tools/build/serve.mjs build/en/site 8765`. Evite o `pytho
 | `locales.py` | Textos e frases que variam por idioma |
 | `compare.py` | Compara a saída com a branch `docs` do upstream |
 
+## Verificação de links e publicação
+
+```sh
+python tools/build/linkcheck.py build/pt-br/site
+```
+
+O workflow `.github/workflows/site.yml` gera o site `pt-br`, roda o build em modo estrito e a verificação de links. Ele só publica no Netlify se existirem os segredos `NETLIFY_AUTH_TOKEN` e `NETLIFY_SITE_ID`: prévia em cada PR, produção apenas por execução manual na `main`. A variável de repositório `SITE_URL` define o endereço público.
+
 ## Conferência com o upstream
 
 O gabarito usado foi a branch `docs` (`9a1d12f71`), que corresponde ao commit `964d32b6e` do `main`:

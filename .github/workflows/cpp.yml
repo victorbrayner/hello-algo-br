@@ -13,9 +13,11 @@ on:
       - "en/codes/cpp/**/*.cpp"
       - "ja/codes/cpp/**/*.cpp"
       - "ko/codes/cpp/**/*.cpp"
+      - "pt-br/codes/cpp/**/*.cpp"
       - "en/codes/cpp/**/*.hpp"
       - "ja/codes/cpp/**/*.hpp"
       - "ko/codes/cpp/**/*.hpp"
+      - "pt-br/codes/cpp/**/*.hpp"
   pull_request:
     branches: ["main"]
     paths:
@@ -25,9 +27,11 @@ on:
       - "en/codes/cpp/**/*.cpp"
       - "ja/codes/cpp/**/*.cpp"
       - "ko/codes/cpp/**/*.cpp"
+      - "pt-br/codes/cpp/**/*.cpp"
       - "en/codes/cpp/**/*.hpp"
       - "ja/codes/cpp/**/*.hpp"
       - "ko/codes/cpp/**/*.hpp"
+      - "pt-br/codes/cpp/**/*.hpp"
   workflow_dispatch:
 
 jobs:
@@ -48,7 +52,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         build_type: [Release]
         c_compiler: [gcc, clang, cl]
-        code-dir: ["codes/cpp", "en/codes/cpp", "ja/codes/cpp", "ko/codes/cpp"]
+        code-dir: ["codes/cpp", "en/codes/cpp", "ja/codes/cpp", "ko/codes/cpp", "pt-br/codes/cpp"]
         include:
           - os: windows-latest
             c_compiler: cl

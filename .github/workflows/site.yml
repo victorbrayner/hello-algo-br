@@ -1,0 +1,56 @@
+name: Site (pt-br)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/site.yml"
+      - "pt-br/**"
+      - "docs/**"
+      - "en/mkdocs.yml"
+      - "mkdocs.yml"
+      - "overrides/**"
+      - "tools/build/**"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/site.yml"
+      - "pt-br/**"
+      - "docs/**"
+      - "en/mkdocs.yml"
+      - "mkdocs.yml"
+      - "overrides/**"
+      - "tools/build/**"
+  workflow_dispatch:
+    inputs:
+      production:
+        description: "Publish to production"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/build/requirements.txt
+      - run: python tools/build/build.py pt-br --site-url "${{ vars.SITE_URL || 'http://localhost:8000/' }}"
+      - run: zensical build -f build/pt-br/mkdocs.yml --clean -s
+      - run: python tools/build/linkcheck.py build/pt-br/site
+
+      # Deploys only when the Netlify secrets exist. Production is manual, on main.
+      - name: Deploy preview
+        if: env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != '' && github.event_name == 'pull_request'
+        run: npx --yes netlify-cli@27.33.0 deploy --no-build --dir build/pt-br/site --site "$NETLIFY_SITE_ID" --alias "pr-${{ github.event.number }}"
+      - name: Deploy production
+        if: env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != '' && github.event_name == 'workflow_dispatch' && inputs.production && github.ref == 'refs/heads/main'
+        run: npx --yes netlify-cli@27.33.0 deploy --no-build --prod --dir build/pt-br/site --site "$NETLIFY_SITE_ID"

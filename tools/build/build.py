@@ -114,7 +114,9 @@ def build_pages(source, lang, out, site_url=None):
     # Each build is a single-language site at the root of its own domain
     config["site_url"] = site_url or "http://localhost:8000/"
     for entry in config["extra"].get("alternate", []):
-        if entry["link"].startswith("/"):
+        if entry["lang"].lower() == config["theme"]["language"].lower():
+            entry["link"] = "/"
+        elif entry["link"].startswith("/"):
             entry["link"] = "https://www.hello-algo.com" + entry["link"]
     add_theme(source, out, config)
     return config

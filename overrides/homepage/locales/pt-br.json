@@ -1,0 +1,237 @@
+{
+  "hero_class": "hero-div hero-div--pt",
+  "labels": {
+    "astronaut": "Introdução aos algoritmos",
+    "chapter_computational_complexity": "Análise de complexidade",
+    "chapter_array_and_linkedlist": "Arrays e listas encadeadas",
+    "chapter_stack_and_queue": "Pilhas e filas",
+    "chapter_hashing": "Tabelas hash",
+    "chapter_tree": "Árvores",
+    "chapter_heap": "Heaps",
+    "chapter_graph": "Grafos",
+    "chapter_searching": "Busca",
+    "chapter_sorting": "Ordenação",
+    "chapter_divide_and_conquer": "Divisão e conquista",
+    "chapter_backtracking": "Backtracking",
+    "chapter_dynamic_programming": "Programação dinâmica",
+    "chapter_greedy": "Estratégia gulosa"
+  },
+  "label_styles": {
+    "astronaut": "left: 52.244%; top: 20.919%;",
+    "chapter_computational_complexity": "left: 39.244%; top: 33.919%;",
+    "chapter_array_and_linkedlist": "left: 90.897%; top: 76.259%;",
+    "chapter_stack_and_queue": "left: 77.571%; top: 91.25%;",
+    "chapter_hashing": "left: 68.862%; top: 46.292%;",
+    "chapter_tree": "left: 96.159%; top: 44.8%;",
+    "chapter_heap": "left: 88.103%; top: 15.422%;",
+    "chapter_graph": "left: 71.195%; top: 6.503%;",
+    "chapter_searching": "left: 14.556%; top: 20.876%;",
+    "chapter_sorting": "left: 28.805%; top: 53.808%;",
+    "chapter_divide_and_conquer": "left: 31.42%; top: 8.679%;",
+    "chapter_backtracking": "left: 4.742%; top: 50.113%;",
+    "chapter_dynamic_programming": "left: 8.561%; top: 75.351%;",
+    "chapter_greedy": "left: 21.619%; top: 86.85%;"
+  },
+  "greeting": "Olá, algoritmos!",
+  "tagline": "Aprenda estruturas de dados e algoritmos com diagramas animados e código que você executa com um clique",
+  "start_label": "Começar a ler",
+  "start_href": "chapter_hello_algo/",
+  "reading": [
+    {
+      "asset": "en_web_mac_iphone",
+      "href": "chapter_hello_algo/",
+      "alt": "Leitura on-line no computador e no celular",
+      "label": "Ler on-line",
+      "image_style": "height: 66.31%;",
+      "spacers": [
+        "height: 4.34%;",
+        "height: 4.34%;"
+      ]
+    },
+    {
+      "asset": "en_pdf_ipad",
+      "href": "https://github.com/krahets/hello-algo/releases",
+      "alt": "Leitura de um PDF no tablet",
+      "label": "Baixar PDF/EPUB (em inglês)",
+      "image_style": "height: 75%;",
+      "spacers": []
+    }
+  ],
+  "reading_description": "Domine estruturas de dados e algoritmos com 500 diagramas animados, código em 14 linguagens de programação e 3.000 perguntas e respostas da comunidade.",
+  "endorsement_title": "Depoimentos",
+  "endorsements": [
+    [
+      "“Uma introdução acessível a estruturas de dados e algoritmos, que leva o leitor a pensar e a praticar. Recomendo muito a quem está começando.”",
+      "— Junhui Deng, professor de ciência da computação na Universidade Tsinghua"
+    ],
+    [
+      "“Se eu tivesse o Hello Algorithms quando estudei estruturas de dados e algoritmos, provavelmente teria sido dez vezes mais fácil!”",
+      "— Mu Li, cientista principal sênior da Amazon"
+    ]
+  ],
+  "features": [
+    {
+      "title": "Diagramas animados",
+      "description": "Explicações claras facilitam o seu começo.",
+      "quotes": [
+        "\"Uma imagem vale mais que mil palavras.\""
+      ],
+      "video": "en_animation",
+      "video_label": "Exemplo de diagrama animado"
+    },
+    {
+      "title": "Código com um clique",
+      "description": "Acompanhe a execução passo a passo em mais de dez linguagens de programação.",
+      "quotes": [
+        "\"Falar é fácil. Mostre-me o código.\""
+      ],
+      "video": "en_running_code",
+      "video_label": "Exemplo de código em execução"
+    },
+    {
+      "title": "Aprenda em conjunto",
+      "description": "Tire dúvidas e participe das discussões para aprender com outros leitores.",
+      "quotes": [
+        "\"Quem ensina aprende.\""
+      ],
+      "video": "en_comment",
+      "video_label": "Exemplo de discussão entre leitores"
+    }
+  ],
+  "people": [
+    {
+      "title": "Autor",
+      "description": null,
+      "profiles": [
+        {
+          "href": "https://github.com/krahets",
+          "class": "profile-cell",
+          "asset": "avatar_yudongjin",
+          "alt": "Autor: yudongjin",
+          "name": "Yudong Jin (@krahets)",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "title": "Revisores de código",
+      "description": "Estes desenvolvedores ajudaram a escrever o código do livro em várias linguagens de programação. Obrigado pelo tempo e pelas contribuições!",
+      "profiles": [
+        {
+          "href": "https://github.com/coderonion",
+          "class": "profile-cell",
+          "asset": "avatar_coderonion",
+          "alt": "Revisor de código: coderonion",
+          "name": "coderonion",
+          "detail": "Zig, Rust"
+        },
+        {
+          "href": "https://github.com/curtishd",
+          "class": "profile-cell",
+          "asset": "avatar_curtishd",
+          "alt": "Revisor de código: curtishd",
+          "name": "curtishd",
+          "detail": "Kotlin"
+        },
+        {
+          "href": "https://github.com/Gonglja",
+          "class": "profile-cell",
+          "asset": "avatar_Gonglja",
+          "alt": "Revisor de código: Gonglja",
+          "name": "Gonglja",
+          "detail": "C, C++"
+        },
+        {
+          "href": "https://github.com/gvenusleo",
+          "class": "profile-cell",
+          "asset": "avatar_gvenusleo",
+          "alt": "Revisor de código: gvenusleo",
+          "name": "gvenusleo",
+          "detail": "Dart"
+        },
+        {
+          "href": "https://github.com/hpstory",
+          "class": "profile-cell",
+          "asset": "avatar_hpstory",
+          "alt": "Revisor de código: hpstory",
+          "name": "hpstory",
+          "detail": "C#"
+        },
+        {
+          "href": "https://github.com/justin-tse",
+          "class": "profile-cell",
+          "asset": "avatar_justin-tse",
+          "alt": "Revisor de código: justin-tse",
+          "name": "justin-tse",
+          "detail": "JS, TS"
+        },
+        {
+          "href": "https://github.com/khoaxuantu",
+          "class": "profile-cell",
+          "asset": "avatar_khoaxuantu",
+          "alt": "Revisor de código: khoaxuantu",
+          "name": "khoaxuantu",
+          "detail": "Ruby"
+        },
+        {
+          "href": "https://github.com/krahets",
+          "class": "profile-cell",
+          "asset": "avatar_krahets",
+          "alt": "Revisor de código: krahets",
+          "name": "krahets",
+          "detail": "Python, Java"
+        },
+        {
+          "href": "https://github.com/night-cruise",
+          "class": "profile-cell",
+          "asset": "avatar_night-cruise",
+          "alt": "Revisor de código: night-cruise",
+          "name": "night-cruise",
+          "detail": "Rust"
+        },
+        {
+          "href": "https://github.com/nuomi1",
+          "class": "profile-cell",
+          "asset": "avatar_nuomi1",
+          "alt": "Revisor de código: nuomi1",
+          "name": "nuomi1",
+          "detail": "Swift"
+        },
+        {
+          "href": "https://github.com/Reanon",
+          "class": "profile-cell",
+          "asset": "avatar_Reanon",
+          "alt": "Revisor de código: Reanon",
+          "name": "Reanon",
+          "detail": "Go, C"
+        },
+        {
+          "href": "https://github.com/rongyi",
+          "class": "profile-cell",
+          "asset": "avatar_rongyi",
+          "alt": "Revisor de código: rongyi",
+          "name": "rongyi",
+          "detail": "Rust"
+        }
+      ]
+    },
+    {
+      "title": "Colaboradores",
+      "description": "Mais de 200 pessoas da comunidade de código aberto continuam melhorando o livro original. Obrigado pelo tempo e pelo esforço!",
+      "profiles": [],
+      "banner": {
+        "href": "https://github.com/krahets/hello-algo/graphs/contributors",
+        "url": "https://contrib.rocks/image?repo=krahets/hello-algo&max=300&columns=12",
+        "alt": "Colaboradores do livro original",
+        "style": "width: 100%; max-width: 38.5em;"
+      }
+    }
+  ],
+  "reading_notes": [
+    {
+      "style": "margin-top: 1em;",
+      "text": "Esta é uma tradução não oficial, sob a licença CC BY-NC-SA 4.0. Os depoimentos abaixo se referem à obra original."
+    }
+  ],
+  "repo_url": "https://github.com/victorbrayner/hello-algo-br"
+}

@@ -2,6 +2,10 @@
     a full-width scene outside the article, on an always-dark header. -#}
 {% extends "main.html" %}
 
+{% block htmltitle %}
+  <title>{{ config.site_name }}</title>
+{% endblock %}
+
 {% block announce %}{% endblock %}
 
 {% block tabs %}

@@ -39,3 +39,6 @@ LOCALES = {
         ],
     },
 }
+
+# Pages not translated yet keep their English phrases; number those references too
+LOCALES["pt-br"]["references"] += LOCALES["en"]["references"]

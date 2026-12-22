@@ -11,6 +11,7 @@ on:
       - "en/codes/dart/**/*.dart"
       - "ja/codes/dart/**/*.dart"
       - "ko/codes/dart/**/*.dart"
+      - "pt-br/codes/dart/**/*.dart"
   pull_request:
     branches: ["main"]
     paths:
@@ -19,6 +20,7 @@ on:
       - "en/codes/dart/**/*.dart"
       - "ja/codes/dart/**/*.dart"
       - "ko/codes/dart/**/*.dart"
+      - "pt-br/codes/dart/**/*.dart"
   workflow_dispatch:
 
 permissions:
@@ -32,7 +34,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         dart-sdk: [stable]
-        code-dir: ["codes/dart", "en/codes/dart", "ja/codes/dart", "ko/codes/dart"]
+        code-dir: ["codes/dart", "en/codes/dart", "ja/codes/dart", "ko/codes/dart", "pt-br/codes/dart"]
     steps:
       - uses: actions/checkout@v6
       - name: Set up Dart ${{ matrix.dart-sdk }}

@@ -54,6 +54,7 @@
     const labels = lang.startsWith("en") ? ["Pause animation", "Play animation"]
       : lang.startsWith("ja") ? ["アニメーションを一時停止", "アニメーションを再生"]
       : lang.startsWith("ko") ? ["애니메이션 일시 정지", "애니메이션 재생"]
+      : lang.startsWith("pt") ? ["Pausar animação", "Reproduzir animação"]
       : lang.startsWith("ru") ? ["Приостановить анимацию", "Воспроизвести анимацию"]
       : /hant|tw/.test(lang) ? ["暫停動畫", "播放動畫"] : ["暂停动画", "播放动画"];
     const toggle = document.createElement("button");
