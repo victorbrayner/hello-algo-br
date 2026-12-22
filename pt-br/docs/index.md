@@ -1,4 +1,4 @@
-# Hello Algoritmos
+# Hello Algo
 
 Um tutorial de estruturas de dados e algoritmos com diagramas animados e código que você executa com um clique.
 

@@ -1,4 +1,4 @@
-# Hello Algoritmos (português do Brasil)
+# Hello Algo (português do Brasil)
 
 Tradução **não oficial**, em andamento, de [Hello Algorithms](https://github.com/krahets/hello-algo), de Yudong Jin (krahets) e colaboradores. O conteúdo ainda está em inglês; a interface e a página inicial já estão em português.
 

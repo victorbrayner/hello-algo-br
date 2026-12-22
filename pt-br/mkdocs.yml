@@ -2,7 +2,7 @@
 INHERIT: ../mkdocs.yml
 
 # Project information
-site_name: Hello Algoritmos
+site_name: Hello Algo
 site_description: Aprenda estruturas de dados e algoritmos com diagramas animados e código que você executa com um clique.
 # Repository
 repo_name: victorbrayner/hello-algo-br
