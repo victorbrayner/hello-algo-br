@@ -1,0 +1,45 @@
+{#- Landing page layout, matching the one upstream's private build produces:
+    a full-width scene outside the article, on an always-dark header. -#}
+{% extends "main.html" %}
+
+{% block announce %}{% endblock %}
+
+{% block tabs %}
+  {{ page.content }}
+{% endblock %}
+
+{% block container %}{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <style>
+    .md-header--landing :is([data-md-component="palette"], [data-md-component="search"], .md-search__button, label[for="__search"]) { display: none; }
+    .md-main { flex-grow: 0; height: 0; }
+  </style>
+  <script>
+    (() => {
+      const header = document.querySelector(".md-header");
+      header.classList.add("md-header--landing");
+      header.setAttribute("data-md-color-scheme", "slate");
+      header.setAttribute("data-md-color-primary", "black");
+      document.body.setAttribute("data-md-color-scheme", "slate");
+      document.body.setAttribute("data-md-color-primary", "black");
+    })();
+  </script>
+  <script data-home-scene src="{{ 'assets/home/javascripts/starfield.js' | url }}"></script>
+  <script>
+    if (window.Starfield) window.Starfield.setup({
+      starColor: "rgb(186, 228, 224)",
+      canvasColor: getComputedStyle(document.querySelector(".starfield")).backgroundColor,
+      numStars: 700,
+      hueJitter: 120,
+      trailLength: 0.5,
+      baseSpeed: 0.7,
+      maxAcceleration: 2,
+      accelerationRate: 0.05,
+      decelerationRate: 0.05,
+      minSpawnRadius: 80,
+      maxSpawnRadius: 500
+    });
+  </script>
+{% endblock %}
