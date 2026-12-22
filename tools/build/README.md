@@ -27,7 +27,7 @@ Para visualizar: `node tools/build/serve.mjs build/en/site 8765`. Evite o `pytho
 python tools/build/linkcheck.py build/pt-br/site
 ```
 
-O workflow `.github/workflows/site.yml` gera o site `pt-br`, roda o build em modo estrito e a verificação de links. Ele só publica no Netlify se existirem os segredos `NETLIFY_AUTH_TOKEN` e `NETLIFY_SITE_ID`: prévia em cada PR, produção apenas por execução manual na `main`. A variável de repositório `SITE_URL` define o endereço público.
+O Netlify gera e publica o site conforme o `netlify.toml`: prévia em cada PR e produção a cada push na `main`. O endereço público vem da variável `URL`, definida pelo próprio Netlify. O workflow `.github/workflows/site.yml` não publica nada; ele repete o build em modo estrito e a verificação de links no GitHub.
 
 ## Conferência com o upstream
 

@@ -1,0 +1,8 @@
+# Netlify builds and hosts the pt-br edition. See tools/build/README.md.
+[build]
+  # $URL is the site's main address, set by Netlify
+  command = 'pip install -r tools/build/requirements.txt && python tools/build/build.py pt-br --site-url "$URL/" && zensical build -f build/pt-br/mkdocs.yml --clean -s && python tools/build/linkcheck.py build/pt-br/site'
+  publish = "build/pt-br/site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
