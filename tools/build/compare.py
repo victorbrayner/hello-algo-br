@@ -10,6 +10,8 @@ from pathlib import Path
 
 
 def normalize(text):
+    # The "docs" branch has no figure descriptions; upstream adds them to the HTML later
+    text = re.sub(r'^[ \t]*<div class="ha-sr-only figure-description"[^>]*>.*$', "", text, flags=re.M)
     # Upstream wraps cover JPEGs in SVG; this build keeps the JPEG
     text = re.sub(r"(assets/covers/\w+)\.(jpg|svg)", r"\1", text)
     return [line.rstrip() for line in text.split("\n") if line.strip()]

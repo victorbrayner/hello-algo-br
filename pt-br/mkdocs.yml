@@ -85,10 +85,10 @@ nav:
     - 3.4 &nbsp; Codificação de caracteres *: chapter_data_structure/character_encoding.md
     - 3.5 &nbsp; Resumo: chapter_data_structure/summary.md
     - 3.6 &nbsp; Exercícios: chapter_data_structure/exercises.md
-  - Capítulo 4. &nbsp; Arrays e listas encadeadas:
+  - Capítulo 4. &nbsp; Vetores e listas encadeadas:
     # [icon: material/view-list-outline]
     - chapter_array_and_linkedlist/index.md
-    - 4.1 &nbsp; Arrays: chapter_array_and_linkedlist/array.md
+    - 4.1 &nbsp; Vetores: chapter_array_and_linkedlist/array.md
     - 4.2 &nbsp; Listas encadeadas: chapter_array_and_linkedlist/linked_list.md
     - 4.3 &nbsp; Listas: chapter_array_and_linkedlist/list.md
     - 4.4 &nbsp; Memória e cache *: chapter_array_and_linkedlist/ram_and_cache.md
@@ -115,7 +115,7 @@ nav:
     - chapter_tree/index.md
     - 7.1 &nbsp; Árvore binária: chapter_tree/binary_tree.md
     - 7.2 &nbsp; Percurso em árvore binária: chapter_tree/binary_tree_traversal.md
-    - 7.3 &nbsp; Representação de árvores binárias com arrays: chapter_tree/array_representation_of_tree.md
+    - 7.3 &nbsp; Representação de árvores binárias com vetores: chapter_tree/array_representation_of_tree.md
     - 7.4 &nbsp; Árvore binária de busca: chapter_tree/binary_search_tree.md
     - 7.5 &nbsp; Árvores AVL *: chapter_tree/avl_tree.md
     - 7.6 &nbsp; Resumo: chapter_tree/summary.md
@@ -151,12 +151,12 @@ nav:
     - chapter_sorting/index.md
     - 11.1 &nbsp; Algoritmos de ordenação: chapter_sorting/sorting_algorithm.md
     - 11.2 &nbsp; Ordenação por seleção: chapter_sorting/selection_sort.md
-    - 11.3 &nbsp; Ordenação por bolha: chapter_sorting/bubble_sort.md
+    - 11.3 &nbsp; Bubble sort: chapter_sorting/bubble_sort.md
     - 11.4 &nbsp; Ordenação por inserção: chapter_sorting/insertion_sort.md
     - 11.5 &nbsp; Quicksort: chapter_sorting/quick_sort.md
     - 11.6 &nbsp; Merge sort: chapter_sorting/merge_sort.md
-    - 11.7 &nbsp; Heap sort: chapter_sorting/heap_sort.md
-    - 11.8 &nbsp; Ordenação por baldes: chapter_sorting/bucket_sort.md
+    - 11.7 &nbsp; Heapsort: chapter_sorting/heap_sort.md
+    - 11.8 &nbsp; Bucket sort: chapter_sorting/bucket_sort.md
     - 11.9 &nbsp; Ordenação por contagem: chapter_sorting/counting_sort.md
     - 11.10 &nbsp; Radix sort: chapter_sorting/radix_sort.md
     - 11.11 &nbsp; Resumo: chapter_sorting/summary.md
@@ -167,7 +167,7 @@ nav:
     - 12.1 &nbsp; Algoritmos de divisão e conquista: chapter_divide_and_conquer/divide_and_conquer.md
     - 12.2 &nbsp; Busca por divisão e conquista: chapter_divide_and_conquer/binary_search_recur.md
     - 12.3 &nbsp; Reconstrução de uma árvore binária: chapter_divide_and_conquer/build_binary_tree_problem.md
-    - 12.4 &nbsp; A Torre de Hanói: chapter_divide_and_conquer/hanota_problem.md
+    - 12.4 &nbsp; As Torres de Hanói: chapter_divide_and_conquer/hanota_problem.md
     - 12.5 &nbsp; Resumo: chapter_divide_and_conquer/summary.md
     - 12.6 &nbsp; Exercícios: chapter_divide_and_conquer/exercises.md
   - Capítulo 13. &nbsp; Backtracking:

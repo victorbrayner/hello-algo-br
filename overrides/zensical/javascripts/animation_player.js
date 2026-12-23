@@ -61,7 +61,7 @@
     }
   };
   // Prefer the full locale, then its parents, and finally English.
-  const LOCALE_ALIASES = { "zh-tw": "zh-hant", "zh-hk": "zh-hant", "zh-mo": "zh-hant" };
+  const LOCALE_ALIASES = { "zh-tw": "zh-hant", "zh-hk": "zh-hant", "zh-mo": "zh-hant", "pt": "pt-br" };
   const resolveLabels = (language) => {
     let locale = language.trim().toLowerCase().replaceAll("_", "-");
     while (locale) {
@@ -221,7 +221,17 @@
 
     let announcementTimer = null, announcementOrigin = null;
     let announcementCount = 0, announcementJump = false;
-    const frames = [...tabbedContent.querySelectorAll('ha-svg-figure[data-book-key]')];
+    // The screen-reader description follows the caption of the figure
+    const description = tabbedSet.nextElementSibling?.nextElementSibling;
+    const frames = description?.classList.contains("figure-description")
+      ? [...description.querySelectorAll(":scope > ol > li")] : [];
+    if (frames.length === inputs.length) {
+      frames.forEach((frame, index) => {
+        inputs[index].setAttribute("aria-label", frame.dataset.stepLabel);
+        const image = tabbedContent.children[index]?.querySelector("img.animation-figure");
+        if (image) image.alt = frame.dataset.stepAlt;
+      });
+    }
 
     const state = {
       inputs,

@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from codeblocks import LANGUAGES, Sources
+from figure_descriptions import FigureDescriptions
 
 
 def indent(text, width=4):
@@ -50,6 +51,7 @@ class Edition:
         self.pages, self.children = nav_entries(nav)
         self.counters = {}  # (kind, chapter) -> last number used
         self.icons = dict(zip(self.children, icons))
+        self.descriptions = FigureDescriptions(self.root / "docs")
 
     # ---- PythonTutor ------------------------------------------------------
 
@@ -129,9 +131,24 @@ class Edition:
         self.counters[(kind, chapter)] = self.counters.get((kind, chapter), 0) + 1
         return f"{chapter}-{self.counters[(kind, chapter)]}"
 
-    def number_floats(self, text, chapter):
+    def describe_figure(self, image, text_before, chapter_folder, label):
+        """The screen-reader block for a figure, or None if it has no description."""
+        data = self.descriptions.find(chapter_folder, image)
+        if data is None:
+            return None
+        prose = re.sub(r"^[ \t]*```.*?^[ \t]*```", "", text_before, flags=re.S | re.M)
+        headings = [len(h) for h in re.findall(r"^(#{1,5}) ", prose, re.M)]
+        if headings and headings[-1] > 1:
+            level = headings[-1] + 1
+        else:  # before the first section: the same level as the page's top sections
+            level = self.top_section_level
+        return self.descriptions.block(data, level, label, self.locale)
+
+    def number_floats(self, text, chapter, folder):
         """Caption figures and tables, then point "the figure below" at them."""
         items = []  # (start, end, replacement, kind, label)
+        prose = re.sub(r"^[ \t]*```.*?^[ \t]*```", "", text, flags=re.S | re.M)
+        self.top_section_level = min((len(h) for h in re.findall(r"^(#{2,5}) ", prose, re.M)), default=2)
         tab_group = re.compile(r'(?:^=== "<\d+>"\n(?:(?:    .*)?\n)+)+', re.M)
         image = r"!\[(?P<alt>[^\]\n]*)\]\((?P<src>[^)\s]+)\)(?P<attrs>\{[^}\n]*\})?"
         covered = []
@@ -140,7 +157,7 @@ class Edition:
             if not alt:
                 continue
             body = re.sub(image, self.animation_image, m.group(0)).rstrip("\n")
-            items.append((m.start(), m.end(), body, "figure", alt.group("alt")))
+            items.append((m.start(), m.end(), body, "figure", alt.group("alt"), "", alt.group("src")))
             covered.append((m.start(), m.end()))
         for m in re.finditer(rf"^[ \t]*{image}[ \t]*$", text, re.M):
             if (
@@ -151,12 +168,13 @@ class Edition:
                 continue
             pad = m.group(0)[: len(m.group(0)) - len(m.group(0).lstrip())]
             body = pad + re.sub(image, self.animation_image, m.group(0).strip())
-            items.append((m.start(), m.end(), body, "figure", m.group("alt"), pad))
+            items.append((m.start(), m.end(), body, "figure", m.group("alt"), pad, m.group("src")))
         for m in re.finditer(r"^([ \t]*)<p align=\"center\">\s*\S+ <id>\s*&nbsp;.*$", text, re.M):
             items.append((m.start(), m.end(), m.group(0), "table", None))
 
         items.sort(key=lambda item: item[0])
         output, cursor, labels = [], 0, {"figure": [], "table": []}
+        blocks = {}  # placeholder -> description, inserted after phrases are rewritten
         for item in items:
             start, end, body, kind, alt = item[:5]
             label = self.locale[kind].format(n=self.next_number(kind, chapter))
@@ -170,9 +188,15 @@ class Edition:
                     body += f'\n\n{pad}<div class="center-table" markdown>\n{table.group(1).rstrip()}\n{pad}</div>\n'
                     end = table.end()
             else:
-                pad = item[5] if len(item) > 5 else ""
+                pad, image = item[5], item[6]
+                tabs = item[2].startswith('=== "')
                 body = f'{body}\n\n{pad}<p align="center"> {label} &nbsp; {alt} </p>'
-                if len(item) == 5:
+                description = self.describe_figure(image, text[:start], folder, label)
+                if description:
+                    placeholder = f"<!--figure-description-{len(blocks)}-->"
+                    blocks[placeholder] = description
+                    body += f"\n\n{pad}{placeholder}"
+                if tabs:
                     body += "\n"
             output.append(text[cursor:start])
             output.append(body)
@@ -191,6 +215,8 @@ class Edition:
                 return match.group(0)
 
             result = re.sub(pattern, repoint, result)
+        for placeholder, description in blocks.items():
+            result = result.replace(placeholder, description)
         return result
 
     @staticmethod
@@ -236,7 +262,7 @@ class Edition:
         folder, page = path.split("/")[0], Path(path).stem
 
         text = self.number_headings(text, chapter, section)
-        text = self.number_floats(text, chapter)
+        text = self.number_floats(text, chapter, folder)
         text = re.sub(
             r"^```src\n(.*?)\n```", lambda m: self.expand_src(m.group(1), folder, page), text, flags=re.S | re.M
         )
