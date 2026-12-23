@@ -12,11 +12,11 @@ import (
 )
 
 func TestStack(t *testing.T) {
-	/* Initialize the stack */
-	// In Go, a slice is the recommended choice for a stack
+	/* Inicializar a pilha */
+	// Em Go, recomenda-se usar um slice como pilha
 	var stack []int
 
-	/* Push elements onto the stack */
+	/* Empilhar elementos */
 	stack = append(stack, 1)
 	stack = append(stack, 3)
 	stack = append(stack, 2)
@@ -25,30 +25,30 @@ func TestStack(t *testing.T) {
 	fmt.Print("stack = ")
 	PrintSlice(stack)
 
-	/* Peek at the top element */
+	/* Consultar o elemento do topo */
 	peek := stack[len(stack)-1]
-	fmt.Println("Top element (peek) =", peek)
+	fmt.Println("Elemento do topo (peek) =", peek)
 
-	/* Pop the top element */
+	/* Desempilhar um elemento */
 	pop := stack[len(stack)-1]
 	stack = stack[:len(stack)-1]
-	fmt.Print("Popped element (pop) = ", pop, ", stack after the pop = ")
+	fmt.Print("Elemento desempilhado (pop) = ", pop, ", após desempilhar, stack = ")
 	PrintSlice(stack)
 
-	/* Get the stack size */
+	/* Obter o tamanho da pilha */
 	size := len(stack)
-	fmt.Println("Stack size =", size)
+	fmt.Println("Tamanho da pilha =", size)
 
-	/* Check whether the stack is empty */
+	/* Verificar se a pilha está vazia */
 	isEmpty := len(stack) == 0
-	fmt.Println("Stack is empty =", isEmpty)
+	fmt.Println("A pilha está vazia =", isEmpty)
 }
 
 func TestArrayStack(t *testing.T) {
-	// Initialize the stack
+	// Inicializar a pilha
 	stack := newArrayStack()
 
-	// Push elements onto the stack
+	// Empilhar elementos
 	stack.push(1)
 	stack.push(3)
 	stack.push(2)
@@ -57,28 +57,28 @@ func TestArrayStack(t *testing.T) {
 	fmt.Print("stack = ")
 	PrintSlice(stack.toSlice())
 
-	// Peek at the top element
+	// Consultar o elemento do topo
 	peek := stack.peek()
-	fmt.Println("Top element (peek) =", peek)
+	fmt.Println("Elemento do topo (peek) =", peek)
 
-	// Pop the top element
+	// Desempilhar um elemento
 	pop := stack.pop()
-	fmt.Print("Popped element (pop) = ", pop, ", stack after the pop = ")
+	fmt.Print("Elemento desempilhado (pop) = ", pop, ", após desempilhar, stack = ")
 	PrintSlice(stack.toSlice())
 
-	// Get the stack size
+	// Obter o tamanho da pilha
 	size := stack.size()
-	fmt.Println("Stack size =", size)
+	fmt.Println("Tamanho da pilha =", size)
 
-	// Check whether the stack is empty
+	// Verificar se a pilha está vazia
 	isEmpty := stack.isEmpty()
-	fmt.Println("Stack is empty =", isEmpty)
+	fmt.Println("A pilha está vazia =", isEmpty)
 }
 
 func TestLinkedListStack(t *testing.T) {
-	// Initialize the stack
+	// Inicializar a pilha
 	stack := newLinkedListStack()
-	// Push elements onto the stack
+	// Empilhar elementos
 	stack.push(1)
 	stack.push(3)
 	stack.push(2)
@@ -87,28 +87,28 @@ func TestLinkedListStack(t *testing.T) {
 	fmt.Print("stack = ")
 	PrintList(stack.toList())
 
-	// Peek at the top element
+	// Consultar o elemento do topo
 	peek := stack.peek()
-	fmt.Println("Top element (peek) =", peek)
+	fmt.Println("Elemento do topo (peek) =", peek)
 
-	// Pop the top element
+	// Desempilhar um elemento
 	pop := stack.pop()
-	fmt.Print("Popped element (pop) = ", pop, ", stack after the pop = ")
+	fmt.Print("Elemento desempilhado (pop) = ", pop, ", após desempilhar, stack = ")
 	PrintList(stack.toList())
 
-	// Get the stack size
+	// Obter o tamanho da pilha
 	size := stack.size()
-	fmt.Println("Stack size =", size)
+	fmt.Println("Tamanho da pilha =", size)
 
-	// Check whether the stack is empty
+	// Verificar se a pilha está vazia
 	isEmpty := stack.isEmpty()
-	fmt.Println("Stack is empty =", isEmpty)
+	fmt.Println("A pilha está vazia =", isEmpty)
 }
 
-// BenchmarkArrayStack took 8 ns/op on a Mac with an M1 Pro
+// BenchmarkArrayStack levou 8 ns/op em um Mac com M1 Pro
 func BenchmarkArrayStack(b *testing.B) {
 	stack := newArrayStack()
-	// Use b.N as the iteration count
+	// Usar b.N como número de iterações
 	for i := 0; i < b.N; i++ {
 		stack.push(777)
 	}
@@ -117,10 +117,10 @@ func BenchmarkArrayStack(b *testing.B) {
 	}
 }
 
-// BenchmarkLinkedListStack took 65.02 ns/op on a Mac with an M1 Pro
+// BenchmarkLinkedListStack levou 65.02 ns/op em um Mac com M1 Pro
 func BenchmarkLinkedListStack(b *testing.B) {
 	stack := newLinkedListStack()
-	// Use b.N as the iteration count
+	// Usar b.N como número de iterações
 	for i := 0; i < b.N; i++ {
 		stack.push(777)
 	}

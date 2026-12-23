@@ -6,50 +6,50 @@
 
 package chapter_stack_and_queue
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 class ArrayStack {
-    // Initialize the list (a dynamic array)
+    // Inicializar a lista (vetor dinâmico)
     private val stack = mutableListOf<Int>()
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     fun size(): Int {
         return stack.size
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     fun push(num: Int) {
         stack.add(num)
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     fun pop(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return stack.removeAt(size() - 1)
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     fun peek(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return stack[size() - 1]
     }
 
-    /* Return the list elements as an array */
+    /* Retornar os elementos da lista em um vetor */
     fun toArray(): Array<Any> {
         return stack.toTypedArray()
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     val stack = ArrayStack()
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     stack.push(1)
     stack.push(3)
     stack.push(2)
@@ -57,19 +57,19 @@ fun main() {
     stack.push(4)
     println("stack = ${stack.toArray().contentToString()}")
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     val peek = stack.peek()
-    println("Top element (peek) = $peek")
+    println("Elemento do topo (peek) = $peek")
 
-    /* Pop the top element */
+    /* Desempilhar um elemento */
     val pop = stack.pop()
-    println("Popped element (pop) = $pop, stack after the pop = ${stack.toArray().contentToString()}")
+    println("Elemento desempilhado (pop) = $pop, após desempilhar, stack = ${stack.toArray().contentToString()}")
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     val size = stack.size()
-    println("Stack size = $size")
+    println("Tamanho da pilha = $size")
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     val isEmpty = stack.isEmpty()
-    println("Stack is empty = $isEmpty")
+    println("A pilha está vazia = $isEmpty")
 }

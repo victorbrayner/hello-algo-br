@@ -4,15 +4,15 @@
 
 package chapter_stack_and_queue
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 type arrayQueue struct {
-	nums        []int // Array that stores the queue elements
-	front       int   // Index of the front element
-	queSize     int   // Queue size
-	queCapacity int   // Queue capacity (the maximum number of elements it can hold)
+	nums        []int // Vetor que armazena os elementos da fila
+	front       int   // Índice do elemento do início da fila
+	queSize     int   // Tamanho da fila
+	queCapacity int   // Capacidade da fila (número máximo de elementos)
 }
 
-/* Initialize the queue */
+/* Inicializar a fila */
 func newArrayQueue(queCapacity int) *arrayQueue {
 	return &arrayQueue{
 		nums:        make([]int, queCapacity),
@@ -22,44 +22,44 @@ func newArrayQueue(queCapacity int) *arrayQueue {
 	}
 }
 
-/* Get the queue size */
+/* Obter o tamanho da fila */
 func (q *arrayQueue) size() int {
 	return q.queSize
 }
 
-/* Check whether the queue is empty */
+/* Verificar se a fila está vazia */
 func (q *arrayQueue) isEmpty() bool {
 	return q.queSize == 0
 }
 
-/* Enqueue an element */
+/* Enfileirar um elemento */
 func (q *arrayQueue) push(num int) {
-	// The queue is full when queSize == queCapacity
+	// A fila está cheia quando queSize == queCapacity
 	if q.queSize == q.queCapacity {
 		return
 	}
-	// Compute the index one slot past the rear element
-	// Use the remainder to wrap rear back to the start of the array
+	// Calcular o índice da posição logo após o último elemento da fila
+	// Com o resto da divisão, rear volta ao começo do vetor se passar do final
 	rear := (q.front + q.queSize) % q.queCapacity
-	// Add num at the rear
+	// Adicionar num ao fim da fila
 	q.nums[rear] = num
 	q.queSize++
 }
 
-/* Remove and return the front element */
+/* Desenfileirar do início */
 func (q *arrayQueue) pop() any {
 	num := q.peek()
 	if num == nil {
 		return nil
 	}
 
-	// Advance the front index by one, wrapping to the start if it passes the end
+	// Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
 	q.front = (q.front + 1) % q.queCapacity
 	q.queSize--
 	return num
 }
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 func (q *arrayQueue) peek() any {
 	if q.isEmpty() {
 		return nil
@@ -67,7 +67,7 @@ func (q *arrayQueue) peek() any {
 	return q.nums[q.front]
 }
 
-/* Return a slice for printing */
+/* Retornar um slice para impressão */
 func (q *arrayQueue) toSlice() []int {
 	rear := (q.front + q.queSize)
 	if rear >= q.queCapacity {

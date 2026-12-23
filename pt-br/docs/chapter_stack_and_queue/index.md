@@ -1,9 +1,9 @@
-# Stacks and queues
+# Pilhas e filas
 
-![Stacks and queues](../assets/covers/chapter_stack_and_queue.jpg)
+![Pilhas e filas](../assets/covers/chapter_stack_and_queue.jpg)
 
 !!! abstract
 
-    Picture cats piled on top of one another for a stack, and cats standing in line for a queue.
+    Uma pilha é como gatos empilhados uns sobre os outros; uma fila é como gatos esperando em fila.
     
-    A stack follows the last-in, first-out rule, and a queue follows the first-in, first-out rule.
+    Na pilha, o último a entrar é o primeiro a sair. Na fila, o primeiro a entrar é o primeiro a sair.

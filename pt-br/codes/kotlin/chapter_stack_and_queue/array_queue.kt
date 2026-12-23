@@ -6,59 +6,59 @@
 
 package chapter_stack_and_queue
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 class ArrayQueue(capacity: Int) {
-    private val nums: IntArray = IntArray(capacity) // Array that stores the queue elements
-    private var front: Int = 0 // Index of the front element
-    private var queSize: Int = 0 // Queue size
+    private val nums: IntArray = IntArray(capacity) // Vetor que armazena os elementos da fila
+    private var front: Int = 0 // Índice do elemento do início da fila
+    private var queSize: Int = 0 // Tamanho da fila
 
-    /* Get the queue capacity */
+    /* Obter a capacidade da fila */
     fun capacity(): Int {
         return nums.size
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     fun size(): Int {
         return queSize
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     fun isEmpty(): Boolean {
         return queSize == 0
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     fun push(num: Int) {
         if (queSize == capacity()) {
-            println("Queue is full")
+            println("A fila está cheia")
             return
         }
-        // Compute the index one slot past the rear element
-        // Use the remainder to wrap rear back to the start of the array
+        // Calcular o índice da posição logo após o último elemento da fila
+        // Com o resto da divisão, rear volta ao começo do vetor se passar do final
         val rear = (front + queSize) % capacity()
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num
         queSize++
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     fun pop(): Int {
         val num = peek()
-        // Advance the front index by one, wrapping to the start if it passes the end
+        // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
         front = (front + 1) % capacity()
         queSize--
         return num
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     fun peek(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return nums[front]
     }
 
-    /* Return the queue elements as an array */
+    /* Retornar os elementos da fila em um vetor */
     fun toArray(): IntArray {
-        // Copy only the elements currently in the queue
+        // Copiar apenas os elementos que estão na fila
         val res = IntArray(queSize)
         var i = 0
         var j = front
@@ -71,13 +71,13 @@ class ArrayQueue(capacity: Int) {
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     val capacity = 10
     val queue = ArrayQueue(capacity)
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     queue.push(1)
     queue.push(3)
     queue.push(2)
@@ -85,26 +85,26 @@ fun main() {
     queue.push(4)
     println("queue = ${queue.toArray().contentToString()}")
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     val peek = queue.peek()
-    println("Front element (peek) = $peek")
+    println("Elemento do início (peek) = $peek")
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     val pop = queue.pop()
-    println("Dequeued element (pop) = ${pop}, queue after removal = ${queue.toArray().contentToString()}")
+    println("Elemento desenfileirado (pop) = ${pop}, após desenfileirar, queue = ${queue.toArray().contentToString()}")
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     val size = queue.size()
-    println("Queue size = $size")
+    println("Tamanho da fila = $size")
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     val isEmpty = queue.isEmpty()
-    println("Queue is empty = $isEmpty")
+    println("A fila está vazia = $isEmpty")
 
-    /* Test the circular array */
+    /* Testar o vetor circular */
     for (i in 0..9) {
         queue.push(i)
         queue.pop()
-        println("After enqueue/dequeue round $i, queue = ${queue.toArray().contentToString()}")
+        println("Após a rodada de enfileirar e desenfileirar nº $i, queue = ${queue.toArray().contentToString()}")
     }
 }

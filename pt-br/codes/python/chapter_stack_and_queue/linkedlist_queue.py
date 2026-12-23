@@ -12,52 +12,52 @@ from modules import ListNode
 
 
 class LinkedListQueue:
-    """Queue backed by a linked list."""
+    """Fila implementada com lista encadeada."""
 
     def __init__(self):
-        """Initialize the queue."""
-        self._front: ListNode | None = None  # Head node (_front)
-        self._rear: ListNode | None = None  # Tail node (_rear)
+        """Inicializar a fila."""
+        self._front: ListNode | None = None  # Nó cabeça (_front)
+        self._rear: ListNode | None = None  # Nó cauda (_rear)
         self._size: int = 0
 
     def size(self) -> int:
-        """Get the queue size."""
+        """Obter o tamanho da fila."""
         return self._size
 
     def is_empty(self) -> bool:
-        """Check whether the queue is empty."""
+        """Verificar se a fila está vazia."""
         return self._size == 0
 
     def push(self, num: int):
-        """Enqueue an element."""
-        # Add a node containing num after the tail
+        """Enfileirar um elemento."""
+        # Adicionar um nó com num depois do nó cauda
         node = ListNode(num)
-        # If the queue is empty, point both the head and tail at the new node
+        # Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
         if self._front is None:
             self._front = node
             self._rear = node
-        # If the queue has elements, link the new node after the tail
+        # Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
         else:
             self._rear.next = node
             self._rear = node
         self._size += 1
 
     def pop(self) -> int:
-        """Remove and return the front element."""
+        """Desenfileirar do início."""
         num = self.peek()
-        # Remove the head node
+        # Remover o nó cabeça
         self._front = self._front.next
         self._size -= 1
         return num
 
     def peek(self) -> int:
-        """Peek at the front element."""
+        """Consultar o elemento do início."""
         if self.is_empty():
-            raise IndexError("Queue is empty")
+            raise IndexError("A fila está vazia")
         return self._front.val
 
     def to_list(self) -> list[int]:
-        """Convert to a list for printing."""
+        """Converter em lista para impressão."""
         queue = []
         temp = self._front
         while temp:
@@ -66,12 +66,12 @@ class LinkedListQueue:
         return queue
 
 
-"""Driver Code"""
+"""Código de teste"""
 if __name__ == "__main__":
-    # Initialize the queue
+    # Inicializar a fila
     queue = LinkedListQueue()
 
-    # Enqueue elements
+    # Enfileirar elementos
     queue.push(1)
     queue.push(3)
     queue.push(2)
@@ -79,19 +79,19 @@ if __name__ == "__main__":
     queue.push(4)
     print("queue =", queue.to_list())
 
-    # Peek at the front element
+    # Consultar o elemento do início
     peek: int = queue.peek()
-    print("Front element (front) =", peek)
+    print("Elemento do início (front) =", peek)
 
-    # Dequeue an element
+    # Desenfileirar um elemento
     pop_front: int = queue.pop()
-    print("Dequeued element (pop) =", pop_front)
-    print("After removal, queue =", queue.to_list())
+    print("Elemento desenfileirado (pop) =", pop_front)
+    print("Após desenfileirar, queue =", queue.to_list())
 
-    # Get the queue size
+    # Obter o tamanho da fila
     size: int = queue.size()
-    print("Queue size =", size)
+    print("Tamanho da fila =", size)
 
-    # Check whether the queue is empty
+    # Verificar se a fila está vazia
     is_empty: bool = queue.is_empty()
-    print("Queue is empty =", is_empty)
+    print("A fila está vazia =", is_empty)

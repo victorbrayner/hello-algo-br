@@ -8,25 +8,25 @@ import (
 	"container/list"
 )
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 type linkedListStack struct {
-	// Use the standard list package to implement the stack
+	// Usar o pacote padrão list para implementar a pilha
 	data *list.List
 }
 
-/* Initialize the stack */
+/* Inicializar a pilha */
 func newLinkedListStack() *linkedListStack {
 	return &linkedListStack{
 		data: list.New(),
 	}
 }
 
-/* Push an element onto the stack */
+/* Empilhar um elemento */
 func (s *linkedListStack) push(value int) {
 	s.data.PushBack(value)
 }
 
-/* Remove and return the top element */
+/* Desempilhar o elemento do topo */
 func (s *linkedListStack) pop() any {
 	if s.isEmpty() {
 		return nil
@@ -36,7 +36,7 @@ func (s *linkedListStack) pop() any {
 	return e.Value
 }
 
-/* Peek at the top element */
+/* Consultar o elemento do topo */
 func (s *linkedListStack) peek() any {
 	if s.isEmpty() {
 		return nil
@@ -45,17 +45,17 @@ func (s *linkedListStack) peek() any {
 	return e.Value
 }
 
-/* Get the stack size */
+/* Obter o tamanho da pilha */
 func (s *linkedListStack) size() int {
 	return s.data.Len()
 }
 
-/* Check whether the stack is empty */
+/* Verificar se a pilha está vazia */
 func (s *linkedListStack) isEmpty() bool {
 	return s.data.Len() == 0
 }
 
-/* Return the list for printing */
+/* Retornar a lista para impressão */
 func (s *linkedListStack) toList() *list.List {
 	return s.data
 }

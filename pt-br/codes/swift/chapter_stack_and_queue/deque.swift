@@ -6,13 +6,13 @@
 
 @main
 enum Deque {
-    /* Driver code */
+    /* Código de teste */
     static func main() {
-        /* Initialize the deque */
-        // Swift has no built-in deque class, so use an Array as a deque
+        /* Inicializar a fila dupla */
+        // Swift não tem classe de fila dupla nativa; usar Array como fila dupla
         var deque: [Int] = []
 
-        /* Add elements to the deque */
+        /* Enfileirar elementos */
         deque.append(2)
         deque.append(5)
         deque.append(4)
@@ -20,25 +20,25 @@ enum Deque {
         deque.insert(1, at: 0)
         print("deque = \(deque)")
 
-        /* Peek at the front and rear elements */
+        /* Consultar os elementos do início e do fim */
         let peekFirst = deque.first!
-        print("Front element (peekFirst) = \(peekFirst)")
+        print("Elemento do início (peekFirst) = \(peekFirst)")
         let peekLast = deque.last!
-        print("Rear element (peekLast) = \(peekLast)")
+        print("Elemento do fim (peekLast) = \(peekLast)")
 
-        /* Remove elements from both ends */
-        // With an Array, removeFirst takes O(n) time
+        /* Desenfileirar elementos das duas extremidades */
+        // Com Array, removeFirst tem complexidade de tempo O(n)
         let popFirst = deque.removeFirst()
-        print("Removed from the front (popFirst) = \(popFirst), deque after removal = \(deque)")
+        print("Desenfileirado do início (popFirst) = \(popFirst), após a remoção, deque = \(deque)")
         let popLast = deque.removeLast()
-        print("Removed from the rear (popLast) = \(popLast), deque after removal = \(deque)")
+        print("Desenfileirado do fim (popLast) = \(popLast), após a remoção, deque = \(deque)")
 
-        /* Get the deque size */
+        /* Obter o tamanho da fila dupla */
         let size = deque.count
-        print("Deque size = \(size)")
+        print("Tamanho da fila dupla = \(size)")
 
-        /* Check whether the deque is empty */
+        /* Verificar se a fila dupla está vazia */
         let isEmpty = deque.isEmpty
-        print("Deque is empty = \(isEmpty)")
+        print("A fila dupla está vazia = \(isEmpty)")
     }
 }

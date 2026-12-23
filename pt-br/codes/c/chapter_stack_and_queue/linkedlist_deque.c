@@ -6,14 +6,14 @@
 
 #include "../utils/common.h"
 
-/* Doubly linked list node */
+/* Nó da lista duplamente encadeada */
 typedef struct DoublyListNode {
-    int val;                     // Node value
-    struct DoublyListNode *next; // Next node
-    struct DoublyListNode *prev; // Previous node
+    int val;                     // Valor do nó
+    struct DoublyListNode *next; // Próximo nó
+    struct DoublyListNode *prev; // Nó anterior
 } DoublyListNode;
 
-/* Constructor */
+/* Construtor */
 DoublyListNode *newDoublyListNode(int num) {
     DoublyListNode *new = (DoublyListNode *)malloc(sizeof(DoublyListNode));
     new->val = num;
@@ -22,18 +22,18 @@ DoublyListNode *newDoublyListNode(int num) {
     return new;
 }
 
-/* Destructor */
+/* Destrutor */
 void delDoublyListNode(DoublyListNode *node) {
     free(node);
 }
 
-/* Deque backed by a doubly linked list */
+/* Fila dupla implementada com lista duplamente encadeada */
 typedef struct {
-    DoublyListNode *front, *rear; // front points to the head node and rear to the tail node
-    int queSize;                  // Deque size
+    DoublyListNode *front, *rear; // front aponta para o nó cabeça e rear, para o nó cauda
+    int queSize;                  // Tamanho da fila dupla
 } LinkedListDeque;
 
-/* Constructor */
+/* Construtor */
 LinkedListDeque *newLinkedListDeque() {
     LinkedListDeque *deque = (LinkedListDeque *)malloc(sizeof(LinkedListDeque));
     deque->front = NULL;
@@ -42,122 +42,122 @@ LinkedListDeque *newLinkedListDeque() {
     return deque;
 }
 
-/* Destructor */
+/* Destrutor */
 void delLinkedListdeque(LinkedListDeque *deque) {
-    // Free all the nodes
+    // Liberar todos os nós
     for (int i = 0; i < deque->queSize && deque->front != NULL; i++) {
         DoublyListNode *tmp = deque->front;
         deque->front = deque->front->next;
         free(tmp);
     }
-    // Free the deque structure
+    // Liberar a estrutura da fila dupla
     free(deque);
 }
 
-/* Get the deque size */
+/* Obter o tamanho da fila dupla */
 int size(LinkedListDeque *deque) {
     return deque->queSize;
 }
 
-/* Check whether the deque is empty */
+/* Verificar se a fila dupla está vazia */
 bool empty(LinkedListDeque *deque) {
     return (size(deque) == 0);
 }
 
-/* Enqueue an element */
+/* Enfileirar um elemento */
 void push(LinkedListDeque *deque, int num, bool isFront) {
     DoublyListNode *node = newDoublyListNode(num);
-    // If the list is empty, point both front and rear at node
+    // Se a lista encadeada estiver vazia, fazer front e rear apontarem para node
     if (empty(deque)) {
         deque->front = deque->rear = node;
     }
-    // Add at the front
+    // Enfileirar no início
     else if (isFront) {
-        // Link node at the head of the list
+        // Adicionar node ao início da lista encadeada
         deque->front->prev = node;
         node->next = deque->front;
-        deque->front = node; // Update the head
+        deque->front = node; // Atualizar o nó cabeça
     }
-    // Add at the rear
+    // Enfileirar no fim
     else {
-        // Link node at the tail of the list
+        // Adicionar node ao final da lista encadeada
         deque->rear->next = node;
         node->prev = deque->rear;
         deque->rear = node;
     }
-    deque->queSize++; // Update the deque size
+    deque->queSize++; // Atualizar o tamanho da fila dupla
 }
 
-/* Add an element at the front */
+/* Enfileirar no início */
 void pushFirst(LinkedListDeque *deque, int num) {
     push(deque, num, true);
 }
 
-/* Add an element at the rear */
+/* Enfileirar no fim */
 void pushLast(LinkedListDeque *deque, int num) {
     push(deque, num, false);
 }
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 int peekFirst(LinkedListDeque *deque) {
     assert(size(deque) && deque->front);
     return deque->front->val;
 }
 
-/* Peek at the rear element */
+/* Consultar o elemento do fim */
 int peekLast(LinkedListDeque *deque) {
     assert(size(deque) && deque->rear);
     return deque->rear->val;
 }
 
-/* Remove and return an element from either end of the deque */
+/* Desenfileirar de qualquer das extremidades */
 int pop(LinkedListDeque *deque, bool isFront) {
     if (empty(deque))
         return -1;
     int val;
-    // When the deque contains one element, the head and tail point to the same node
+    // Quando a fila dupla tem um único elemento, a cabeça e a cauda apontam para o mesmo nó
     if (deque->queSize == 1) {
         val = deque->front->val;
-        delDoublyListNode(deque->front); // Both point to the same node, so free it only once
+        delDoublyListNode(deque->front); // Ambos apontam para o mesmo nó, então liberar uma única vez
         deque->front = NULL;
         deque->rear = NULL;
     }
-    // Remove from the front
+    // Desenfileirar do início
     else if (isFront) {
-        val = peekFirst(deque); // Save the head node's value
+        val = peekFirst(deque); // Guardar o valor do nó cabeça
         DoublyListNode *fNext = deque->front->next;
         fNext->prev = NULL;
         deque->front->next = NULL;
         delDoublyListNode(deque->front);
-        deque->front = fNext; // Update the head
+        deque->front = fNext; // Atualizar o nó cabeça
     }
-    // Remove from the rear
+    // Desenfileirar do fim
     else {
-        val = peekLast(deque); // Save the tail node's value
+        val = peekLast(deque); // Guardar o valor do nó cauda
         DoublyListNode *rPrev = deque->rear->prev;
         rPrev->next = NULL;
         deque->rear->prev = NULL;
         delDoublyListNode(deque->rear);
-        deque->rear = rPrev; // Update the tail
+        deque->rear = rPrev; // Atualizar o nó cauda
     }
-    deque->queSize--; // Update the deque size
+    deque->queSize--; // Atualizar o tamanho da fila dupla
     return val;
 }
 
-/* Remove and return the front element */
+/* Desenfileirar do início */
 int popFirst(LinkedListDeque *deque) {
     return pop(deque, true);
 }
 
-/* Remove and return the rear element */
+/* Desenfileirar do fim */
 int popLast(LinkedListDeque *deque) {
     return pop(deque, false);
 }
 
-/* Print the deque */
+/* Imprimir a fila dupla */
 void printLinkedListDeque(LinkedListDeque *deque) {
     int *arr = malloc(sizeof(int) * deque->queSize);
-    // Copy the values from the linked list into an array
+    // Copiar os valores da lista encadeada para um vetor
     int i;
     DoublyListNode *node;
     for (i = 0, node = deque->front; i < deque->queSize; i++) {
@@ -168,9 +168,9 @@ void printLinkedListDeque(LinkedListDeque *deque) {
     free(arr);
 }
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     LinkedListDeque *deque = newLinkedListDeque();
     pushLast(deque, 3);
     pushLast(deque, 2);
@@ -178,37 +178,37 @@ int main() {
     printf("deque = ");
     printLinkedListDeque(deque);
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     int peekFirstNum = peekFirst(deque);
-    printf("Front element (peekFirst) = %d\r\n", peekFirstNum);
+    printf("Elemento do início (peekFirst) = %d\r\n", peekFirstNum);
     int peekLastNum = peekLast(deque);
-    printf("Rear element (peekLast) = %d\r\n", peekLastNum);
+    printf("Elemento do fim (peekLast) = %d\r\n", peekLastNum);
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     pushLast(deque, 4);
-    printf("After adding 4 at the rear, deque = ");
+    printf("Após enfileirar 4 no fim, deque = ");
     printLinkedListDeque(deque);
     pushFirst(deque, 1);
-    printf("After adding 1 at the front, deque = ");
+    printf("Após enfileirar 1 no início, deque = ");
     printLinkedListDeque(deque);
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     int popLastNum = popLast(deque);
-    printf("Removed from the rear (popLast) = %d, deque after removal = ", popLastNum);
+    printf("Desenfileirado do fim (popLast) = %d, após a remoção, deque = ", popLastNum);
     printLinkedListDeque(deque);
     int popFirstNum = popFirst(deque);
-    printf("Removed from the front (popFirst) = %d, deque after removal = ", popFirstNum);
+    printf("Desenfileirado do início (popFirst) = %d, após a remoção, deque = ", popFirstNum);
     printLinkedListDeque(deque);
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     int dequeSize = size(deque);
-    printf("Deque size = %d\r\n", dequeSize);
+    printf("Tamanho da fila dupla = %d\r\n", dequeSize);
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     bool isEmpty = empty(deque);
-    printf("Deque is empty = %s\r\n", isEmpty ? "true" : "false");
+    printf("A fila dupla está vazia = %s\r\n", isEmpty ? "true" : "false");
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delLinkedListdeque(deque);
 
     return 0;

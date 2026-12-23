@@ -4,107 +4,107 @@
       "kind": "prose",
       "prose": {
         "context": [
-          "All sequences run from front to rear. In this figure, push adds an element at the rear and pop removes and returns the front element."
+          "Todas as sequências vão do início ao fim. Nesta figura, push adiciona um elemento ao fim, e pop remove e retorna o elemento do início."
         ],
         "description": [
-          "Dashed squares show where elements were before an operation. They do not count as additional elements in the queue. A solid square moved outside the container shows the value returned by that pop."
+          "Quadrados tracejados mostram onde os elementos estavam antes da operação. Eles não contam como elementos adicionais da fila. Um quadrado sólido fora do contêiner mostra o valor retornado por aquele pop."
         ],
         "steps": [
           {
-            "announcement": "The initial queue is [1, 3, 2], with 1 at the front and 2 at the rear.",
-            "explanation": "The queue starts with three elements, [1, 3, 2] from front to rear. The front is 1 and the rear is 2. There is no return value.",
+            "announcement": "A fila inicial é [1, 3, 2], com 1 no início e 2 no fim.",
+            "explanation": "A fila começa com três elementos, [1, 3, 2], do início ao fim. O início é 1 e o fim é 2. Não há valor de retorno.",
             "id": "step-1",
-            "key_state": "Initially, the queue is [1, 3, 2] from front to rear, with 1 at the front and 2 at the rear. There is no return value.",
-            "title": "Initial state"
+            "key_state": "No começo, a fila é [1, 3, 2], do início ao fim, com 1 no início e 2 no fim. Não há valor de retorno.",
+            "title": "Estado inicial"
           },
           {
-            "announcement": "Enqueue 5. The new rear element is 5.",
-            "explanation": "The call push(5) adds 5 at the rear. The existing elements keep their order. The queue now has four elements, [1, 3, 2, 5] from front to rear, with 1 at the front and 5 at the rear. The call returns no value.",
+            "announcement": "Enfileirar 5. O novo elemento do fim é 5.",
+            "explanation": "A chamada push(5) adiciona 5 ao fim. Os elementos existentes mantêm a ordem. A fila agora tem quatro elementos, [1, 3, 2, 5], do início ao fim, com 1 no início e 5 no fim. A chamada não retorna valor.",
             "id": "step-2",
-            "key_state": "After push(5), the queue is [1, 3, 2, 5] from front to rear, with 1 at the front and 5 at the rear. There is no return value.",
+            "key_state": "Após push(5), a fila é [1, 3, 2, 5], do início ao fim, com 1 no início e 5 no fim. Não há valor de retorno.",
             "title": "push(5)"
           },
           {
-            "announcement": "Enqueue 4. The new rear element is 4.",
-            "explanation": "The call push(4) adds 4 at the rear, just after 5. The queue now has five elements, [1, 3, 2, 5, 4] from front to rear, with 1 at the front and 4 at the rear. The call returns no value.",
+            "announcement": "Enfileirar 4. O novo elemento do fim é 4.",
+            "explanation": "A chamada push(4) adiciona 4 ao fim, logo depois de 5. A fila agora tem cinco elementos, [1, 3, 2, 5, 4], do início ao fim, com 1 no início e 4 no fim. A chamada não retorna valor.",
             "id": "step-3",
-            "key_state": "After push(4), the queue is [1, 3, 2, 5, 4] from front to rear, with 1 at the front and 4 at the rear. There is no return value.",
+            "key_state": "Após push(4), a fila é [1, 3, 2, 5, 4], do início ao fim, com 1 no início e 4 no fim. Não há valor de retorno.",
             "title": "push(4)"
           },
           {
-            "announcement": "Remove and return 1 from the front. The new front is 3.",
-            "explanation": "The first call to pop() removes and returns the front element, 1. Its successor, 3, becomes the new front. The queue now has four elements, [3, 2, 5, 4] from front to rear, with 3 at the front and 4 at the rear. The returned 1 is outside the queue.",
+            "announcement": "Remover e retornar 1 do início. O novo início é 3.",
+            "explanation": "A primeira chamada a pop() remove e retorna o elemento do início, 1. O sucessor, 3, passa a ser o novo início. A fila agora tem quatro elementos, [3, 2, 5, 4], do início ao fim, com 3 no início e 4 no fim. O 1 retornado está fora da fila.",
             "id": "step-4",
-            "key_state": "After the first pop(), the queue is [3, 2, 5, 4] from front to rear, with 3 at the front and 4 at the rear. The call returns 1.",
-            "title": "First pop()"
+            "key_state": "Após o primeiro pop(), a fila é [3, 2, 5, 4], do início ao fim, com 3 no início e 4 no fim. A chamada retorna 1.",
+            "title": "Primeiro pop()"
           },
           {
-            "announcement": "Remove and return 3 from the front. The remaining queue is [2, 5, 4].",
-            "explanation": "The second call to pop() removes and returns the front element, 3, making 2 the new front. The queue now has three elements, [2, 5, 4] from front to rear, with 2 at the front and 4 at the rear. The returned 3 is outside the queue.",
+            "announcement": "Remover e retornar 3 do início. A fila restante é [2, 5, 4].",
+            "explanation": "A segunda chamada a pop() remove e retorna o elemento do início, 3, e 2 passa a ser o novo início. A fila agora tem três elementos, [2, 5, 4], do início ao fim, com 2 no início e 4 no fim. O 3 retornado está fora da fila.",
             "id": "step-5",
-            "key_state": "After the second pop(), the queue is [2, 5, 4] from front to rear, with 2 at the front and 4 at the rear. The call returns 3.",
-            "title": "Second pop()"
+            "key_state": "Após o segundo pop(), a fila é [2, 5, 4], do início ao fim, com 2 no início e 4 no fim. A chamada retorna 3.",
+            "title": "Segundo pop()"
           }
         ],
-        "summary": "Elements enter at the rear and leave from the front, following the first-in, first-out rule.",
-        "title": "Enqueueing and dequeueing"
+        "summary": "Os elementos entram pelo fim e saem pelo início, seguindo a regra “primeiro a entrar, primeiro a sair”.",
+        "title": "Enfileirar e desenfileirar"
       }
     }
   },
   "context": [
-    "All sequences run from front to rear. In this figure, push adds an element at the rear and pop removes and returns the front element."
+    "Todas as sequências vão do início ao fim. Nesta figura, push adiciona um elemento ao fim, e pop remove e retorna o elemento do início."
   ],
   "description": [
-    "Arrows connect five vertical panels from left to right, one for each row of the table below. In each panel, the front of the queue is at the top and the rear is at the bottom. Enqueue arrows enter from below, and dequeue arrows leave through the top.",
-    "Dashed squares show where elements were before an operation. They do not count as additional elements in the queue. A solid square moved outside the container shows the value returned by that pop."
+    "Setas ligam cinco painéis verticais da esquerda para a direita, um para cada linha da tabela abaixo. Em cada painel, o início da fila fica em cima e o fim, embaixo. As setas de enfileirar entram por baixo, e as de desenfileirar saem por cima.",
+    "Quadrados tracejados mostram onde os elementos estavam antes da operação. Eles não contam como elementos adicionais da fila. Um quadrado sólido fora do contêiner mostra o valor retornado por aquele pop."
   ],
   "frames": [
     {
       "book_path": "chapter_stack_and_queue/queue.assets/queue_operations.png",
-      "explanation": "New elements can join only at the rear, so the existing elements keep their order. Even after 5 and 4 join the queue, two successive removals still return the original front element, 1, and then 3. This is first in, first out.",
+      "explanation": "Novos elementos só podem entrar pelo fim; por isso, os elementos existentes mantêm a ordem. Mesmo depois que 5 e 4 entram na fila, duas remoções seguidas ainda retornam o elemento original do início, 1, e depois 3. Essa é a regra “primeiro a entrar, primeiro a sair”.",
       "id": "source-63",
-      "title": "Enqueueing and dequeueing"
+      "title": "Enfileirar e desenfileirar"
     }
   ],
   "schema_version": 2,
-  "summary": "Elements enter at the rear and leave from the front, following the first-in, first-out rule.",
+  "summary": "Os elementos entram pelo fim e saem pelo início, seguindo a regra “primeiro a entrar, primeiro a sair”.",
   "tables": [
     {
-      "caption": "Queue contents after each operation",
+      "caption": "Conteúdo da fila após cada operação",
       "headers": [
-        "Operation",
-        "Active elements (front to rear)",
-        "Return value"
+        "Operação",
+        "Elementos ativos (do início ao fim)",
+        "Valor de retorno"
       ],
       "row_header": 0,
       "rows": [
         [
-          "Initial state",
+          "Estado inicial",
           "[1, 3, 2]",
-          "None"
+          "Nenhum"
         ],
         [
           "push(5)",
           "[1, 3, 2, 5]",
-          "None"
+          "Nenhum"
         ],
         [
           "push(4)",
           "[1, 3, 2, 5, 4]",
-          "None"
+          "Nenhum"
         ],
         [
-          "First pop()",
+          "Primeiro pop()",
           "[3, 2, 5, 4]",
           "1"
         ],
         [
-          "Second pop()",
+          "Segundo pop()",
           "[2, 5, 4]",
           "3"
         ]
       ]
     }
   ],
-  "title": "Enqueueing and dequeueing"
+  "title": "Enfileirar e desenfileirar"
 }

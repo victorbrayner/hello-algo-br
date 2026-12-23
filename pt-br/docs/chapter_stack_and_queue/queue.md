@@ -1,43 +1,43 @@
-# Queues
+# Filas
 
-A <u>queue</u> is a linear data structure that follows the first-in, first-out rule. Picture a line of people: newcomers join at the back, and people leave one at a time from the front.
+Uma <u>fila (*queue*)</u> é uma estrutura de dados linear que segue a regra “primeiro a entrar, primeiro a sair”. Como o nome sugere, ela imita uma fila de pessoas: quem chega entra no fim, e quem está no início sai, um de cada vez.
 
-The two ends of a queue are called the front and the rear, as shown below. Adding an element at the rear is called enqueueing, and removing the element at the front is called dequeueing.
+Como mostra a figura abaixo, as duas extremidades são chamadas de início e fim da fila. Adicionar um elemento ao fim é enfileirar; remover o elemento do início é desenfileirar.
 
-![The first-in, first-out rule for queues](queue.assets/queue_operations.svg)
+![Regra da fila: primeiro a entrar, primeiro a sair](queue.assets/queue_operations.svg)
 
-## Common queue operations
+## Operações comuns da fila
 
-The table below lists common queue operations. Method names vary across programming languages. Here we use the same names as for stacks.
+A tabela abaixo lista as operações comuns da fila. Os nomes dos métodos podem variar de uma linguagem de programação para outra. Aqui usamos os mesmos nomes da pilha.
 
-<p align="center"> Table <id> &nbsp; Time complexity of queue operations </p>
+<p align="center"> Tabela <id> &nbsp; Complexidade de tempo das operações da fila </p>
 
-| Method name   | Description                         | Time complexity |
+| Método   | Descrição                         | Complexidade de tempo |
 | -------- | ---------------------------- | ---------- |
-| `push()` | Enqueue an element by adding it at the rear | $O(1)$     |
-| `pop()`  | Dequeue the front element                 | $O(1)$     |
-| `peek()` | Access the front element                 | $O(1)$     |
+| `push()` | Enfileira um elemento, ou seja, adiciona-o ao fim da fila | $O(1)$     |
+| `pop()`  | Desenfileira o elemento do início                 | $O(1)$     |
+| `peek()` | Consulta o elemento do início                 | $O(1)$     |
 
-You can use the queue class your programming language provides:
+Você pode usar a classe de fila que a linguagem de programação já oferece:
 
 ```snippet
 queue_operations
 ```
 
-??? pythontutor "Visualize execution"
+??? pythontutor "Visualizar execução"
 
     @tutor queue_operations_tutor
 
-## Implementing a queue
+## Implementação da fila
 
-A queue needs a data structure that lets us add elements at one end and remove them from the other. Both linked lists and arrays meet this requirement.
+Para implementar uma fila, precisamos de uma estrutura de dados que permita adicionar elementos em uma extremidade e removê-los da outra. Tanto a lista encadeada quanto o vetor atendem a esse requisito.
 
-### Linked list implementation
+### Implementação com lista encadeada
 
-As shown below, we can use the head of a linked list as the front of the queue and the tail as the rear. We add nodes only at the rear and remove them only from the front.
+Como mostra a figura abaixo, podemos tratar o nó cabeça e o nó cauda da lista encadeada como o início e o fim da fila, respectivamente. No fim só é permitido adicionar nós; no início, só remover.
 
 === "<1>"
-    ![Enqueueing and dequeueing with a linked list](queue.assets/linkedlist_queue_step1.svg)
+    ![Enfileirar e desenfileirar com uma lista encadeada](queue.assets/linkedlist_queue_step1.svg)
 
 === "<2>"
     ![linkedlist_queue_push](queue.assets/linkedlist_queue_step2_push.svg)
@@ -45,27 +45,27 @@ As shown below, we can use the head of a linked list as the front of the queue a
 === "<3>"
     ![linkedlist_queue_pop](queue.assets/linkedlist_queue_step3_pop.svg)
 
-The following code implements a queue with a linked list:
+O código a seguir implementa a fila com uma lista encadeada:
 
 ```src
 [file]{linkedlist_queue}-[class]{linked_list_queue}-[func]{}
 ```
 
-### Array implementation
+### Implementação com vetor
 
-Removing the first element of an array takes $O(n)$ time, which would make dequeueing inefficient. We can avoid this cost by changing how we keep track of the front.
+Remover o primeiro elemento de um vetor tem complexidade de tempo $O(n)$, o que tornaria a operação de desenfileirar ineficiente. Mas podemos evitar esse problema com uma ideia engenhosa.
 
-Let `front` hold the index of the front element and `size` track the number of elements in the queue. With `rear = front + size`, the resulting index `rear` points one slot past the last element.
+Usamos uma variável `front` para guardar o índice do elemento do início da fila e uma variável `size` para registrar o tamanho da fila. Definimos `rear = front + size`; assim, `rear` aponta para a posição logo após o último elemento da fila.
 
-With this design, **the queue elements occupy the closed interval `[front, rear - 1]` in the array**. The figure below shows how the operations work.
+Com esse esquema, **os elementos da fila ocupam o intervalo fechado `[front, rear - 1]` do vetor**. A figura abaixo mostra como cada operação funciona.
 
-- To enqueue, store the new element at index `rear` and increase `size` by 1.
-- To dequeue, simply increase `front` by 1 and decrease `size` by 1.
+- Enfileirar: atribua o novo elemento à posição de índice `rear` e aumente `size` em 1.
+- Desenfileirar: apenas aumente `front` em 1 e diminua `size` em 1.
 
-Enqueueing and dequeueing each take a fixed number of steps without shifting any elements, so both run in $O(1)$ time.
+Como se vê, enfileirar e desenfileirar exigem um número fixo de passos, sem deslocar nenhum elemento. Por isso, as duas operações têm complexidade de tempo $O(1)$.
 
 === "<1>"
-    ![Enqueueing and dequeueing with an array](queue.assets/array_queue_step1.svg)
+    ![Enfileirar e desenfileirar com um vetor](queue.assets/array_queue_step1.svg)
 
 === "<2>"
     ![array_queue_push](queue.assets/array_queue_step2_push.svg)
@@ -73,19 +73,19 @@ Enqueueing and dequeueing each take a fixed number of steps without shifting any
 === "<3>"
     ![array_queue_pop](queue.assets/array_queue_step3_pop.svg)
 
-There is a catch. As we repeatedly enqueue and dequeue, `front` and `rear` move to the right. **Once they reach the end of the array, they can go no farther**. To solve this problem, we can treat the array as a circular array whose ends connect.
+Talvez você tenha notado um problema: à medida que enfileiramos e desenfileiramos, `front` e `rear` se movem para a direita, **e, quando chegam ao final do vetor, não podem mais avançar**. Para resolver isso, podemos tratar o vetor como um vetor circular, em que o final se liga ao começo.
 
-In a circular array, whenever `front` or `rear` goes past the end, it wraps around to the beginning and continues from there. The following code uses the remainder operation to implement this wraparound:
+Em um vetor circular, sempre que `front` ou `rear` ultrapassa o final, volta ao começo do vetor e continua dali. Esse comportamento periódico pode ser obtido com a operação de resto da divisão, como mostra o código a seguir:
 
 ```src
 [file]{array_queue}-[class]{array_queue}-[func]{}
 ```
 
-This queue still has a fixed capacity. We can let it grow by replacing the underlying array with a dynamic array. If you’re interested, try implementing this yourself.
+A fila implementada acima ainda tem uma limitação: sua capacidade é fixa. Não é difícil resolver isso: basta trocar o vetor por um vetor dinâmico, que permite a expansão. Se tiver interesse, tente implementar por conta própria.
 
-The trade-offs between these two implementations are the same as for stacks.
+A comparação entre as duas implementações leva às mesmas conclusões vistas para a pilha.
 
-## Common uses of queues
+## Aplicações típicas da fila
 
-- **Orders on Taobao**. When a shopper places an order, it joins a queue. The system then processes orders in the order they arrived. During the Singles’ Day shopping festival, huge numbers of orders arrive in a short time, making high concurrency a major challenge for engineers.
-- **Tasks waiting their turn**. A queue keeps tasks in order wherever they need to be handled on a first-come, first-served basis. Examples include print jobs and orders waiting to be served at a restaurant.
+- **Pedidos no Taobao**. Quando alguém faz uma compra no Taobao, grande site chinês de comércio eletrônico, o pedido entra em uma fila, e o sistema processa os pedidos por ordem de chegada. No Dia dos Solteiros, a maior data de promoções da China, um volume enorme de pedidos chega em pouco tempo, e a alta concorrência se torna um grande desafio para a engenharia.
+- **Tarefas à espera de atendimento**. A fila mantém a ordem em qualquer situação em que quem chega primeiro é atendido primeiro, como os trabalhos enviados a uma impressora ou os pedidos na cozinha de um restaurante.

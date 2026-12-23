@@ -5,11 +5,11 @@
  */
 
 void main() {
-  /* Initialize the stack */
-  // Dart has no built-in stack class, so use a List as a stack
+  /* Inicializar a pilha */
+  // Dart não tem classe de pilha nativa; usar List como pilha
   final List<int> stack = [];
 
-  /* Push elements onto the stack */
+  /* Empilhar elementos */
   stack.add(1);
   stack.add(3);
   stack.add(2);
@@ -17,19 +17,19 @@ void main() {
   stack.add(4);
   print("stack = $stack");
 
-  /* Peek at the top element */
+  /* Consultar o elemento do topo */
   final int peek = stack.last;
-  print("Top element (peek) = $peek");
+  print("Elemento do topo (peek) = $peek");
 
-  /* Pop the top element */
+  /* Desempilhar um elemento */
   final int pop = stack.removeLast();
-  print("Popped element (pop) = $pop, stack after the pop = $stack");
+  print("Elemento desempilhado (pop) = $pop, após desempilhar, stack = $stack");
 
-  /* Get the stack size */
+  /* Obter o tamanho da pilha */
   final int size = stack.length;
-  print("Stack size = $size");
+  print("Tamanho da pilha = $size");
 
-  /* Check whether the stack is empty */
+  /* Verificar se a pilha está vazia */
   final bool isEmpty = stack.isEmpty;
-  print("Stack is empty = $isEmpty");
+  print("A pilha está vazia = $isEmpty");
 }

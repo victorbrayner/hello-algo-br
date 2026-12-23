@@ -6,85 +6,85 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* Deque backed by a circular array */
+/* Fila dupla implementada com vetor circular */
 public class ArrayDeque {
-    int[] nums;  // Array that stores the deque elements
-    int front;   // Index of the front element
-    int queSize; // Deque size
+    int[] nums;  // Vetor que armazena os elementos da fila dupla
+    int front;   // Índice do elemento do início da fila
+    int queSize; // Tamanho da fila dupla
 
-    /* Constructor */
+    /* Construtor */
     public ArrayDeque(int capacity) {
         nums = new int[capacity];
         front = queSize = 0;
     }
 
-    /* Get the deque capacity */
+    /* Obter a capacidade da fila dupla */
     int Capacity() {
         return nums.Length;
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     public int Size() {
         return queSize;
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     public bool IsEmpty() {
         return queSize == 0;
     }
 
-    /* Compute the circular array index */
+    /* Calcular o índice no vetor circular */
     int Index(int i) {
-        // Use the remainder to wrap indices around the array
-        // When i goes past the end, wrap it back to the start
-        // When i goes before the start, wrap it around to the end
+        // Com o resto da divisão, ligar o final do vetor ao começo
+        // Quando i passa do final do vetor, volta ao começo
+        // Quando i passa do começo do vetor, volta ao final
         return (i + Capacity()) % Capacity();
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     public void PushFirst(int num) {
         if (queSize == Capacity()) {
-            Console.WriteLine("Deque is full");
+            Console.WriteLine("A fila dupla está cheia");
             return;
         }
-        // Move the front index one slot to the left
-        // Use the remainder to wrap front to the end if it goes before the start
+        // Mover o índice do início da fila uma posição para a esquerda
+        // Com o resto da divisão, front volta ao final do vetor se passar do começo
         front = Index(front - 1);
-        // Add num at the front
+        // Adicionar num ao início da fila
         nums[front] = num;
         queSize++;
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     public void PushLast(int num) {
         if (queSize == Capacity()) {
-            Console.WriteLine("Deque is full");
+            Console.WriteLine("A fila dupla está cheia");
             return;
         }
-        // Compute the index one slot past the rear element
+        // Calcular o índice da posição logo após o último elemento da fila
         int rear = Index(front + queSize);
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num;
         queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     public int PopFirst() {
         int num = PeekFirst();
-        // Advance the front index by one
+        // Avançar o índice do início da fila em uma posição
         front = Index(front + 1);
         queSize--;
         return num;
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     public int PopLast() {
         int num = PeekLast();
         queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     public int PeekFirst() {
         if (IsEmpty()) {
             throw new InvalidOperationException();
@@ -92,19 +92,19 @@ public class ArrayDeque {
         return nums[front];
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     public int PeekLast() {
         if (IsEmpty()) {
             throw new InvalidOperationException();
         }
-        // Compute the index of the rear element
+        // Calcular o índice do último elemento da fila
         int last = Index(front + queSize - 1);
         return nums[last];
     }
 
-    /* Return an array for printing */
+    /* Retornar um vetor para impressão */
     public int[] ToArray() {
-        // Copy only the elements currently in the deque
+        // Copiar apenas os elementos que estão na fila dupla
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[Index(j)];
@@ -116,37 +116,37 @@ public class ArrayDeque {
 public class array_deque {
     [Test]
     public void Test() {
-        /* Initialize the deque */
+        /* Inicializar a fila dupla */
         ArrayDeque deque = new(10);
         deque.PushLast(3);
         deque.PushLast(2);
         deque.PushLast(5);
         Console.WriteLine("deque = " + string.Join(" ", deque.ToArray()));
 
-        /* Peek at the front and rear elements */
+        /* Consultar os elementos do início e do fim */
         int peekFirst = deque.PeekFirst();
-        Console.WriteLine("Front element (peekFirst) = " + peekFirst);
+        Console.WriteLine("Elemento do início (peekFirst) = " + peekFirst);
         int peekLast = deque.PeekLast();
-        Console.WriteLine("Rear element (peekLast) = " + peekLast);
+        Console.WriteLine("Elemento do fim (peekLast) = " + peekLast);
 
-        /* Add elements to the deque */
+        /* Enfileirar elementos */
         deque.PushLast(4);
-        Console.WriteLine("After adding 4 at the rear, deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Após enfileirar 4 no fim, deque = " + string.Join(" ", deque.ToArray()));
         deque.PushFirst(1);
-        Console.WriteLine("After adding 1 at the front, deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Após enfileirar 1 no início, deque = " + string.Join(" ", deque.ToArray()));
 
-        /* Remove elements from both ends */
+        /* Desenfileirar elementos das duas extremidades */
         int popLast = deque.PopLast();
-        Console.WriteLine("Removed from the rear = " + popLast + ", deque after removal = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Desenfileirado do fim = " + popLast + ", após a remoção, deque = " + string.Join(" ", deque.ToArray()));
         int popFirst = deque.PopFirst();
-        Console.WriteLine("Removed from the front = " + popFirst + ", deque after removal = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Desenfileirado do início = " + popFirst + ", após a remoção, deque = " + string.Join(" ", deque.ToArray()));
 
-        /* Get the deque size */
+        /* Obter o tamanho da fila dupla */
         int size = deque.Size();
-        Console.WriteLine("Deque size = " + size);
+        Console.WriteLine("Tamanho da fila dupla = " + size);
 
-        /* Check whether the deque is empty */
+        /* Verificar se a fila dupla está vazia */
         bool isEmpty = deque.IsEmpty();
-        Console.WriteLine("Deque is empty = " + isEmpty);
+        Console.WriteLine("A fila dupla está vazia = " + isEmpty);
     }
 }

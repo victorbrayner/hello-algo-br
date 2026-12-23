@@ -1,57 +1,57 @@
-# Exercises
+# Exercícios
 
-## Check your understanding
+## Verifique sua compreensão
 
-### Which element comes out first in a stack or a queue?
+### Quem sai primeiro da pilha e da fila?
 
-Start with an empty stack `S` and an empty queue `Q`. Perform the same steps on each.
+Comece com uma pilha vazia `S` e uma fila vazia `Q`. Execute os mesmos passos em cada uma.
 
-Step 1. Add `A`.
-Step 2. Add `B`.
-Step 3. Remove one element and record it.
-Step 4. Add `C`.
-Step 5. Keep removing elements and recording each one until the container is empty.
+Passo 1. Adicione `A`.
+Passo 2. Adicione `B`.
+Passo 3. Remova um elemento e anote-o.
+Passo 4. Adicione `C`.
+Passo 5. Continue removendo e anotando os elementos até a estrutura ficar vazia.
 
-Write down the removal order for `S` and for `Q`. Explain the difference using “last in, first out” or “first in, first out” as appropriate.
+Escreva a ordem em que os elementos saem de `S` e a ordem em que saem de `Q`. Explique a diferença usando “último a entrar, primeiro a sair” ou “primeiro a entrar, primeiro a sair”, conforme o caso.
 
-??? success "Sample answer"
+??? success "Resposta de referência"
 
-    The elements come off stack `S` in the order `B, C, A`. After pushing the elements `A, B` in that order, pop `B` first because it was added last. Then push `C`.
-    The next two pops return `C, A` in that order. This is last in, first out.
+    Os elementos saem da pilha `S` na ordem `B, C, A`. Depois de empilhar `A, B`, nessa ordem, desempilhamos primeiro `B`, que foi o último a entrar. Em seguida, empilhamos `C`.
+    As duas remoções seguintes retornam `C, A`, nessa ordem. É a regra “último a entrar, primeiro a sair”.
 
-    The elements leave queue `Q` in the order `A, B, C`. After enqueuing the elements `A, B` in that order, dequeue `A` first because it was added first.
-    Then enqueue `C`. The next two dequeues return `B, C` in that order. This is first in, first out.
+    Os elementos saem da fila `Q` na ordem `A, B, C`. Depois de enfileirar `A, B`, nessa ordem, desenfileiramos primeiro `A`, que foi o primeiro a entrar.
+    Em seguida, enfileiramos `C`. As duas remoções seguintes retornam `B, C`, nessa ordem. É a regra “primeiro a entrar, primeiro a sair”.
 
-### What happens when the rear of a queue passes the end of the array?
+### E quando o fim da fila ultrapassa o final do vetor?
 
-A queue uses a circular array of length 5 with indices in the range `0–4`.
-Currently, `front = 3` and `size = 2`. The queue elements `A, B` are at indices 3 and 4, respectively.
+Uma fila é implementada com um vetor circular de comprimento 5, com índices no intervalo `0–4`.
+No momento, `front = 3` e `size = 2`. Os elementos `A, B` da fila estão nos índices 3 e 4, respectivamente.
 
 <!-- numbered-subquestions -->
 
-1. When you enqueue `C`, at which index should you store `C`? What is the value of `size` afterward?
-2. Next, dequeue one element. Which element comes out, and what are the new values of `front` and `size`?
-3. What is the logical order of the elements from front to rear now? Does dequeuing require moving any other elements in the array? Why or why not?
+1. Ao enfileirar `C`, em qual índice ele deve ser armazenado? Qual é o valor de `size` depois disso?
+2. Em seguida, desenfileire um elemento. Qual elemento sai e quais são os novos valores de `front` e `size`?
+3. Qual é agora a ordem lógica dos elementos, do início ao fim da fila? Para desenfileirar, é preciso mover outros elementos do vetor? Por quê?
 
-??? success "Sample answer"
+??? success "Resposta de referência"
 
-    1. The index for the new element is
-        `(front + size) % 5 = (3 + 2) % 5 = 0`,
-        so `C` goes at index 0. After the enqueue operation, `size = 3`.
+    1. O índice do novo elemento é
+        `(front + size) % 5 = (3 + 2) % 5 = 0`;
+        portanto, `C` vai para o índice 0. Depois de enfileirar, `size = 3`.
 
-    2. Dequeuing removes `A`, the element currently at the front. The new front index is
-        `(3 + 1) % 5 = 4`, so `front = 4` and `size = 2`.
+    2. Desenfileirar remove `A`, que está no início da fila. O novo índice do início é
+        `(3 + 1) % 5 = 4`; portanto, `front = 4` e `size = 2`.
 
-    3. The remaining elements are in the logical order `B, C`, with `B` at index 4 and `C` at index 0.
-        To dequeue, you only need to advance `front` and update `size`. The modulo operation lets the index wrap back to the beginning of the array,
-        so there is no need to shift the other elements forward.
+    3. A ordem lógica dos elementos restantes é `B, C`, com `B` no índice 4 e `C` no índice 0.
+        Para desenfileirar, basta avançar `front` e atualizar `size`. No vetor circular, o resto da divisão faz o índice voltar ao começo do vetor;
+        por isso, não é preciso deslocar os outros elementos para a frente.
 
-### Operations at both ends of a deque
+### Operações nas duas extremidades da fila dupla
 
-Here, `push_first` inserts at the front and `push_last` inserts at the rear.
-Likewise, `pop_first` removes from the front and `pop_last` removes from the rear.
+Aqui, `push_first` adiciona no início e `push_last` adiciona no fim.
+Da mesma forma, `pop_first` remove do início e `pop_last` remove do fim.
 
-Starting with an empty deque `deq`, perform the following operations in order.
+Começando com uma fila dupla vazia `deq`, execute as operações a seguir, nesta ordem.
 
 1. `push_last(A)`
 2. `push_last(B)`
@@ -62,38 +62,38 @@ Starting with an empty deque `deq`, perform the following operations in order.
 
 <!-- numbered-subquestions -->
 
-1. Which element does each of the two removals return?
-2. Which elements remain, from front to rear, after all the operations?
-3. Look at the six steps. Can a queue that only inserts at the rear and removes from the front perform all six? If it cannot, identify the operations it cannot perform. Then explain whether a deque can perform all six and why.
+1. Qual elemento cada uma das duas remoções retorna?
+2. Depois de todas as operações, quais elementos restam, do início ao fim?
+3. Observe os seis passos. Uma fila que só permite adicionar no fim e remover do início consegue executar todos? Se não, indique as operações que ela não consegue executar. Depois, explique se a fila dupla consegue executar os seis e por quê.
 
-??? success "Sample answer"
+??? success "Resposta de referência"
 
-    After the first three steps, the deque contains `[C, A, B]` from front to rear.
+    Depois dos três primeiros passos, a fila dupla contém `[C, A, B]`, do início ao fim.
 
     <!-- numbered-subquestions -->
 
-    1. `pop_last()` removes `B`. Adding `D` leaves the deque in the state `[C, A, D]`.
-        Then `pop_first()` removes `C`.
+    1. `pop_last()` remove `B`. Depois de adicionar `D`, a fila dupla fica no estado `[C, A, D]`.
+        Então, `pop_first()` remove `C`.
 
-    2. The remaining elements are `[A, D]`.
+    2. Os elementos restantes são `[A, D]`.
 
-    3. A queue that only inserts at the rear and removes from the front cannot perform all six operations.
-        Step 3, `push_first(C)`, requires insertion at the front. Step 4, `pop_last()`, requires removal from the rear. Both are outside the range of operations this queue supports.
-        A deque supports insertion and removal at both ends, so it can perform all six steps.
+    3. Uma fila que só permite adicionar no fim e remover do início não consegue executar todas as operações.
+        O passo 3, `push_first(C)`, exige adicionar no início. O passo 4, `pop_last()`, exige remover do fim. As duas operações estão fora do que essa fila permite.
+        A fila dupla permite adicionar e remover nas duas extremidades; portanto, consegue executar os seis passos.
 
-## Programming exercises
+## Exercícios de programação
 
-### Check a sequence of brackets
+### Verificar uma sequência de delimitadores
 
-Given a string `s` containing only the three types of brackets `()`, `[]`, and `{}`, use a stack to determine whether the sequence is valid.
+Dada uma string `s` que contém apenas os três tipos de delimitadores `()`, `[]` e `{}`, use uma pilha para determinar se a sequência é válida.
 
-For a sequence to be valid, each closing bracket must match the type of the most recent unmatched opening bracket,
-and no opening brackets may remain unmatched at the end of the scan. Return a Boolean indicating whether the sequence is valid.
+Para que a sequência seja válida, cada delimitador de fechamento deve ser do mesmo tipo que o delimitador de abertura mais recente ainda sem par,
+e nenhum delimitador de abertura pode ficar sem par ao final da varredura. Retorne um valor booleano que indique se a sequência é válida.
 
-??? tip "Hints"
+??? tip "Dicas"
 
-    1. Consider mapping each closing bracket to its corresponding opening bracket.
-    2. When you encounter a closing bracket, first check whether the stack is empty. Then check whether the top element matches.
-    3. The stack must also be empty at the end of the scan.
+    1. Considere criar um mapeamento de cada delimitador de fechamento para o delimitador de abertura correspondente.
+    2. Ao encontrar um delimitador de fechamento, verifique primeiro se a pilha está vazia. Depois, verifique se o elemento do topo é o par correto.
+    3. Ao final da varredura, a pilha também deve estar vazia.
 
 [LeetCode](https://leetcode.com/problems/valid-parentheses/){ .rounded-button .exercise-button target="_blank" rel="noopener noreferrer" }

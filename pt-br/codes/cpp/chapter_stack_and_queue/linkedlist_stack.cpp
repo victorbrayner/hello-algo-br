@@ -6,11 +6,11 @@
 
 #include "../utils/common.hpp"
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 class LinkedListStack {
   private:
-    ListNode *stackTop; // Use the head node as the top of the stack
-    int stkSize;        // Stack size
+    ListNode *stackTop; // Usar o nó cabeça como topo da pilha
+    int stkSize;        // Tamanho da pilha
 
   public:
     LinkedListStack() {
@@ -19,21 +19,21 @@ class LinkedListStack {
     }
 
     ~LinkedListStack() {
-        // Walk the list and delete each node to free its memory
+        // Percorrer a lista encadeada e apagar cada nó para liberar a memória
         freeMemoryLinkedList(stackTop);
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     int size() {
         return stkSize;
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     bool isEmpty() {
         return size() == 0;
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     void push(int num) {
         ListNode *node = new ListNode(num);
         node->next = stackTop;
@@ -41,25 +41,25 @@ class LinkedListStack {
         stkSize++;
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     int pop() {
         int num = top();
         ListNode *tmp = stackTop;
         stackTop = stackTop->next;
-        // Free the allocated memory
+        // Liberar a memória alocada
         delete tmp;
         stkSize--;
         return num;
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     int top() {
         if (isEmpty())
-            throw out_of_range("Stack is empty");
+            throw out_of_range("A pilha está vazia");
         return stackTop->val;
     }
 
-    /* Return the linked list elements as a vector */
+    /* Retornar os elementos da lista encadeada em um vetor */
     vector<int> toVector() {
         ListNode *node = stackTop;
         vector<int> res(size());
@@ -71,12 +71,12 @@ class LinkedListStack {
     }
 };
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     LinkedListStack *stack = new LinkedListStack();
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     stack->push(1);
     stack->push(3);
     stack->push(2);
@@ -85,24 +85,24 @@ int main() {
     cout << "stack = ";
     printVector(stack->toVector());
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     int top = stack->top();
-    cout << "Top element (top) = " << top << endl;
+    cout << "Elemento do topo (top) = " << top << endl;
 
-    /* Pop the top element */
+    /* Desempilhar um elemento */
     top = stack->pop();
-    cout << "Popped element (pop) = " << top << ", stack after the pop = ";
+    cout << "Elemento desempilhado (pop) = " << top << ", após desempilhar, stack = ";
     printVector(stack->toVector());
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     int size = stack->size();
-    cout << "Stack size = " << size << endl;
+    cout << "Tamanho da pilha = " << size << endl;
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     bool empty = stack->isEmpty();
-    cout << "Stack is empty = " << empty << endl;
+    cout << "A pilha está vazia = " << empty << endl;
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delete stack;
 
     return 0;

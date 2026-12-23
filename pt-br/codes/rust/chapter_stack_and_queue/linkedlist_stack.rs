@@ -9,11 +9,11 @@ use hello_algo_rust::include::{print_util, ListNode};
 use std::cell::RefCell;
 use std::rc::Rc;
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 #[allow(dead_code)]
 pub struct LinkedListStack<T> {
-    stack_peek: Option<Rc<RefCell<ListNode<T>>>>, // Use the head node as the top of the stack
-    stk_size: usize,                              // Stack size
+    stack_peek: Option<Rc<RefCell<ListNode<T>>>>, // Usar o nó cabeça como topo da pilha
+    stk_size: usize,                              // Tamanho da pilha
 }
 
 impl<T: Copy> LinkedListStack<T> {
@@ -24,17 +24,17 @@ impl<T: Copy> LinkedListStack<T> {
         }
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     pub fn size(&self) -> usize {
         return self.stk_size;
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     pub fn is_empty(&self) -> bool {
         return self.size() == 0;
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     pub fn push(&mut self, num: T) {
         let node = ListNode::new(num);
         node.borrow_mut().next = self.stack_peek.take();
@@ -42,7 +42,7 @@ impl<T: Copy> LinkedListStack<T> {
         self.stk_size += 1;
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     pub fn pop(&mut self) -> Option<T> {
         self.stack_peek.take().map(|old_head| {
             self.stack_peek = old_head.borrow_mut().next.take();
@@ -52,12 +52,12 @@ impl<T: Copy> LinkedListStack<T> {
         })
     }
 
-    /* Get a reference to the top node */
+    /* Obter uma referência ao nó do topo da pilha */
     pub fn peek(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.stack_peek.as_ref()
     }
 
-    /* Return the linked list elements as a vector */
+    /* Retornar os elementos da lista encadeada em um vetor */
     pub fn to_array(&self) -> Vec<T> {
         fn _to_array<T: Sized + Copy>(head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
             if let Some(node) = head {
@@ -72,12 +72,12 @@ impl<T: Copy> LinkedListStack<T> {
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fn main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     let mut stack = LinkedListStack::new();
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     stack.push(1);
     stack.push(3);
     stack.push(2);
@@ -86,20 +86,20 @@ fn main() {
     print!("stack = ");
     print_util::print_array(&stack.to_array());
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     let peek = stack.peek().unwrap().borrow().val;
-    print!("\nTop element (peek) = {}", peek);
+    print!("\nElemento do topo (peek) = {}", peek);
 
-    /* Pop the top element */
+    /* Desempilhar um elemento */
     let pop = stack.pop().unwrap();
-    print!("\nPopped element (pop) = {}, stack after the pop = ", pop);
+    print!("\nElemento desempilhado (pop) = {}, após desempilhar, stack = ", pop);
     print_util::print_array(&stack.to_array());
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     let size = stack.size();
-    print!("\nStack size = {}", size);
+    print!("\nTamanho da pilha = {}", size);
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     let is_empty = stack.is_empty();
-    print!("\nStack is empty = {}", is_empty);
+    print!("\nA pilha está vazia = {}", is_empty);
 }

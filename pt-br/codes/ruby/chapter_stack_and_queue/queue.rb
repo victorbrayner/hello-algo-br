@@ -4,13 +4,13 @@ Created Time: 2024-04-06
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### Driver code ###
+### Código de teste ###
 if __FILE__ == $0
-  # Initialize the queue
-  # Ruby's built-in Thread::Queue has no methods for peeking or iterating, so use an Array as a queue
+  # Inicializar a fila
+  # A Thread::Queue nativa do Ruby não permite consultar o início nem percorrer a fila; usar Array como fila
   queue = []
 
-  # Enqueue elements
+  # Enfileirar elementos
   queue.push(1)
   queue.push(3)
   queue.push(2)
@@ -18,21 +18,21 @@ if __FILE__ == $0
   queue.push(4)
   puts "queue = #{queue}"
 
-  # Peek at the front element
+  # Consultar o elemento do início
   peek = queue.first
-  puts "Front element (peek) = #{peek}"
+  puts "Elemento do início (peek) = #{peek}"
 
-  # Dequeue an element
-  # Array#shift takes O(n) time because the queue uses an array
+  # Desenfileirar um elemento
+  # Como a fila usa um vetor, Array#shift tem complexidade de tempo O(n)
   pop = queue.shift
-  puts "Dequeued element (pop) = #{pop}"
-  puts "After removal, queue = #{queue}"
+  puts "Elemento desenfileirado (pop) = #{pop}"
+  puts "Após desenfileirar, queue = #{queue}"
 
-  # Get the queue size
+  # Obter o tamanho da fila
   size = queue.length
-  puts "Queue size = #{size}"
+  puts "Tamanho da fila = #{size}"
 
-  # Check whether the queue is empty
+  # Verificar se a fila está vazia
   is_empty = queue.empty?
-  puts "Queue is empty = #{is_empty}"
+  puts "A fila está vazia = #{is_empty}"
 end

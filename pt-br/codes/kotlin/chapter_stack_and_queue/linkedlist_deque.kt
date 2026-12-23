@@ -6,117 +6,117 @@
 
 package chapter_stack_and_queue
 
-/* Doubly linked list node */
+/* Nó da lista duplamente encadeada */
 class ListNode(var _val: Int) {
-    // Node value
-    var next: ListNode? = null // Reference to the next node
-    var prev: ListNode? = null // Reference to the previous node
+    // Valor do nó
+    var next: ListNode? = null // Referência ao próximo nó
+    var prev: ListNode? = null // Referência ao nó anterior
 }
 
-/* Deque backed by a doubly linked list */
+/* Fila dupla implementada com lista duplamente encadeada */
 class LinkedListDeque {
-    private var front: ListNode? = null // Head node (front)
-    private var rear: ListNode? = null // Tail node (rear)
-    private var queSize: Int = 0 // Deque size
+    private var front: ListNode? = null // Nó cabeça (front)
+    private var rear: ListNode? = null // Nó cauda (rear)
+    private var queSize: Int = 0 // Tamanho da fila dupla
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     fun size(): Int {
         return queSize
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* Add an element at either end */
+    /* Enfileirar em qualquer das extremidades */
     fun push(num: Int, isFront: Boolean) {
         val node = ListNode(num)
-        // If the list is empty, point both front and rear at node
+        // Se a lista encadeada estiver vazia, fazer front e rear apontarem para node
         if (isEmpty()) {
             rear = node
             front = rear
-            // Add at the front
+            // Enfileirar no início
         } else if (isFront) {
-            // Link node at the head of the list
+            // Adicionar node ao início da lista encadeada
             front?.prev = node
             node.next = front
-            front = node // Update the head
-            // Add at the rear
+            front = node // Atualizar o nó cabeça
+            // Enfileirar no fim
         } else {
-            // Link node at the tail of the list
+            // Adicionar node ao final da lista encadeada
             rear?.next = node
             node.prev = rear
-            rear = node // Update the tail
+            rear = node // Atualizar o nó cauda
         }
-        queSize++ // Update the deque size
+        queSize++ // Atualizar o tamanho da fila dupla
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     fun pushFirst(num: Int) {
         push(num, true)
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     fun pushLast(num: Int) {
         push(num, false)
     }
 
-    /* Remove an element from either end */
+    /* Desenfileirar de qualquer das extremidades */
     fun pop(isFront: Boolean): Int {
         if (isEmpty()) 
             throw IndexOutOfBoundsException()
         val _val: Int
-        // When the deque contains one element, the head and tail point to the same node
+        // Quando a fila dupla tem um único elemento, a cabeça e a cauda apontam para o mesmo nó
         if (queSize == 1) {
             _val = front!!._val
             front = null
             rear = null
         }
-        // Remove from the front
+        // Desenfileirar do início
         else if (isFront) {
-            _val = front!!._val // Save the head node's value
-            // Remove the head node
+            _val = front!!._val // Guardar o valor do nó cabeça
+            // Remover o nó cabeça
             val fNext = front!!.next
             fNext!!.prev = null
             front!!.next = null
-            front = fNext // Update the head
-            // Remove from the rear
+            front = fNext // Atualizar o nó cabeça
+            // Desenfileirar do fim
         } else {
-            _val = rear!!._val // Save the tail node's value
-            // Remove the tail node
+            _val = rear!!._val // Guardar o valor do nó cauda
+            // Remover o nó cauda
             val rPrev = rear!!.prev
             rPrev!!.next = null
             rear!!.prev = null
-            rear = rPrev // Update the tail
+            rear = rPrev // Atualizar o nó cauda
         }
-        queSize-- // Update the deque size
+        queSize-- // Atualizar o tamanho da fila dupla
         return _val
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     fun popFirst(): Int {
         return pop(true)
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     fun popLast(): Int {
         return pop(false)
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     fun peekFirst(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return front!!._val
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     fun peekLast(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return rear!!._val
     }
 
-    /* Return an array for printing */
+    /* Retornar um vetor para impressão */
     fun toArray(): IntArray {
         var node = front
         val res = IntArray(size())
@@ -128,38 +128,38 @@ class LinkedListDeque {
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     val deque = LinkedListDeque()
     deque.pushLast(3)
     deque.pushLast(2)
     deque.pushLast(5)
     println("deque = ${deque.toArray().contentToString()}")
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     val peekFirst = deque.peekFirst()
-    println("Front element (peekFirst) = $peekFirst")
+    println("Elemento do início (peekFirst) = $peekFirst")
     val peekLast = deque.peekLast()
-    println("Rear element (peekLast) = $peekLast")
+    println("Elemento do fim (peekLast) = $peekLast")
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     deque.pushLast(4)
-    println("After adding 4 at the rear, deque = ${deque.toArray().contentToString()}")
+    println("Após enfileirar 4 no fim, deque = ${deque.toArray().contentToString()}")
     deque.pushFirst(1)
-    println("After adding 1 at the front, deque = ${deque.toArray().contentToString()}")
+    println("Após enfileirar 1 no início, deque = ${deque.toArray().contentToString()}")
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     val popLast = deque.popLast()
-    println("Removed from the rear = ${popLast}, deque after removal = ${deque.toArray().contentToString()}")
+    println("Desenfileirado do fim = ${popLast}, após a remoção, deque = ${deque.toArray().contentToString()}")
     val popFirst = deque.popFirst()
-    println("Removed from the front = ${popFirst}, deque after removal = ${deque.toArray().contentToString()}")
+    println("Desenfileirado do início = ${popFirst}, após a remoção, deque = ${deque.toArray().contentToString()}")
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     val size = deque.size()
-    println("Deque size = $size")
+    println("Tamanho da fila dupla = $size")
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     val isEmpty = deque.isEmpty()
-    println("Deque is empty = $isEmpty")
+    println("A fila dupla está vazia = $isEmpty")
 }

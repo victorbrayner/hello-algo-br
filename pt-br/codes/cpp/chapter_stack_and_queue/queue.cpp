@@ -6,12 +6,12 @@
 
 #include "../utils/common.hpp"
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     queue<int> queue;
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     queue.push(1);
     queue.push(3);
     queue.push(2);
@@ -20,22 +20,22 @@ int main() {
     cout << "queue = ";
     printQueue(queue);
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     int front = queue.front();
-    cout << "Front element (front) = " << front << endl;
+    cout << "Elemento do início (front) = " << front << endl;
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     queue.pop();
-    cout << "Dequeued element (front) = " << front << ", queue after removal = ";
+    cout << "Elemento desenfileirado (front) = " << front << ", após desenfileirar, queue = ";
     printQueue(queue);
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     int size = queue.size();
-    cout << "Queue size = " << size << endl;
+    cout << "Tamanho da fila = " << size << endl;
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     bool empty = queue.empty();
-    cout << "Queue is empty = " << empty << endl;
+    cout << "A fila está vazia = " << empty << endl;
 
     return 0;
 }

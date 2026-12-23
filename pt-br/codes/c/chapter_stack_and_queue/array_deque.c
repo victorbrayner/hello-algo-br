@@ -6,112 +6,112 @@
 
 #include "../utils/common.h"
 
-/* Deque backed by a circular array */
+/* Fila dupla implementada com vetor circular */
 typedef struct {
-    int *nums;       // Array that stores the deque elements
-    int front;       // Index of the front element
-    int queSize;     // Number of elements in the deque
-    int queCapacity; // Deque capacity
+    int *nums;       // Vetor que armazena os elementos da fila dupla
+    int front;       // Índice do elemento do início da fila
+    int queSize;     // Número de elementos na fila dupla
+    int queCapacity; // Capacidade da fila dupla
 } ArrayDeque;
 
-/* Constructor */
+/* Construtor */
 ArrayDeque *newArrayDeque(int capacity) {
     ArrayDeque *deque = (ArrayDeque *)malloc(sizeof(ArrayDeque));
-    // Initialize the array
+    // Inicializar o vetor
     deque->queCapacity = capacity;
     deque->nums = (int *)malloc(sizeof(int) * deque->queCapacity);
     deque->front = deque->queSize = 0;
     return deque;
 }
 
-/* Destructor */
+/* Destrutor */
 void delArrayDeque(ArrayDeque *deque) {
     free(deque->nums);
     free(deque);
 }
 
-/* Get the deque capacity */
+/* Obter a capacidade da fila dupla */
 int capacity(ArrayDeque *deque) {
     return deque->queCapacity;
 }
 
-/* Get the deque size */
+/* Obter o tamanho da fila dupla */
 int size(ArrayDeque *deque) {
     return deque->queSize;
 }
 
-/* Check whether the deque is empty */
+/* Verificar se a fila dupla está vazia */
 bool empty(ArrayDeque *deque) {
     return deque->queSize == 0;
 }
 
-/* Compute the circular array index */
+/* Calcular o índice no vetor circular */
 int dequeIndex(ArrayDeque *deque, int i) {
-    // Use the remainder to wrap indices around the array
-    // When i goes past the end, wrap it back to the start
-    // When i goes before the start, wrap it around to the end
+    // Com o resto da divisão, ligar o final do vetor ao começo
+    // Quando i passa do final do vetor, volta ao começo
+    // Quando i passa do começo do vetor, volta ao final
     return ((i + capacity(deque)) % capacity(deque));
 }
 
-/* Add an element at the front */
+/* Enfileirar no início */
 void pushFirst(ArrayDeque *deque, int num) {
     if (deque->queSize == capacity(deque)) {
-        printf("Deque is full\r\n");
+        printf("A fila dupla está cheia\r\n");
         return;
     }
-    // Move the front index one slot to the left
-    // Use the remainder to wrap front to the end if it goes before the start
+    // Mover o índice do início da fila uma posição para a esquerda
+    // Com o resto da divisão, front volta ao final do vetor se passar do começo
     deque->front = dequeIndex(deque, deque->front - 1);
-    // Add num at the front
+    // Adicionar num ao início da fila
     deque->nums[deque->front] = num;
     deque->queSize++;
 }
 
-/* Add an element at the rear */
+/* Enfileirar no fim */
 void pushLast(ArrayDeque *deque, int num) {
     if (deque->queSize == capacity(deque)) {
-        printf("Deque is full\r\n");
+        printf("A fila dupla está cheia\r\n");
         return;
     }
-    // Compute the index one slot past the rear element
+    // Calcular o índice da posição logo após o último elemento da fila
     int rear = dequeIndex(deque, deque->front + deque->queSize);
-    // Add num at the rear
+    // Adicionar num ao fim da fila
     deque->nums[rear] = num;
     deque->queSize++;
 }
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 int peekFirst(ArrayDeque *deque) {
-    // Cannot access an element in an empty deque
+    // Não é possível consultar um elemento em uma fila dupla vazia
     assert(empty(deque) == 0);
     return deque->nums[deque->front];
 }
 
-/* Peek at the rear element */
+/* Consultar o elemento do fim */
 int peekLast(ArrayDeque *deque) {
-    // Cannot access an element in an empty deque
+    // Não é possível consultar um elemento em uma fila dupla vazia
     assert(empty(deque) == 0);
     int last = dequeIndex(deque, deque->front + deque->queSize - 1);
     return deque->nums[last];
 }
 
-/* Remove and return the front element */
+/* Desenfileirar do início */
 int popFirst(ArrayDeque *deque) {
     int num = peekFirst(deque);
-    // Advance the front index by one
+    // Avançar o índice do início da fila em uma posição
     deque->front = dequeIndex(deque, deque->front + 1);
     deque->queSize--;
     return num;
 }
 
-/* Remove and return the rear element */
+/* Desenfileirar do fim */
 int popLast(ArrayDeque *deque) {
     int num = peekLast(deque);
     deque->queSize--;
     return num;
 }
 
-/* Return an array for printing */
+/* Retornar um vetor para impressão */
 int *toArray(ArrayDeque *deque, int *queSize) {
     *queSize = deque->queSize;
     int *res = (int *)calloc(deque->queSize, sizeof(int));
@@ -123,9 +123,9 @@ int *toArray(ArrayDeque *deque, int *queSize) {
     return res;
 }
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     int capacity = 10;
     int queSize;
     ArrayDeque *deque = newArrayDeque(capacity);
@@ -135,37 +135,37 @@ int main() {
     printf("deque = ");
     printArray(toArray(deque, &queSize), queSize);
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     int peekFirstNum = peekFirst(deque);
-    printf("Front element (peekFirst) = %d\r\n", peekFirstNum);
+    printf("Elemento do início (peekFirst) = %d\r\n", peekFirstNum);
     int peekLastNum = peekLast(deque);
-    printf("Rear element (peekLast) = %d\r\n", peekLastNum);
+    printf("Elemento do fim (peekLast) = %d\r\n", peekLastNum);
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     pushLast(deque, 4);
-    printf("After adding 4 at the rear, deque = ");
+    printf("Após enfileirar 4 no fim, deque = ");
     printArray(toArray(deque, &queSize), queSize);
     pushFirst(deque, 1);
-    printf("After adding 1 at the front, deque = ");
+    printf("Após enfileirar 1 no início, deque = ");
     printArray(toArray(deque, &queSize), queSize);
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     int popLastNum = popLast(deque);
-    printf("Removed from the rear = %d, deque after removal = ", popLastNum);
+    printf("Desenfileirado do fim = %d, após a remoção, deque = ", popLastNum);
     printArray(toArray(deque, &queSize), queSize);
     int popFirstNum = popFirst(deque);
-    printf("Removed from the front = %d, deque after removal = ", popFirstNum);
+    printf("Desenfileirado do início = %d, após a remoção, deque = ", popFirstNum);
     printArray(toArray(deque, &queSize), queSize);
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     int dequeSize = size(deque);
-    printf("Deque size = %d\r\n", dequeSize);
+    printf("Tamanho da fila dupla = %d\r\n", dequeSize);
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     bool isEmpty = empty(deque);
-    printf("Deque is empty = %s\r\n", isEmpty ? "true" : "false");
+    printf("A fila dupla está vazia = %s\r\n", isEmpty ? "true" : "false");
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delArrayDeque(deque);
 
     return 0;

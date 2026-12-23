@@ -6,36 +6,36 @@
 
 import utils
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 class LinkedListQueue {
-    private var front: ListNode? // Head node
-    private var rear: ListNode? // Tail node
+    private var front: ListNode? // Nó cabeça
+    private var rear: ListNode? // Nó cauda
     private var _size: Int
 
     init() {
         _size = 0
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     func size() -> Int {
         _size
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     func push(num: Int) {
-        // Add a node containing num after the tail
+        // Adicionar um nó com num depois do nó cauda
         let node = ListNode(x: num)
-        // If the queue is empty, point both the head and tail at the new node
+        // Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
         if front == nil {
             front = node
             rear = node
         }
-        // If the queue has elements, link the new node after the tail
+        // Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
         else {
             rear?.next = node
             rear = node
@@ -43,25 +43,25 @@ class LinkedListQueue {
         _size += 1
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     @discardableResult
     func pop() -> Int {
         let num = peek()
-        // Remove the head node
+        // Remover o nó cabeça
         front = front?.next
         _size -= 1
         return num
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     func peek() -> Int {
         if isEmpty() {
-            fatalError("Queue is empty")
+            fatalError("A fila está vazia")
         }
         return front!.val
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     func toArray() -> [Int] {
         var node = front
         var res = Array(repeating: 0, count: size())
@@ -75,12 +75,12 @@ class LinkedListQueue {
 
 @main
 enum _LinkedListQueue {
-    /* Driver code */
+    /* Código de teste */
     static func main() {
-        /* Initialize the queue */
+        /* Inicializar a fila */
         let queue = LinkedListQueue()
 
-        /* Enqueue elements */
+        /* Enfileirar elementos */
         queue.push(num: 1)
         queue.push(num: 3)
         queue.push(num: 2)
@@ -88,20 +88,20 @@ enum _LinkedListQueue {
         queue.push(num: 4)
         print("queue = \(queue.toArray())")
 
-        /* Peek at the front element */
+        /* Consultar o elemento do início */
         let peek = queue.peek()
-        print("Front element (peek) = \(peek)")
+        print("Elemento do início (peek) = \(peek)")
 
-        /* Dequeue an element */
+        /* Desenfileirar um elemento */
         let pop = queue.pop()
-        print("Dequeued element (pop) = \(pop), queue after removal = \(queue.toArray())")
+        print("Elemento desenfileirado (pop) = \(pop), após desenfileirar, queue = \(queue.toArray())")
 
-        /* Get the queue size */
+        /* Obter o tamanho da fila */
         let size = queue.size()
-        print("Queue size = \(size)")
+        print("Tamanho da fila = \(size)")
 
-        /* Check whether the queue is empty */
+        /* Verificar se a fila está vazia */
         let isEmpty = queue.isEmpty()
-        print("Queue is empty = \(isEmpty)")
+        print("A fila está vazia = \(isEmpty)")
     }
 }

@@ -4,11 +4,11 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* Doubly linked list node */
+/* Nó da lista duplamente encadeada */
 class ListNode {
-    prev: ListNode | null; // Reference to the previous node
-    next: ListNode | null; // Reference to the next node
-    val: number; // Node value
+    prev: ListNode | null; // Referência ao nó anterior
+    next: ListNode | null; // Referência ao próximo nó
+    val: number; // Valor do nó
 
     constructor(val: number) {
         this.val = val;
@@ -17,11 +17,11 @@ class ListNode {
     }
 }
 
-/* Deque backed by a doubly linked list */
+/* Fila dupla implementada com lista duplamente encadeada */
 class LinkedListDeque {
-    private front: ListNode; // Head node (front)
-    private rear: ListNode; // Tail node (rear)
-    private queSize: number; // Deque size
+    private front: ListNode; // Nó cabeça (front)
+    private rear: ListNode; // Nó cauda (rear)
+    private queSize: number; // Tamanho da fila dupla
 
     constructor() {
         this.front = null;
@@ -29,103 +29,103 @@ class LinkedListDeque {
         this.queSize = 0;
     }
 
-    /* Add at the rear */
+    /* Enfileirar no fim */
     pushLast(val: number): void {
         const node: ListNode = new ListNode(val);
-        // If the list is empty, point both front and rear at node
+        // Se a lista encadeada estiver vazia, fazer front e rear apontarem para node
         if (this.queSize === 0) {
             this.front = node;
             this.rear = node;
         } else {
-            // Link node at the tail of the list
+            // Adicionar node ao final da lista encadeada
             this.rear.next = node;
             node.prev = this.rear;
-            this.rear = node; // Update the tail
+            this.rear = node; // Atualizar o nó cauda
         }
         this.queSize++;
     }
 
-    /* Add at the front */
+    /* Enfileirar no início */
     pushFirst(val: number): void {
         const node: ListNode = new ListNode(val);
-        // If the list is empty, point both front and rear at node
+        // Se a lista encadeada estiver vazia, fazer front e rear apontarem para node
         if (this.queSize === 0) {
             this.front = node;
             this.rear = node;
         } else {
-            // Link node at the head of the list
+            // Adicionar node ao início da lista encadeada
             this.front.prev = node;
             node.next = this.front;
-            this.front = node; // Update the head
+            this.front = node; // Atualizar o nó cabeça
         }
         this.queSize++;
     }
 
-    /* Remove from the rear */
+    /* Desenfileirar do fim */
     popLast(): number {
         if (this.queSize === 0) {
             return null;
         }
-        const value: number = this.rear!.val; // Save the tail node's value
-        // When the deque contains one element, the head and tail point to the same node
+        const value: number = this.rear!.val; // Guardar o valor do nó cauda
+        // Quando a fila dupla tem um único elemento, a cabeça e a cauda apontam para o mesmo nó
         if (this.queSize === 1) {
             this.front = null;
             this.rear = null;
         }
-        // Remove the tail node
+        // Remover o nó cauda
         else {
             let temp: ListNode = this.rear!.prev;
             temp!.next = null;
             this.rear!.prev = null;
-            this.rear = temp; // Update the tail
+            this.rear = temp; // Atualizar o nó cauda
         }
         this.queSize--;
         return value;
     }
 
-    /* Remove from the front */
+    /* Desenfileirar do início */
     popFirst(): number {
         if (this.queSize === 0) {
             return null;
         }
-        const value: number = this.front.val; // Save the head node's value
-        // When the deque contains one element, the head and tail point to the same node
+        const value: number = this.front.val; // Guardar o valor do nó cabeça
+        // Quando a fila dupla tem um único elemento, a cabeça e a cauda apontam para o mesmo nó
         if (this.queSize === 1) {
             this.front = null;
             this.rear = null;
         }
-        // Remove the head node
+        // Remover o nó cabeça
         else {
             let temp: ListNode = this.front!.next;
             temp!.prev = null;
             this.front!.next = null;
-            this.front = temp; // Update the head
+            this.front = temp; // Atualizar o nó cabeça
         }
         this.queSize--;
         return value;
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     peekLast(): number {
         return this.queSize === 0 ? null : this.rear.val;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     peekFirst(): number {
         return this.queSize === 0 ? null : this.front.val;
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     size(): number {
         return this.queSize;
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     isEmpty(): boolean {
         return this.queSize === 0;
     }
 
-    /* Print the deque */
+    /* Imprimir a fila dupla */
     print(): void {
         const arr: number[] = [];
         let temp: ListNode = this.front;
@@ -137,8 +137,8 @@ class LinkedListDeque {
     }
 }
 
-/* Driver code */
-/* Initialize the deque */
+/* Código de teste */
+/* Inicializar a fila dupla */
 const linkedListDeque: LinkedListDeque = new LinkedListDeque();
 linkedListDeque.pushLast(3);
 linkedListDeque.pushLast(2);
@@ -146,32 +146,32 @@ linkedListDeque.pushLast(5);
 console.log('linkedListDeque = ');
 linkedListDeque.print();
 
-/* Peek at the front and rear elements */
+/* Consultar os elementos do início e do fim */
 const peekFirst: number = linkedListDeque.peekFirst();
-console.log('Front element (peekFirst) = ' + peekFirst);
+console.log('Elemento do início (peekFirst) = ' + peekFirst);
 const peekLast: number = linkedListDeque.peekLast();
-console.log('Rear element (peekLast) = ' + peekLast);
+console.log('Elemento do fim (peekLast) = ' + peekLast);
 
-/* Add elements to the deque */
+/* Enfileirar elementos */
 linkedListDeque.pushLast(4);
-console.log('After adding 4 at the rear, linkedListDeque = ');
+console.log('Após enfileirar 4 no fim, linkedListDeque = ');
 linkedListDeque.print();
 linkedListDeque.pushFirst(1);
-console.log('After adding 1 at the front, linkedListDeque = ');
+console.log('Após enfileirar 1 no início, linkedListDeque = ');
 linkedListDeque.print();
 
-/* Remove elements from both ends */
+/* Desenfileirar elementos das duas extremidades */
 const popLast: number = linkedListDeque.popLast();
-console.log('Removed from the rear = ' + popLast + ', linkedListDeque after removal = ');
+console.log('Desenfileirado do fim = ' + popLast + ', após a remoção, linkedListDeque = ');
 linkedListDeque.print();
 const popFirst: number = linkedListDeque.popFirst();
-console.log('Removed from the front = ' + popFirst + ', linkedListDeque after removal = ');
+console.log('Desenfileirado do início = ' + popFirst + ', após a remoção, linkedListDeque = ');
 linkedListDeque.print();
 
-/* Get the deque size */
+/* Obter o tamanho da fila dupla */
 const size: number = linkedListDeque.size();
-console.log('Deque size = ' + size);
+console.log('Tamanho da fila dupla = ' + size);
 
-/* Check whether the deque is empty */
+/* Verificar se a fila dupla está vazia */
 const isEmpty: boolean = linkedListDeque.isEmpty();
-console.log('Deque is empty = ' + isEmpty);
+console.log('A fila dupla está vazia = ' + isEmpty);

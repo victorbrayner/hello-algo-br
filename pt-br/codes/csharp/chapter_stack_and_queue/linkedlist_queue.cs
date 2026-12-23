@@ -6,9 +6,9 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 class LinkedListQueue {
-    ListNode? front, rear;  // front points to the head node and rear to the tail node 
+    ListNode? front, rear;  // front aponta para o nó cabeça e rear, para o nó cauda 
     int queSize = 0;
 
     public LinkedListQueue() {
@@ -16,25 +16,25 @@ class LinkedListQueue {
         rear = null;
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     public int Size() {
         return queSize;
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     public void Push(int num) {
-        // Add a node containing num after the tail
+        // Adicionar um nó com num depois do nó cauda
         ListNode node = new(num);
-        // If the queue is empty, point both the head and tail at the new node
+        // Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
         if (front == null) {
             front = node;
             rear = node;
-            // If the queue has elements, link the new node after the tail
+            // Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
         } else if (rear != null) {
             rear.next = node;
             rear = node;
@@ -42,23 +42,23 @@ class LinkedListQueue {
         queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     public int Pop() {
         int num = Peek();
-        // Remove the head node
+        // Remover o nó cabeça
         front = front?.next;
         queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     public int Peek() {
         if (IsEmpty())
             throw new Exception();
         return front!.val;
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     public int[] ToArray() {
         if (front == null)
             return [];
@@ -76,10 +76,10 @@ class LinkedListQueue {
 public class linkedlist_queue {
     [Test]
     public void Test() {
-        /* Initialize the queue */
+        /* Inicializar a fila */
         LinkedListQueue queue = new();
 
-        /* Enqueue elements */
+        /* Enfileirar elementos */
         queue.Push(1);
         queue.Push(3);
         queue.Push(2);
@@ -87,20 +87,20 @@ public class linkedlist_queue {
         queue.Push(4);
         Console.WriteLine("queue = " + string.Join(",", queue.ToArray()));
 
-        /* Peek at the front element */
+        /* Consultar o elemento do início */
         int peek = queue.Peek();
-        Console.WriteLine("Front element (peek) = " + peek);
+        Console.WriteLine("Elemento do início (peek) = " + peek);
 
-        /* Dequeue an element */
+        /* Desenfileirar um elemento */
         int pop = queue.Pop();
-        Console.WriteLine("Dequeued element (pop) = " + pop + ", queue after removal = " + string.Join(",", queue.ToArray()));
+        Console.WriteLine("Elemento desenfileirado (pop) = " + pop + ", após desenfileirar, queue = " + string.Join(",", queue.ToArray()));
 
-        /* Get the queue size */
+        /* Obter o tamanho da fila */
         int size = queue.Size();
-        Console.WriteLine("Queue size = " + size);
+        Console.WriteLine("Tamanho da fila = " + size);
 
-        /* Check whether the queue is empty */
+        /* Verificar se a fila está vazia */
         bool isEmpty = queue.IsEmpty();
-        Console.WriteLine("Queue is empty = " + isEmpty);
+        Console.WriteLine("A fila está vazia = " + isEmpty);
     }
 }

@@ -9,36 +9,36 @@ namespace hello_algo.chapter_stack_and_queue;
 public class deque {
     [Test]
     public void Test() {
-        /* Initialize the deque */
-        // Use a LinkedList as a deque in C#
+        /* Inicializar a fila dupla */
+        // Em C#, usar LinkedList como fila dupla
         LinkedList<int> deque = new();
 
-        /* Add elements to the deque */
-        deque.AddLast(2);   // Add at the rear
+        /* Enfileirar elementos */
+        deque.AddLast(2);   // Enfileirar no fim
         deque.AddLast(5);
         deque.AddLast(4);
-        deque.AddFirst(3);  // Add at the front
+        deque.AddFirst(3);  // Enfileirar no início
         deque.AddFirst(1);
         Console.WriteLine("deque = " + string.Join(",", deque));
 
-        /* Peek at the front and rear elements */
-        int? peekFirst = deque.First?.Value;  // Front element
-        Console.WriteLine("Front element (peekFirst) = " + peekFirst);
-        int? peekLast = deque.Last?.Value;    // Rear element
-        Console.WriteLine("Rear element (peekLast) = " + peekLast);
+        /* Consultar os elementos do início e do fim */
+        int? peekFirst = deque.First?.Value;  // Elemento do início
+        Console.WriteLine("Elemento do início (peekFirst) = " + peekFirst);
+        int? peekLast = deque.Last?.Value;    // Elemento do fim
+        Console.WriteLine("Elemento do fim (peekLast) = " + peekLast);
 
-        /* Remove elements from both ends */
-        deque.RemoveFirst();  // Remove the front element
-        Console.WriteLine("After removing the front element, deque = " + string.Join(",", deque));
-        deque.RemoveLast();   // Remove the rear element
-        Console.WriteLine("After removing the rear element, deque = " + string.Join(",", deque));
+        /* Desenfileirar elementos das duas extremidades */
+        deque.RemoveFirst();  // Remover o elemento do início
+        Console.WriteLine("Após remover o elemento do início, deque = " + string.Join(",", deque));
+        deque.RemoveLast();   // Remover o elemento do fim
+        Console.WriteLine("Após remover o elemento do fim, deque = " + string.Join(",", deque));
 
-        /* Get the deque size */
+        /* Obter o tamanho da fila dupla */
         int size = deque.Count;
-        Console.WriteLine("Deque size = " + size);
+        Console.WriteLine("Tamanho da fila dupla = " + size);
 
-        /* Check whether the deque is empty */
+        /* Verificar se a fila dupla está vazia */
         bool isEmpty = deque.Count == 0;
-        Console.WriteLine("Deque is empty = " + isEmpty);
+        Console.WriteLine("A fila dupla está vazia = " + isEmpty);
     }
 }

@@ -6,13 +6,13 @@
 
 use hello_algo_rust::include::print_util;
 
-/* Driver code */
+/* Código de teste */
 pub fn main() {
-    // Initialize the stack
-    // In Rust, Vec is the recommended choice for a stack
+    // Inicializar a pilha
+    // Em Rust, recomenda-se usar Vec como pilha
     let mut stack: Vec<i32> = Vec::new();
 
-    // Push elements onto the stack
+    // Empilhar elementos
     stack.push(1);
     stack.push(3);
     stack.push(2);
@@ -21,20 +21,20 @@ pub fn main() {
     print!("stack = ");
     print_util::print_array(&stack);
 
-    // Peek at the top element
+    // Consultar o elemento do topo
     let peek = stack.last().unwrap();
-    print!("\nTop element (peek) = {peek}");
+    print!("\nElemento do topo (peek) = {peek}");
 
-    // Pop the top element
+    // Desempilhar um elemento
     let pop = stack.pop().unwrap();
-    print!("\nPopped element (pop) = {pop}, stack after the pop = ");
+    print!("\nElemento desempilhado (pop) = {pop}, após desempilhar, stack = ");
     print_util::print_array(&stack);
 
-    // Get the stack size
+    // Obter o tamanho da pilha
     let size = stack.len();
-    print!("\nStack size = {size}");
+    print!("\nTamanho da pilha = {size}");
 
-    // Check whether the stack is empty
+    // Verificar se a pilha está vazia
     let is_empty = stack.is_empty();
-    print!("\nStack is empty = {is_empty}");
+    print!("\nA pilha está vazia = {is_empty}");
 }

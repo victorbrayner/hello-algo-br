@@ -6,26 +6,26 @@
 
 import '../utils/list_node.dart';
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 class LinkedListStack {
-  ListNode? _stackPeek; // Use the head node as the top of the stack
-  int _stkSize = 0; // Stack size
+  ListNode? _stackPeek; // Usar o nó cabeça como topo da pilha
+  int _stkSize = 0; // Tamanho da pilha
 
   LinkedListStack() {
     _stackPeek = null;
   }
 
-  /* Get the stack size */
+  /* Obter o tamanho da pilha */
   int size() {
     return _stkSize;
   }
 
-  /* Check whether the stack is empty */
+  /* Verificar se a pilha está vazia */
   bool isEmpty() {
     return _stkSize == 0;
   }
 
-  /* Push an element onto the stack */
+  /* Empilhar um elemento */
   void push(int _num) {
     final ListNode node = ListNode(_num);
     node.next = _stackPeek;
@@ -33,7 +33,7 @@ class LinkedListStack {
     _stkSize++;
   }
 
-  /* Remove and return the top element */
+  /* Desempilhar o elemento do topo */
   int pop() {
     final int _num = peek();
     _stackPeek = _stackPeek!.next;
@@ -41,15 +41,15 @@ class LinkedListStack {
     return _num;
   }
 
-  /* Peek at the top element */
+  /* Consultar o elemento do topo */
   int peek() {
     if (_stackPeek == null) {
-      throw Exception("Stack is empty");
+      throw Exception("A pilha está vazia");
     }
     return _stackPeek!.val;
   }
 
-  /* Return the linked list elements as a List */
+  /* Retornar os elementos da lista encadeada em uma List */
   List<int> toList() {
     ListNode? node = _stackPeek;
     List<int> list = [];
@@ -62,12 +62,12 @@ class LinkedListStack {
   }
 }
 
-/* Driver code */
+/* Código de teste */
 void main() {
-  /* Initialize the stack */
+  /* Inicializar a pilha */
   final LinkedListStack stack = LinkedListStack();
 
-  /* Push elements onto the stack */
+  /* Empilhar elementos */
   stack.push(1);
   stack.push(3);
   stack.push(2);
@@ -75,19 +75,19 @@ void main() {
   stack.push(4);
   print("stack = ${stack.toList()}");
 
-  /* Peek at the top element */
+  /* Consultar o elemento do topo */
   final int peek = stack.peek();
-  print("Top element (peek) = $peek");
+  print("Elemento do topo (peek) = $peek");
 
-  /* Pop the top element */
+  /* Desempilhar um elemento */
   final int pop = stack.pop();
-  print("Popped element (pop) = $pop, stack after the pop = ${stack.toList()}");
+  print("Elemento desempilhado (pop) = $pop, após desempilhar, stack = ${stack.toList()}");
 
-  /* Get the stack size */
+  /* Obter o tamanho da pilha */
   final int size = stack.size();
-  print("Stack size = $size");
+  print("Tamanho da pilha = $size");
 
-  /* Check whether the stack is empty */
+  /* Verificar se a pilha está vazia */
   final bool isEmpty = stack.isEmpty();
-  print("Stack is empty = $isEmpty");
+  print("A pilha está vazia = $isEmpty");
 }

@@ -8,30 +8,30 @@ import (
 	"container/list"
 )
 
-/* Deque backed by a doubly linked list */
+/* Fila dupla implementada com lista duplamente encadeada */
 type linkedListDeque struct {
-	// Use the standard list package
+	// Usar o pacote padrão list
 	data *list.List
 }
 
-/* Initialize the deque */
+/* Inicializar a fila dupla */
 func newLinkedListDeque() *linkedListDeque {
 	return &linkedListDeque{
 		data: list.New(),
 	}
 }
 
-/* Add an element at the front */
+/* Enfileirar no início */
 func (s *linkedListDeque) pushFirst(value any) {
 	s.data.PushFront(value)
 }
 
-/* Add an element at the rear */
+/* Enfileirar no fim */
 func (s *linkedListDeque) pushLast(value any) {
 	s.data.PushBack(value)
 }
 
-/* Remove and return the front element */
+/* Desenfileirar do início */
 func (s *linkedListDeque) popFirst() any {
 	if s.isEmpty() {
 		return nil
@@ -41,7 +41,7 @@ func (s *linkedListDeque) popFirst() any {
 	return e.Value
 }
 
-/* Remove and return the rear element */
+/* Desenfileirar do fim */
 func (s *linkedListDeque) popLast() any {
 	if s.isEmpty() {
 		return nil
@@ -51,7 +51,7 @@ func (s *linkedListDeque) popLast() any {
 	return e.Value
 }
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 func (s *linkedListDeque) peekFirst() any {
 	if s.isEmpty() {
 		return nil
@@ -60,7 +60,7 @@ func (s *linkedListDeque) peekFirst() any {
 	return e.Value
 }
 
-/* Peek at the rear element */
+/* Consultar o elemento do fim */
 func (s *linkedListDeque) peekLast() any {
 	if s.isEmpty() {
 		return nil
@@ -69,17 +69,17 @@ func (s *linkedListDeque) peekLast() any {
 	return e.Value
 }
 
-/* Get the deque size */
+/* Obter o tamanho da fila dupla */
 func (s *linkedListDeque) size() int {
 	return s.data.Len()
 }
 
-/* Check whether the deque is empty */
+/* Verificar se a fila dupla está vazia */
 func (s *linkedListDeque) isEmpty() bool {
 	return s.data.Len() == 0
 }
 
-/* Return the list for printing */
+/* Retornar a lista para impressão */
 func (s *linkedListDeque) toList() *list.List {
 	return s.data
 }

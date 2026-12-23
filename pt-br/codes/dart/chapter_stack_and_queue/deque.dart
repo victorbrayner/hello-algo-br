@@ -7,36 +7,36 @@
 import 'dart:collection';
 
 void main() {
-  /* Initialize the deque */
+  /* Inicializar a fila dupla */
   final Queue<int> deque = Queue();
   deque.addFirst(3);
   deque.addLast(2);
   deque.addLast(5);
   print("deque = $deque");
 
-  /* Peek at the front and rear elements */
+  /* Consultar os elementos do início e do fim */
   final int peekFirst = deque.first;
-  print("Front element (peekFirst) = $peekFirst");
+  print("Elemento do início (peekFirst) = $peekFirst");
   final int peekLast = deque.last;
-  print("Rear element (peekLast) = $peekLast");
+  print("Elemento do fim (peekLast) = $peekLast");
 
-  /* Add elements to the deque */
+  /* Enfileirar elementos */
   deque.addLast(4);
-  print("After adding 4 at the rear, deque = $deque");
+  print("Após enfileirar 4 no fim, deque = $deque");
   deque.addFirst(1);
-  print("After adding 1 at the front, deque = $deque");
+  print("Após enfileirar 1 no início, deque = $deque");
 
-  /* Remove elements from both ends */
+  /* Desenfileirar elementos das duas extremidades */
   final int popLast = deque.removeLast();
-  print("Removed from the rear = $popLast, deque after removal = $deque");
+  print("Desenfileirado do fim = $popLast, após a remoção, deque = $deque");
   final int popFirst = deque.removeFirst();
-  print("Removed from the front = $popFirst, deque after removal = $deque");
+  print("Desenfileirado do início = $popFirst, após a remoção, deque = $deque");
 
-  /* Get the deque size */
+  /* Obter o tamanho da fila dupla */
   final int size = deque.length;
-  print("Deque size = $size");
+  print("Tamanho da fila dupla = $size");
 
-  /* Check whether the deque is empty */
+  /* Verificar se a fila dupla está vazia */
   final bool isEmpty = deque.isEmpty;
-  print("Deque is empty = $isEmpty");
+  print("A fila dupla está vazia = $isEmpty");
 }

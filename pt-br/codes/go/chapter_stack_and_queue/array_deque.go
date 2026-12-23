@@ -6,15 +6,15 @@ package chapter_stack_and_queue
 
 import "fmt"
 
-/* Deque backed by a circular array */
+/* Fila dupla implementada com vetor circular */
 type arrayDeque struct {
-	nums        []int // Array that stores the deque elements
-	front       int   // Index of the front element
-	queSize     int   // Deque size
-	queCapacity int   // Deque capacity (the maximum number of elements it can hold)
+	nums        []int // Vetor que armazena os elementos da fila dupla
+	front       int   // Índice do elemento do início da fila
+	queSize     int   // Tamanho da fila dupla
+	queCapacity int   // Capacidade da fila dupla (número máximo de elementos)
 }
 
-/* Initialize the deque */
+/* Inicializar a fila dupla */
 func newArrayDeque(queCapacity int) *arrayDeque {
 	return &arrayDeque{
 		nums:        make([]int, queCapacity),
@@ -24,64 +24,64 @@ func newArrayDeque(queCapacity int) *arrayDeque {
 	}
 }
 
-/* Get the deque size */
+/* Obter o tamanho da fila dupla */
 func (q *arrayDeque) size() int {
 	return q.queSize
 }
 
-/* Check whether the deque is empty */
+/* Verificar se a fila dupla está vazia */
 func (q *arrayDeque) isEmpty() bool {
 	return q.queSize == 0
 }
 
-/* Compute the circular array index */
+/* Calcular o índice no vetor circular */
 func (q *arrayDeque) index(i int) int {
-	// Use the remainder to wrap indices around the array
-	// When i goes past the end, wrap it back to the start
-	// When i goes before the start, wrap it around to the end
+	// Com o resto da divisão, ligar o final do vetor ao começo
+	// Quando i passa do final do vetor, volta ao começo
+	// Quando i passa do começo do vetor, volta ao final
 	return (i + q.queCapacity) % q.queCapacity
 }
 
-/* Add an element at the front */
+/* Enfileirar no início */
 func (q *arrayDeque) pushFirst(num int) {
 	if q.queSize == q.queCapacity {
-		fmt.Println("Deque is full")
+		fmt.Println("A fila dupla está cheia")
 		return
 	}
-	// Move the front index one slot to the left
-	// Use the remainder to wrap front to the end if it goes before the start
+	// Mover o índice do início da fila uma posição para a esquerda
+	// Com o resto da divisão, front volta ao final do vetor se passar do começo
 	q.front = q.index(q.front - 1)
-	// Add num at the front
+	// Adicionar num ao início da fila
 	q.nums[q.front] = num
 	q.queSize++
 }
 
-/* Add an element at the rear */
+/* Enfileirar no fim */
 func (q *arrayDeque) pushLast(num int) {
 	if q.queSize == q.queCapacity {
-		fmt.Println("Deque is full")
+		fmt.Println("A fila dupla está cheia")
 		return
 	}
-	// Compute the index one slot past the rear element
+	// Calcular o índice da posição logo após o último elemento da fila
 	rear := q.index(q.front + q.queSize)
-	// Add num at the rear
+	// Adicionar num ao fim da fila
 	q.nums[rear] = num
 	q.queSize++
 }
 
-/* Remove and return the front element */
+/* Desenfileirar do início */
 func (q *arrayDeque) popFirst() any {
 	num := q.peekFirst()
 	if num == nil {
 		return nil
 	}
-	// Advance the front index by one
+	// Avançar o índice do início da fila em uma posição
 	q.front = q.index(q.front + 1)
 	q.queSize--
 	return num
 }
 
-/* Remove and return the rear element */
+/* Desenfileirar do fim */
 func (q *arrayDeque) popLast() any {
 	num := q.peekLast()
 	if num == nil {
@@ -91,7 +91,7 @@ func (q *arrayDeque) popLast() any {
 	return num
 }
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 func (q *arrayDeque) peekFirst() any {
 	if q.isEmpty() {
 		return nil
@@ -99,19 +99,19 @@ func (q *arrayDeque) peekFirst() any {
 	return q.nums[q.front]
 }
 
-/* Peek at the rear element */
+/* Consultar o elemento do fim */
 func (q *arrayDeque) peekLast() any {
 	if q.isEmpty() {
 		return nil
 	}
-	// Compute the index of the rear element
+	// Calcular o índice do último elemento da fila
 	last := q.index(q.front + q.queSize - 1)
 	return q.nums[last]
 }
 
-/* Return a slice for printing */
+/* Retornar um slice para impressão */
 func (q *arrayDeque) toSlice() []int {
-	// Copy only the elements currently in the deque
+	// Copiar apenas os elementos que estão na fila dupla
 	res := make([]int, q.queSize)
 	for i, j := 0, q.front; i < q.queSize; i++ {
 		res[i] = q.nums[q.index(j)]

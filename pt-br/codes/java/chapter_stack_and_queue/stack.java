@@ -10,10 +10,10 @@ import java.util.*;
 
 public class stack {
     public static void main(String[] args) {
-        /* Initialize the stack */
+        /* Inicializar a pilha */
         Stack<Integer> stack = new Stack<>();
 
-        /* Push elements onto the stack */
+        /* Empilhar elementos */
         stack.push(1);
         stack.push(3);
         stack.push(2);
@@ -21,20 +21,20 @@ public class stack {
         stack.push(4);
         System.out.println("stack = " + stack);
 
-        /* Peek at the top element */
+        /* Consultar o elemento do topo */
         int peek = stack.peek();
-        System.out.println("Top element (peek) = " + peek);
+        System.out.println("Elemento do topo (peek) = " + peek);
 
-        /* Pop the top element */
+        /* Desempilhar um elemento */
         int pop = stack.pop();
-        System.out.println("Popped element (pop) = " + pop + ", stack after the pop = " + stack);
+        System.out.println("Elemento desempilhado (pop) = " + pop + ", após desempilhar, stack = " + stack);
 
-        /* Get the stack size */
+        /* Obter o tamanho da pilha */
         int size = stack.size();
-        System.out.println("Stack size = " + size);
+        System.out.println("Tamanho da pilha = " + size);
 
-        /* Check whether the stack is empty */
+        /* Verificar se a pilha está vazia */
         boolean isEmpty = stack.isEmpty();
-        System.out.println("Stack is empty = " + isEmpty);
+        System.out.println("A pilha está vazia = " + isEmpty);
     }
 }

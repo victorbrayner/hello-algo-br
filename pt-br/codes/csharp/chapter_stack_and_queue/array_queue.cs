@@ -6,65 +6,65 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 class ArrayQueue {
-    int[] nums;  // Array that stores the queue elements
-    int front;   // Index of the front element
-    int queSize; // Queue size
+    int[] nums;  // Vetor que armazena os elementos da fila
+    int front;   // Índice do elemento do início da fila
+    int queSize; // Tamanho da fila
 
     public ArrayQueue(int capacity) {
         nums = new int[capacity];
         front = queSize = 0;
     }
 
-    /* Get the queue capacity */
+    /* Obter a capacidade da fila */
     int Capacity() {
         return nums.Length;
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     public int Size() {
         return queSize;
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     public bool IsEmpty() {
         return queSize == 0;
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     public void Push(int num) {
         if (queSize == Capacity()) {
-            Console.WriteLine("Queue is full");
+            Console.WriteLine("A fila está cheia");
             return;
         }
-        // Compute the index one slot past the rear element
-        // Use the remainder to wrap rear back to the start of the array
+        // Calcular o índice da posição logo após o último elemento da fila
+        // Com o resto da divisão, rear volta ao começo do vetor se passar do final
         int rear = (front + queSize) % Capacity();
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num;
         queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     public int Pop() {
         int num = Peek();
-        // Advance the front index by one, wrapping to the start if it passes the end
+        // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
         front = (front + 1) % Capacity();
         queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     public int Peek() {
         if (IsEmpty())
             throw new Exception();
         return nums[front];
     }
 
-    /* Return the queue elements as an array */
+    /* Retornar os elementos da fila em um vetor */
     public int[] ToArray() {
-        // Copy only the elements currently in the queue
+        // Copiar apenas os elementos que estão na fila
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[j % this.Capacity()];
@@ -76,11 +76,11 @@ class ArrayQueue {
 public class array_queue {
     [Test]
     public void Test() {
-        /* Initialize the queue */
+        /* Inicializar a fila */
         int capacity = 10;
         ArrayQueue queue = new(capacity);
 
-        /* Enqueue elements */
+        /* Enfileirar elementos */
         queue.Push(1);
         queue.Push(3);
         queue.Push(2);
@@ -88,27 +88,27 @@ public class array_queue {
         queue.Push(4);
         Console.WriteLine("queue = " + string.Join(",", queue.ToArray()));
 
-        /* Peek at the front element */
+        /* Consultar o elemento do início */
         int peek = queue.Peek();
-        Console.WriteLine("Front element (peek) = " + peek);
+        Console.WriteLine("Elemento do início (peek) = " + peek);
 
-        /* Dequeue an element */
+        /* Desenfileirar um elemento */
         int pop = queue.Pop();
-        Console.WriteLine("Dequeued element (pop) = " + pop + ", queue after removal = " + string.Join(",", queue.ToArray()));
+        Console.WriteLine("Elemento desenfileirado (pop) = " + pop + ", após desenfileirar, queue = " + string.Join(",", queue.ToArray()));
 
-        /* Get the queue size */
+        /* Obter o tamanho da fila */
         int size = queue.Size();
-        Console.WriteLine("Queue size = " + size);
+        Console.WriteLine("Tamanho da fila = " + size);
 
-        /* Check whether the queue is empty */
+        /* Verificar se a fila está vazia */
         bool isEmpty = queue.IsEmpty();
-        Console.WriteLine("Queue is empty = " + isEmpty);
+        Console.WriteLine("A fila está vazia = " + isEmpty);
 
-        /* Test the circular array */
+        /* Testar o vetor circular */
         for (int i = 0; i < 10; i++) {
             queue.Push(i);
             queue.Pop();
-            Console.WriteLine("After round " + i + " of enqueueing and dequeueing, queue = " + string.Join(",", queue.ToArray()));
+            Console.WriteLine("Após a rodada " + i + " de enfileirar e desenfileirar, queue = " + string.Join(",", queue.ToArray()));
         }
     }
 }

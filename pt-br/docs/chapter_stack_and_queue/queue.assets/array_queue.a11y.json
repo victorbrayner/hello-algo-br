@@ -19,39 +19,39 @@
     }
   },
   "context": [
-    "The queue is on the left and the vertical array is on the right. The label between them reads “Array implementation / Queue interface.” Both run from front to rear down the page. Moving down means increasing the index, just as moving right does in the discussion of a horizontal array that follows."
+    "A fila está à esquerda, e o vetor, na vertical, à direita. O rótulo entre eles diz “Implementação com vetor / Interface da fila”. Os dois vão do início ao fim, de cima para baixo. Descer significa aumentar o índice, assim como ir para a direita na explicação seguinte, que trata de um vetor horizontal."
   ],
   "description": [
-    "None of these three frames wraps past the end of the array. Here rear = front + size gives the next slot to write, just past the last element. The active indices form the closed interval [front, rear - 1]. Gray dashed cells and ellipses at both ends show the rest of the array. A slot leaving the active range does not imply that its old value has been cleared."
+    "Nenhum destes três quadros passa do final do vetor. Aqui, rear = front + size indica a próxima posição de escrita, logo após o último elemento. Os índices ativos formam o intervalo fechado [front, rear - 1]. Posições em cinza tracejado e reticências nas duas pontas representam o restante do vetor. Quando uma posição sai do intervalo ativo, isso não quer dizer que o valor antigo foi apagado."
   ],
   "frames": [
     {
-      "announcement": "The array-based queue starts as [1, 3, 2, 5], with size = 4. The front index points to the first element, 1, and rear points to the empty slot after the last element, 5.",
+      "announcement": "A fila implementada com vetor começa como [1, 3, 2, 5], com size = 4. O índice front aponta para o primeiro elemento, 1, e rear aponta para a posição vazia depois do último elemento, 5.",
       "book_path": "chapter_stack_and_queue/queue.assets/array_queue_step1.png",
-      "explanation": "The queue starts as [1, 3, 2, 5], with size = 4. The orange front marker points to 1. The teal rear marker, calculated as front + 4, points to the first empty slot below 5. The callout explains that front marks the first element and rear is one past the index of the last.",
+      "explanation": "A fila começa como [1, 3, 2, 5], com size = 4. O marcador laranja front aponta para 1. O marcador verde-azulado rear, calculado como front + 4, aponta para a primeira posição vazia abaixo de 5. O quadro de texto explica que front marca o primeiro elemento e rear fica uma posição depois do último.",
       "id": "source-67",
-      "key_state": "Initial queue: [1, 3, 2, 5], size = 4. The front index points to 1, and rear = front + size points to the empty slot below 5.",
-      "title": "Initial queue: locate the active range"
+      "key_state": "Fila inicial: [1, 3, 2, 5], size = 4. O índice front aponta para 1, e rear = front + size aponta para a posição vazia abaixo de 5.",
+      "title": "Fila inicial: localizar o intervalo ativo"
     },
     {
-      "announcement": "The call push(4) writes 4 at index rear and increases size to 5. The queue is now [1, 3, 2, 5, 4].",
+      "announcement": "A chamada push(4) grava 4 no índice rear e aumenta size para 5. A fila agora é [1, 3, 2, 5, 4].",
       "book_path": "chapter_stack_and_queue/queue.assets/array_queue_step2_push.png",
-      "explanation": "The callout for push(4) lists three steps: calculate rear, insert the element at rear, and increment size by 1. Using the old size of 4 gives the empty slot below 5. Write the teal 4 there, then increase size to 5. The queue is now [1, 3, 2, 5, 4], and front still points to 1. The figure leaves rear at the slot where 4 was written. Recalculating it with the new size would place it at the empty slot immediately below 4.",
+      "explanation": "O quadro de texto de push(4) lista três passos: calcular rear, inserir o elemento em rear e aumentar size em 1. Com o size antigo, 4, chega-se à posição vazia abaixo de 5. O 4 verde-azulado é gravado ali, e size aumenta para 5. A fila agora é [1, 3, 2, 5, 4], e front ainda aponta para 1. A figura mantém rear na posição em que 4 foi gravado. Recalculá-lo com o novo size o colocaria na posição vazia logo abaixo de 4.",
       "id": "source-68",
-      "key_state": "After push(4), the queue is [1, 3, 2, 5, 4], size = 5, and front points to 1. The figure shows rear at the slot where 4 was written.",
-      "title": "Enqueue 4 at index rear"
+      "key_state": "Após push(4), a fila é [1, 3, 2, 5, 4], size = 5 e front aponta para 1. A figura mostra rear na posição em que 4 foi gravado.",
+      "title": "Enfileirar 4 no índice rear"
     },
     {
-      "announcement": "The call pop() moves front down to 3 and reduces size to 4. Element 1 leaves the queue, and the remaining elements [3, 2, 5, 4] stay in place.",
+      "announcement": "A chamada pop() move front para baixo, até 3, e diminui size para 4. O elemento 1 sai da fila, e os elementos restantes, [3, 2, 5, 4], ficam no lugar.",
       "book_path": "chapter_stack_and_queue/queue.assets/array_queue_step3_pop.png",
-      "explanation": "The call pop() removes and returns the old front element, 1. The callout says to increment front by 1 and decrement size by 1. The front marker moves down one slot to 3, and size drops from 5 to 4. The active queue is now [3, 2, 5, 4], with all four elements still in their original slots. A dashed outline marks the old slot for 1 as outside the active range. This frame has no rear marker.",
+      "explanation": "A chamada pop() remove e retorna o antigo elemento do início, 1. O quadro de texto diz para aumentar front em 1 e diminuir size em 1. O marcador front desce uma posição, até 3, e size cai de 5 para 4. A fila ativa agora é [3, 2, 5, 4], com os quatro elementos ainda nas posições originais. Um contorno tracejado marca a antiga posição de 1 como fora do intervalo ativo. Este quadro não tem marcador rear.",
       "id": "source-69",
-      "key_state": "The call pop() returns 1. The front marker moves down one slot to 3, size = 4, and the active queue is [3, 2, 5, 4]. The slot that held 1 is outside the active range and has not been cleared. This frame omits rear.",
-      "title": "Advance front to dequeue 1"
+      "key_state": "A chamada pop() retorna 1. O marcador front desce uma posição, até 3, size = 4 e a fila ativa é [3, 2, 5, 4]. A posição que guardava 1 está fora do intervalo ativo e não foi apagada. Este quadro omite rear.",
+      "title": "Avançar front para desenfileirar 1"
     }
   ],
-  "result": "To enqueue, write the element at rear and increase size by 1. To dequeue, increase front by 1 and decrease size by 1. This avoids shifting the remaining elements on every dequeue, so both operations take O(1) time.",
+  "result": "Para enfileirar, grave o elemento em rear e aumente size em 1. Para desenfileirar, aumente front em 1 e diminua size em 1. Assim, não é preciso deslocar os elementos restantes a cada remoção, e as duas operações têm complexidade de tempo O(1).",
   "schema_version": 2,
-  "summary": "The front index marks the first element, and size tracks the number of elements. Enqueueing writes to the slot just past the rear element. Dequeueing advances the front index and leaves the other elements in place.",
-  "title": "Enqueueing and dequeueing with an array"
+  "summary": "O índice front marca o primeiro elemento, e size registra o número de elementos. Enfileirar grava na posição logo após o último elemento. Desenfileirar avança o índice front e deixa os outros elementos no lugar.",
+  "title": "Enfileirar e desenfileirar com um vetor"
 }

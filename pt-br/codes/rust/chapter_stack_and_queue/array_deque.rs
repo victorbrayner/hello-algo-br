@@ -4,15 +4,15 @@
  * Author: codingonion (coderonion@gmail.com)
  */
 use hello_algo_rust::include::print_util;
-/* Deque backed by a circular array */
+/* Fila dupla implementada com vetor circular */
 struct ArrayDeque<T> {
-    nums: Vec<T>,    // Array that stores the deque elements
-    front: usize,    // Index of the front element
-    que_size: usize, // Deque size
+    nums: Vec<T>,    // Vetor que armazena os elementos da fila dupla
+    front: usize,    // Índice do elemento do início da fila
+    que_size: usize, // Tamanho da fila dupla
 }
 
 impl<T: Copy + Default> ArrayDeque<T> {
-    /* Constructor */
+    /* Construtor */
     pub fn new(capacity: usize) -> Self {
         Self {
             nums: vec![T::default(); capacity],
@@ -21,93 +21,93 @@ impl<T: Copy + Default> ArrayDeque<T> {
         }
     }
 
-    /* Get the deque capacity */
+    /* Obter a capacidade da fila dupla */
     pub fn capacity(&self) -> usize {
         self.nums.len()
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     pub fn size(&self) -> usize {
         self.que_size
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     pub fn is_empty(&self) -> bool {
         self.que_size == 0
     }
 
-    /* Compute the circular array index */
+    /* Calcular o índice no vetor circular */
     fn index(&self, i: i32) -> usize {
-        // Use the remainder to wrap indices around the array
-        // When i goes past the end, wrap it back to the start
-        // When i goes before the start, wrap it around to the end
+        // Com o resto da divisão, ligar o final do vetor ao começo
+        // Quando i passa do final do vetor, volta ao começo
+        // Quando i passa do começo do vetor, volta ao final
         ((i + self.capacity() as i32) % self.capacity() as i32) as usize
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     pub fn push_first(&mut self, num: T) {
         if self.que_size == self.capacity() {
-            println!("Deque is full");
+            println!("A fila dupla está cheia");
             return;
         }
-        // Move the front index one slot to the left
-        // Use the remainder to wrap front to the end if it goes before the start
+        // Mover o índice do início da fila uma posição para a esquerda
+        // Com o resto da divisão, front volta ao final do vetor se passar do começo
         self.front = self.index(self.front as i32 - 1);
-        // Add num at the front
+        // Adicionar num ao início da fila
         self.nums[self.front] = num;
         self.que_size += 1;
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     pub fn push_last(&mut self, num: T) {
         if self.que_size == self.capacity() {
-            println!("Deque is full");
+            println!("A fila dupla está cheia");
             return;
         }
-        // Compute the index one slot past the rear element
+        // Calcular o índice da posição logo após o último elemento da fila
         let rear = self.index(self.front as i32 + self.que_size as i32);
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         self.nums[rear] = num;
         self.que_size += 1;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     fn pop_first(&mut self) -> T {
         let num = self.peek_first();
-        // Advance the front index by one
+        // Avançar o índice do início da fila em uma posição
         self.front = self.index(self.front as i32 + 1);
         self.que_size -= 1;
         num
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     fn pop_last(&mut self) -> T {
         let num = self.peek_last();
         self.que_size -= 1;
         num
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     fn peek_first(&self) -> T {
         if self.is_empty() {
-            panic!("Deque is empty")
+            panic!("A fila dupla está vazia")
         };
         self.nums[self.front]
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     fn peek_last(&self) -> T {
         if self.is_empty() {
-            panic!("Deque is empty")
+            panic!("A fila dupla está vazia")
         };
-        // Compute the index of the rear element
+        // Calcular o índice do último elemento da fila
         let last = self.index(self.front as i32 + self.que_size as i32 - 1);
         self.nums[last]
     }
 
-    /* Return a vector for printing */
+    /* Retornar um vetor para impressão */
     fn to_array(&self) -> Vec<T> {
-        // Copy only the elements currently in the deque
+        // Copiar apenas os elementos que estão na fila dupla
         let mut res = vec![T::default(); self.que_size];
         let mut j = self.front;
         for i in 0..self.que_size {
@@ -118,9 +118,9 @@ impl<T: Copy + Default> ArrayDeque<T> {
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fn main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     let mut deque = ArrayDeque::new(10);
     deque.push_last(3);
     deque.push_last(2);
@@ -128,33 +128,33 @@ fn main() {
     print!("deque = ");
     print_util::print_array(&deque.to_array());
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     let peek_first = deque.peek_first();
-    print!("\nFront element (peek_first) = {}", peek_first);
+    print!("\nElemento do início (peek_first) = {}", peek_first);
     let peek_last = deque.peek_last();
-    print!("\nRear element (peek_last) = {}", peek_last);
+    print!("\nElemento do fim (peek_last) = {}", peek_last);
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     deque.push_last(4);
-    print!("\nAfter adding 4 at the rear, deque = ");
+    print!("\nApós enfileirar 4 no fim, deque = ");
     print_util::print_array(&deque.to_array());
     deque.push_first(1);
-    print!("\nAfter adding 1 at the front, deque = ");
+    print!("\nApós enfileirar 1 no início, deque = ");
     print_util::print_array(&deque.to_array());
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     let pop_last = deque.pop_last();
-    print!("\nRemoved from the rear = {}, deque after removal = ", pop_last);
+    print!("\nDesenfileirado do fim = {}, após a remoção, deque = ", pop_last);
     print_util::print_array(&deque.to_array());
     let pop_first = deque.pop_first();
-    print!("\nRemoved from the front = {}, deque after removal = ", pop_first);
+    print!("\nDesenfileirado do início = {}, após a remoção, deque = ", pop_first);
     print_util::print_array(&deque.to_array());
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     let size = deque.size();
-    print!("\nDeque size = {}", size);
+    print!("\nTamanho da fila dupla = {}", size);
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     let is_empty = deque.is_empty();
-    print!("\nDeque is empty = {}", is_empty);
+    print!("\nA fila dupla está vazia = {}", is_empty);
 }

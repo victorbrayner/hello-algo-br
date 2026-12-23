@@ -9,11 +9,11 @@ use hello_algo_rust::include::print_util;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-/* Doubly linked list node */
+/* Nó da lista duplamente encadeada */
 pub struct ListNode<T> {
-    pub val: T,                                 // Node value
-    pub next: Option<Rc<RefCell<ListNode<T>>>>, // Shared pointer to the next node
-    pub prev: Option<Rc<RefCell<ListNode<T>>>>, // Shared pointer to the previous node
+    pub val: T,                                 // Valor do nó
+    pub next: Option<Rc<RefCell<ListNode<T>>>>, // Ponteiro compartilhado para o próximo nó
+    pub prev: Option<Rc<RefCell<ListNode<T>>>>, // Ponteiro compartilhado para o nó anterior
 }
 
 impl<T> ListNode<T> {
@@ -26,12 +26,12 @@ impl<T> ListNode<T> {
     }
 }
 
-/* Deque backed by a doubly linked list */
+/* Fila dupla implementada com lista duplamente encadeada */
 #[allow(dead_code)]
 pub struct LinkedListDeque<T> {
-    front: Option<Rc<RefCell<ListNode<T>>>>, // Head node (front)
-    rear: Option<Rc<RefCell<ListNode<T>>>>,  // Tail node (rear)
-    que_size: usize,                         // Deque size
+    front: Option<Rc<RefCell<ListNode<T>>>>, // Nó cabeça (front)
+    rear: Option<Rc<RefCell<ListNode<T>>>>,  // Nó cauda (rear)
+    que_size: usize,                         // Tamanho da fila dupla
 }
 
 impl<T: Copy> LinkedListDeque<T> {
@@ -43,125 +43,125 @@ impl<T: Copy> LinkedListDeque<T> {
         }
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     pub fn size(&self) -> usize {
         return self.que_size;
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     pub fn is_empty(&self) -> bool {
         return self.que_size == 0;
     }
 
-    /* Add an element at either end */
+    /* Enfileirar em qualquer das extremidades */
     fn push(&mut self, num: T, is_front: bool) {
         let node = ListNode::new(num);
-        // Add at the front
+        // Enfileirar no início
         if is_front {
             match self.front.take() {
-                // If the list is empty, point both front and rear at node
+                // Se a lista encadeada estiver vazia, fazer front e rear apontarem para node
                 None => {
                     self.rear = Some(node.clone());
                     self.front = Some(node);
                 }
-                // Link node at the head of the list
+                // Adicionar node ao início da lista encadeada
                 Some(old_front) => {
                     old_front.borrow_mut().prev = Some(node.clone());
                     node.borrow_mut().next = Some(old_front);
-                    self.front = Some(node); // Update the head
+                    self.front = Some(node); // Atualizar o nó cabeça
                 }
             }
         }
-        // Add at the rear
+        // Enfileirar no fim
         else {
             match self.rear.take() {
-                // If the list is empty, point both front and rear at node
+                // Se a lista encadeada estiver vazia, fazer front e rear apontarem para node
                 None => {
                     self.front = Some(node.clone());
                     self.rear = Some(node);
                 }
-                // Link node at the tail of the list
+                // Adicionar node ao final da lista encadeada
                 Some(old_rear) => {
                     old_rear.borrow_mut().next = Some(node.clone());
                     node.borrow_mut().prev = Some(old_rear);
-                    self.rear = Some(node); // Update the tail
+                    self.rear = Some(node); // Atualizar o nó cauda
                 }
             }
         }
-        self.que_size += 1; // Update the deque size
+        self.que_size += 1; // Atualizar o tamanho da fila dupla
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     pub fn push_first(&mut self, num: T) {
         self.push(num, true);
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     pub fn push_last(&mut self, num: T) {
         self.push(num, false);
     }
 
-    /* Remove an element from either end */
+    /* Desenfileirar de qualquer das extremidades */
     fn pop(&mut self, is_front: bool) -> Option<T> {
-        // If the deque is empty, return None immediately
+        // Se a fila dupla estiver vazia, retornar None imediatamente
         if self.is_empty() {
             return None;
         };
-        // Remove from the front
+        // Desenfileirar do início
         if is_front {
             self.front.take().map(|old_front| {
                 match old_front.borrow_mut().next.take() {
                     Some(new_front) => {
                         new_front.borrow_mut().prev.take();
-                        self.front = Some(new_front); // Update the head
+                        self.front = Some(new_front); // Atualizar o nó cabeça
                     }
                     None => {
                         self.rear.take();
                     }
                 }
-                self.que_size -= 1; // Update the deque size
+                self.que_size -= 1; // Atualizar o tamanho da fila dupla
                 old_front.borrow().val
             })
         }
-        // Remove from the rear
+        // Desenfileirar do fim
         else {
             self.rear.take().map(|old_rear| {
                 match old_rear.borrow_mut().prev.take() {
                     Some(new_rear) => {
                         new_rear.borrow_mut().next.take();
-                        self.rear = Some(new_rear); // Update the tail
+                        self.rear = Some(new_rear); // Atualizar o nó cauda
                     }
                     None => {
                         self.front.take();
                     }
                 }
-                self.que_size -= 1; // Update the deque size
+                self.que_size -= 1; // Atualizar o tamanho da fila dupla
                 old_rear.borrow().val
             })
         }
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     pub fn pop_first(&mut self) -> Option<T> {
         return self.pop(true);
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     pub fn pop_last(&mut self) -> Option<T> {
         return self.pop(false);
     }
 
-    /* Get a reference to the front node */
+    /* Obter uma referência ao nó do início da fila */
     pub fn peek_first(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.front.as_ref()
     }
 
-    /* Get a reference to the rear node */
+    /* Obter uma referência ao nó do fim da fila */
     pub fn peek_last(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.rear.as_ref()
     }
 
-    /* Return a vector for printing */
+    /* Retornar um vetor para impressão */
     pub fn to_array(&self, head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
         let mut res: Vec<T> = Vec::new();
         fn recur<T: Copy>(cur: Option<&Rc<RefCell<ListNode<T>>>>, res: &mut Vec<T>) {
@@ -176,9 +176,9 @@ impl<T: Copy> LinkedListDeque<T> {
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fn main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     let mut deque = LinkedListDeque::new();
     deque.push_last(3);
     deque.push_last(2);
@@ -186,33 +186,33 @@ fn main() {
     print!("deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     let peek_first = deque.peek_first().unwrap().borrow().val;
-    print!("\nFront element (peek_first) = {}", peek_first);
+    print!("\nElemento do início (peek_first) = {}", peek_first);
     let peek_last = deque.peek_last().unwrap().borrow().val;
-    print!("\nRear element (peek_last) = {}", peek_last);
+    print!("\nElemento do fim (peek_last) = {}", peek_last);
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     deque.push_last(4);
-    print!("\nAfter adding 4 at the rear, deque = ");
+    print!("\nApós enfileirar 4 no fim, deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
     deque.push_first(1);
-    print!("\nAfter adding 1 at the front, deque = ");
+    print!("\nApós enfileirar 1 no início, deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     let pop_last = deque.pop_last().unwrap();
-    print!("\nRemoved from the rear = {}, deque after removal = ", pop_last);
+    print!("\nDesenfileirado do fim = {}, após a remoção, deque = ", pop_last);
     print_util::print_array(&deque.to_array(deque.peek_first()));
     let pop_first = deque.pop_first().unwrap();
-    print!("\nRemoved from the front = {}, deque after removal = ", pop_first);
+    print!("\nDesenfileirado do início = {}, após a remoção, deque = ", pop_first);
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     let size = deque.size();
-    print!("\nDeque size = {}", size);
+    print!("\nTamanho da fila dupla = {}", size);
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     let is_empty = deque.is_empty();
-    print!("\nDeque is empty = {}", is_empty);
+    print!("\nA fila dupla está vazia = {}", is_empty);
 }

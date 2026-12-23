@@ -13,11 +13,11 @@ import (
 )
 
 func TestQueue(t *testing.T) {
-	/* Initialize the queue */
-	// Use Go's list.List as a queue
+	/* Inicializar a fila */
+	// Em Go, usar list.List como fila
 	queue := list.New()
 
-	/* Enqueue elements */
+	/* Enfileirar elementos */
 	queue.PushBack(1)
 	queue.PushBack(3)
 	queue.PushBack(2)
@@ -26,35 +26,35 @@ func TestQueue(t *testing.T) {
 	fmt.Print("queue = ")
 	PrintList(queue)
 
-	/* Peek at the front element */
+	/* Consultar o elemento do início */
 	peek := queue.Front()
-	fmt.Println("Front element (peek) =", peek.Value)
+	fmt.Println("Elemento do início (peek) =", peek.Value)
 
-	/* Dequeue an element */
+	/* Desenfileirar um elemento */
 	pop := queue.Front()
 	queue.Remove(pop)
-	fmt.Print("Dequeued element (pop) = ", pop.Value, ", queue after removal = ")
+	fmt.Print("Elemento desenfileirado (pop) = ", pop.Value, ", após desenfileirar, queue = ")
 	PrintList(queue)
 
-	/* Get the queue size */
+	/* Obter o tamanho da fila */
 	size := queue.Len()
-	fmt.Println("Queue size =", size)
+	fmt.Println("Tamanho da fila =", size)
 
-	/* Check whether the queue is empty */
+	/* Verificar se a fila está vazia */
 	isEmpty := queue.Len() == 0
-	fmt.Println("Queue is empty =", isEmpty)
+	fmt.Println("A fila está vazia =", isEmpty)
 }
 
 func TestArrayQueue(t *testing.T) {
 
-	// Initialize the queue using the common queue interface
+	// Inicializar a fila usando a interface comum de fila
 	capacity := 10
 	queue := newArrayQueue(capacity)
 	if queue.pop() != nil {
 		t.Errorf("want:%v,got:%v", nil, queue.pop())
 	}
 
-	// Enqueue elements
+	// Enfileirar elementos
 	queue.push(1)
 	queue.push(3)
 	queue.push(2)
@@ -63,37 +63,37 @@ func TestArrayQueue(t *testing.T) {
 	fmt.Print("queue = ")
 	PrintSlice(queue.toSlice())
 
-	// Peek at the front element
+	// Consultar o elemento do início
 	peek := queue.peek()
-	fmt.Println("Front element (peek) =", peek)
+	fmt.Println("Elemento do início (peek) =", peek)
 
-	// Dequeue an element
+	// Desenfileirar um elemento
 	pop := queue.pop()
-	fmt.Print("Dequeued element (pop) = ", pop, ", queue after removal = ")
+	fmt.Print("Elemento desenfileirado (pop) = ", pop, ", após desenfileirar, queue = ")
 	PrintSlice(queue.toSlice())
 
-	// Get the queue size
+	// Obter o tamanho da fila
 	size := queue.size()
-	fmt.Println("Queue size =", size)
+	fmt.Println("Tamanho da fila =", size)
 
-	// Check whether the queue is empty
+	// Verificar se a fila está vazia
 	isEmpty := queue.isEmpty()
-	fmt.Println("Queue is empty =", isEmpty)
+	fmt.Println("A fila está vazia =", isEmpty)
 
-	/* Test the circular array */
+	/* Testar o vetor circular */
 	for i := 0; i < 10; i++ {
 		queue.push(i)
 		queue.pop()
-		fmt.Print("After round ", i, " of enqueueing and dequeueing, queue = ")
+		fmt.Print("Após a rodada ", i, " de enfileirar e desenfileirar, queue = ")
 		PrintSlice(queue.toSlice())
 	}
 }
 
 func TestLinkedListQueue(t *testing.T) {
-	// Initialize the queue
+	// Inicializar a fila
 	queue := newLinkedListQueue()
 
-	// Enqueue elements
+	// Enfileirar elementos
 	queue.push(1)
 	queue.push(3)
 	queue.push(2)
@@ -102,29 +102,29 @@ func TestLinkedListQueue(t *testing.T) {
 	fmt.Print("queue = ")
 	PrintList(queue.toList())
 
-	// Peek at the front element
+	// Consultar o elemento do início
 	peek := queue.peek()
-	fmt.Println("Front element (peek) =", peek)
+	fmt.Println("Elemento do início (peek) =", peek)
 
-	// Dequeue an element
+	// Desenfileirar um elemento
 	pop := queue.pop()
-	fmt.Print("Dequeued element (pop) = ", pop, ", queue after removal = ")
+	fmt.Print("Elemento desenfileirado (pop) = ", pop, ", após desenfileirar, queue = ")
 	PrintList(queue.toList())
 
-	// Get the queue size
+	// Obter o tamanho da fila
 	size := queue.size()
-	fmt.Println("Queue size =", size)
+	fmt.Println("Tamanho da fila =", size)
 
-	// Check whether the queue is empty
+	// Verificar se a fila está vazia
 	isEmpty := queue.isEmpty()
-	fmt.Println("Queue is empty =", isEmpty)
+	fmt.Println("A fila está vazia =", isEmpty)
 }
 
-// BenchmarkArrayQueue took 8 ns/op on a Mac with an M1 Pro
+// BenchmarkArrayQueue levou 8 ns/op em um Mac com M1 Pro
 func BenchmarkArrayQueue(b *testing.B) {
 	capacity := 1000
 	queue := newArrayQueue(capacity)
-	// Use b.N as the iteration count
+	// Usar b.N como número de iterações
 	for i := 0; i < b.N; i++ {
 		queue.push(777)
 	}
@@ -133,10 +133,10 @@ func BenchmarkArrayQueue(b *testing.B) {
 	}
 }
 
-// BenchmarkLinkedQueue took 62.66 ns/op on a Mac with an M1 Pro
+// BenchmarkLinkedQueue levou 62.66 ns/op em um Mac com M1 Pro
 func BenchmarkLinkedQueue(b *testing.B) {
 	queue := newLinkedListQueue()
-	// Use b.N as the iteration count
+	// Usar b.N como número de iterações
 	for i := 0; i < b.N; i++ {
 		queue.push(777)
 	}

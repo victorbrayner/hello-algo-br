@@ -4,54 +4,54 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 class ArrayStack {
   late List<int> _stack;
   ArrayStack() {
     _stack = [];
   }
 
-  /* Get the stack size */
+  /* Obter o tamanho da pilha */
   int size() {
     return _stack.length;
   }
 
-  /* Check whether the stack is empty */
+  /* Verificar se a pilha está vazia */
   bool isEmpty() {
     return _stack.isEmpty;
   }
 
-  /* Push an element onto the stack */
+  /* Empilhar um elemento */
   void push(int _num) {
     _stack.add(_num);
   }
 
-  /* Remove and return the top element */
+  /* Desempilhar o elemento do topo */
   int pop() {
     if (isEmpty()) {
-      throw Exception("Stack is empty");
+      throw Exception("A pilha está vazia");
     }
     return _stack.removeLast();
   }
 
-  /* Peek at the top element */
+  /* Consultar o elemento do topo */
   int peek() {
     if (isEmpty()) {
-      throw Exception("Stack is empty");
+      throw Exception("A pilha está vazia");
     }
     return _stack.last;
   }
 
-  /* Return the list that backs the stack */
+  /* Retornar a lista interna da pilha */
   List<int> toArray() => _stack;
 }
 
-/* Driver code */
+/* Código de teste */
 void main() {
-  /* Initialize the stack */
+  /* Inicializar a pilha */
   final ArrayStack stack = ArrayStack();
 
-  /* Push elements onto the stack */
+  /* Empilhar elementos */
   stack.push(1);
   stack.push(3);
   stack.push(2);
@@ -59,19 +59,19 @@ void main() {
   stack.push(4);
   print("stack = ${stack.toArray()}");
 
-  /* Peek at the top element */
+  /* Consultar o elemento do topo */
   final int peek = stack.peek();
-  print("Top element (peek) = $peek");
+  print("Elemento do topo (peek) = $peek");
 
-  /* Pop the top element */
+  /* Desempilhar um elemento */
   final int pop = stack.pop();
-  print("Popped element (pop) = $pop, stack after the pop = ${stack.toArray()}");
+  print("Elemento desempilhado (pop) = $pop, após desempilhar, stack = ${stack.toArray()}");
 
-  /* Get the stack size */
+  /* Obter o tamanho da pilha */
   final int size = stack.size();
-  print("Stack size = $size");
+  print("Tamanho da pilha = $size");
 
-  /* Check whether the stack is empty */
+  /* Verificar se a pilha está vazia */
   final bool isEmpty = stack.isEmpty();
-  print("Stack is empty = $isEmpty");
+  print("A pilha está vazia = $isEmpty");
 }

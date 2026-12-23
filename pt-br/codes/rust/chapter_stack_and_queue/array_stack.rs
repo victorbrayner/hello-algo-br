@@ -6,59 +6,59 @@
 
 use hello_algo_rust::include::print_util;
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 struct ArrayStack<T> {
     stack: Vec<T>,
 }
 
 impl<T> ArrayStack<T> {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     fn new() -> ArrayStack<T> {
         ArrayStack::<T> {
             stack: Vec::<T>::new(),
         }
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     fn size(&self) -> usize {
         self.stack.len()
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     fn is_empty(&self) -> bool {
         self.size() == 0
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     fn push(&mut self, num: T) {
         self.stack.push(num);
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     fn pop(&mut self) -> Option<T> {
         self.stack.pop()
     }
 
-    /* Get a reference to the top element */
+    /* Obter uma referência ao elemento do topo da pilha */
     fn peek(&self) -> Option<&T> {
         if self.is_empty() {
-            panic!("Stack is empty")
+            panic!("A pilha está vazia")
         };
         self.stack.last()
     }
 
-    /* Return a reference to the backing Vec */
+    /* Retornar uma referência ao Vec interno */
     fn to_array(&self) -> &Vec<T> {
         &self.stack
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fn main() {
-    // Initialize the stack
+    // Inicializar a pilha
     let mut stack = ArrayStack::<i32>::new();
 
-    // Push elements onto the stack
+    // Empilhar elementos
     stack.push(1);
     stack.push(3);
     stack.push(2);
@@ -67,20 +67,20 @@ fn main() {
     print!("stack = ");
     print_util::print_array(stack.to_array());
 
-    //Peek at the top element
+    //Consultar o elemento do topo
     let peek = stack.peek().unwrap();
-    print!("\nTop element (peek) = {}", peek);
+    print!("\nElemento do topo (peek) = {}", peek);
 
-    // Pop the top element
+    // Desempilhar um elemento
     let pop = stack.pop().unwrap();
-    print!("\nPopped element (pop) = {pop}, stack after the pop = ");
+    print!("\nElemento desempilhado (pop) = {pop}, após desempilhar, stack = ");
     print_util::print_array(stack.to_array());
 
-    // Get the stack size
+    // Obter o tamanho da pilha
     let size = stack.size();
-    print!("\nStack size = {size}");
+    print!("\nTamanho da pilha = {size}");
 
-    // Check whether the stack is empty
+    // Verificar se a pilha está vazia
     let is_empty = stack.is_empty();
-    print!("\nStack is empty = {is_empty}");
+    print!("\nA pilha está vazia = {is_empty}");
 }

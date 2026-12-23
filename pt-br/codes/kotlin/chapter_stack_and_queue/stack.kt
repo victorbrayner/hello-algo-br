@@ -8,12 +8,12 @@ package chapter_stack_and_queue
 
 import java.util.*
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     val stack = Stack<Int>()
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     stack.push(1)
     stack.push(3)
     stack.push(2)
@@ -21,19 +21,19 @@ fun main() {
     stack.push(4)
     println("stack = $stack")
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     val peek = stack.peek()
-    println("Top element (peek) = $peek")
+    println("Elemento do topo (peek) = $peek")
 
-    /* Pop the top element */
+    /* Desempilhar um elemento */
     val pop = stack.pop()
-    println("Popped element (pop) = $pop, stack after the pop = $stack")
+    println("Elemento desempilhado (pop) = $pop, após desempilhar, stack = $stack")
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     val size = stack.size
-    println("Stack size = $size")
+    println("Tamanho da pilha = $size")
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     val isEmpty = stack.isEmpty()
-    println("Stack is empty = $isEmpty")
+    println("A pilha está vazia = $isEmpty")
 }

@@ -1,49 +1,49 @@
-# Stacks
+# Pilhas
 
-A <u>stack</u> is a linear data structure that follows the last-in, first-out rule.
+Uma <u>pilha (*stack*)</u> é uma estrutura de dados linear que segue a regra “último a entrar, primeiro a sair”.
 
-Imagine a stack of plates on a table. If you can move only one plate at a time, to reach the bottom plate you must first remove each plate above it in turn. Replace the plates with elements such as integers, characters, or objects, and you have a stack.
+Imagine uma pilha de pratos sobre a mesa. Se você só pode mover um prato por vez, para chegar ao prato de baixo precisa antes retirar, um a um, todos os que estão acima dele. Troque os pratos por elementos de qualquer tipo, como inteiros, caracteres ou objetos, e você tem a estrutura de dados pilha.
 
-As shown below, the two ends are called the top and the bottom of the stack. Adding an element to the top is called pushing, and removing the top element is called popping.
+Como mostra a figura abaixo, as duas extremidades são chamadas de topo e fundo da pilha. Adicionar um elemento ao topo é empilhar; remover o elemento do topo é desempilhar.
 
-![The last-in, first-out rule for stacks](stack.assets/stack_operations.svg)
+![Regra da pilha: último a entrar, primeiro a sair](stack.assets/stack_operations.svg)
 
-## Common stack operations
+## Operações comuns da pilha
 
-The table below lists common stack operations. Method names depend on the programming language. Here we use the familiar names `push()`, `pop()`, and `peek()`.
+A tabela abaixo lista as operações comuns da pilha. Os nomes dos métodos dependem da linguagem de programação. Aqui usamos os nomes mais conhecidos: `push()`, `pop()` e `peek()`.
 
-<p align="center"> Table <id> &nbsp; Time complexity of stack operations </p>
+<p align="center"> Tabela <id> &nbsp; Complexidade de tempo das operações da pilha </p>
 
-| Method     | Description                   | Time complexity |
+| Método     | Descrição                   | Complexidade de tempo |
 | -------- | ---------------------- | ---------- |
-| `push()` | Push an element onto the top | $O(1)$     |
-| `pop()`  | Pop the top element           | $O(1)$     |
-| `peek()` | Access the top element           | $O(1)$     |
+| `push()` | Empilha um elemento (adiciona ao topo) | $O(1)$     |
+| `pop()`  | Desempilha o elemento do topo           | $O(1)$     |
+| `peek()` | Consulta o elemento do topo           | $O(1)$     |
 
-You can usually use the stack class your programming language provides. If the language has no dedicated stack class, you can use an array or a linked list as a stack and simply ignore operations that fall outside the stack interface.
+Em geral, você pode usar a classe de pilha que a linguagem de programação já oferece. Se a linguagem não tiver uma classe própria para isso, use um vetor ou uma lista encadeada como pilha e simplesmente ignore as operações que não fazem parte dela.
 
 ```snippet
 stack_operations
 ```
 
-??? pythontutor "Visualize execution"
+??? pythontutor "Visualizar execução"
 
     @tutor stack_operations_tutor
 
-## Implementing a stack
+## Implementação da pilha
 
-To see how a stack works, let’s implement a stack class ourselves.
+Para entender como a pilha funciona por dentro, vamos implementar nossa própria classe de pilha.
 
-The last-in, first-out rule allows us to add or remove elements only at the top. Arrays and linked lists allow insertion and removal at any position, so **we can think of a stack as a restricted array or linked list**. By hiding the operations a stack does not use, we can give the array or linked list the behavior of a stack.
+A regra “último a entrar, primeiro a sair” só permite adicionar ou remover elementos no topo. Já os vetores e as listas encadeadas permitem inserir e remover em qualquer posição; **por isso, podemos ver a pilha como um vetor ou uma lista encadeada com restrições**. Ao esconder as operações que a pilha não usa, fazemos o vetor ou a lista encadeada se comportar como uma pilha.
 
-### Linked list implementation
+### Implementação com lista encadeada
 
-In a linked-list stack, we can use the head node as the top and the tail node as the bottom.
+Ao implementar a pilha com uma lista encadeada, podemos tratar o nó cabeça como o topo e o nó cauda como o fundo da pilha.
 
-To push, insert the element at the head of the list, as shown below. This is called head insertion. To pop, simply remove the head node.
+Como mostra a figura abaixo, para empilhar basta inserir o elemento no início da lista encadeada, técnica conhecida como inserção na cabeça. Para desempilhar, basta remover o nó cabeça.
 
 === "<1>"
-    ![Pushing and popping with a linked list](stack.assets/linkedlist_stack_step1.svg)
+    ![Empilhar e desempilhar com uma lista encadeada](stack.assets/linkedlist_stack_step1.svg)
 
 === "<2>"
     ![linkedlist_stack_push](stack.assets/linkedlist_stack_step2_push.svg)
@@ -51,18 +51,18 @@ To push, insert the element at the head of the list, as shown below. This is cal
 === "<3>"
     ![linkedlist_stack_pop](stack.assets/linkedlist_stack_step3_pop.svg)
 
-The following code implements a stack with a linked list:
+O código a seguir implementa a pilha com uma lista encadeada:
 
 ```src
 [file]{linkedlist_stack}-[class]{linked_list_stack}-[func]{}
 ```
 
-### Array implementation
+### Implementação com vetor
 
-In an array-based stack, we can use the end of the array as the top. As shown below, a push adds an element at the end, and a pop removes the last element. Both take $O(1)$ time.
+Ao implementar a pilha com um vetor, podemos usar o final do vetor como topo. Como mostra a figura abaixo, empilhar corresponde a adicionar um elemento no final do vetor, e desempilhar, a remover o último elemento. As duas operações têm complexidade de tempo $O(1)$.
 
 === "<1>"
-    ![Pushing and popping with an array](stack.assets/array_stack_step1.svg)
+    ![Empilhar e desempilhar com um vetor](stack.assets/array_stack_step1.svg)
 
 === "<2>"
     ![array_stack_push](stack.assets/array_stack_step2_push.svg)
@@ -70,38 +70,38 @@ In an array-based stack, we can use the end of the array as the top. As shown be
 === "<3>"
     ![array_stack_pop](stack.assets/array_stack_step3_pop.svg)
 
-As more and more elements are pushed, the stack may outgrow its array. A dynamic array handles resizing for us, as in the following example:
+Como podemos empilhar elementos sem parar, a pilha pode ficar maior que o vetor. Com um vetor dinâmico, não precisamos cuidar da expansão por conta própria. Veja o código de exemplo:
 
 ```src
 [file]{array_stack}-[class]{array_stack}-[func]{}
 ```
 
-## Comparing the two implementations
+## Comparação entre as duas implementações
 
-**Supported operations**
+**Operações disponíveis**
 
-Both implementations support every operation in the definition of a stack. An array also supports random access, but that falls outside the stack interface and is generally unused here.
+As duas implementações oferecem todas as operações da definição de pilha. O vetor permite também o acesso aleatório, mas isso vai além da definição de pilha e, em geral, não é usado aqui.
 
-**Time efficiency**
+**Eficiência de tempo**
 
-In an array-based stack, pushes and pops use preallocated, contiguous memory. This gives them good cache locality and makes them fast. However, pushing an element beyond the array’s capacity triggers a resize, so that particular push takes $O(n)$ time.
+Na implementação com vetor, empilhar e desempilhar acontecem em uma região contígua de memória já alocada. Isso proporciona boa localidade de cache e torna as operações rápidas. Porém, se ao empilhar a capacidade do vetor for ultrapassada, ocorre uma expansão, e aquela operação específica passa a ter complexidade de tempo $O(n)$.
 
-A linked list grows one node at a time and avoids the slowdown of resizing an array. However, a push needs to initialize a node object and update pointers, which makes it comparatively slow. If the element being pushed is already a node object, we can skip initialization and make the push faster.
+A lista encadeada cresce um nó por vez e, por isso, não sofre com a lentidão da expansão do vetor. Por outro lado, empilhar exige inicializar um objeto nó e alterar ponteiros, o que torna a operação relativamente mais lenta. Se o elemento empilhado já for um objeto nó, essa inicialização é dispensada, e a operação fica mais rápida.
 
-For pushes and pops involving primitive types such as `int` or `double`, we can draw the following conclusions.
+Em resumo, quando os elementos são de tipos primitivos, como `int` ou `double`, podemos concluir que:
 
-- An array-based stack slows down when it resizes, but resizing is infrequent, so its operations are faster on average.
-- A linked-list stack offers more consistent operation times.
+- A pilha implementada com vetor fica mais lenta quando ocorre uma expansão, mas, como isso é raro, sua eficiência média é maior.
+- A pilha implementada com lista encadeada tem tempos de operação mais estáveis.
 
-**Space efficiency**
+**Eficiência de espaço**
 
-When a list is initialized, the system allocates an initial capacity that may exceed what the list actually needs. Later, it typically grows by a fixed factor, for example by doubling, which can again leave capacity unused. As a result, **an array-based stack may waste some space**.
+Ao inicializar uma lista, o sistema aloca uma capacidade inicial, que pode ser maior que a necessária. Além disso, a expansão costuma multiplicar a capacidade por um fator fixo (por exemplo, 2), e a nova capacidade também pode exceder a necessidade real. Portanto, **a pilha implementada com vetor pode desperdiçar algum espaço**.
 
-A linked list node, however, also needs to store a pointer, so **each node takes up more space than an array element**.
+Já os nós da lista encadeada precisam armazenar também um ponteiro; **por isso, cada nó ocupa mais espaço que um elemento de vetor**.
 
-Which implementation uses less memory depends on the circumstances.
+Assim, não dá para dizer de forma simples qual implementação economiza mais memória: é preciso analisar cada caso.
 
-## Common uses of stacks
+## Aplicações típicas da pilha
 
-- **Back and forward in a browser, undo and redo in software**. Whenever you open a new page, the browser pushes the previous page onto a stack. Going back pops that page off the stack so you can return to it. In this approach, supporting both back and forward requires two stacks working together.
-- **Program memory management**. Each time a function is called, the system pushes a stack frame that records the function’s context. In a recursive function, the system pushes a frame for each successive call and pops the frames as the calls return.
+- **Voltar e avançar no navegador, desfazer e refazer em programas**. Sempre que abrimos uma nova página, o navegador empilha a página anterior. Assim, podemos retornar a ela com o botão de voltar, que na prática desempilha essa página. Para oferecer tanto voltar quanto avançar, são necessárias duas pilhas trabalhando em conjunto.
+- **Gerenciamento de memória dos programas**. A cada chamada de função, o sistema adiciona ao topo da pilha um quadro de pilha (*stack frame*), que registra o contexto da função. Em uma função recursiva, a fase de descida empilha um quadro a cada chamada, e a fase de retorno vai desempilhando esses quadros.

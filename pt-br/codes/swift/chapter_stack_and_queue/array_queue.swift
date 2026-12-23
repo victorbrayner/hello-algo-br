@@ -4,82 +4,82 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 class ArrayQueue {
-    private var nums: [Int] // Array that stores the queue elements
-    private var front: Int // Index of the front element
-    private var _size: Int // Queue size
+    private var nums: [Int] // Vetor que armazena os elementos da fila
+    private var front: Int // Índice do elemento do início da fila
+    private var _size: Int // Tamanho da fila
 
     init(capacity: Int) {
-        // Initialize the array
+        // Inicializar o vetor
         nums = Array(repeating: 0, count: capacity)
         front = 0
         _size = 0
     }
 
-    /* Get the queue capacity */
+    /* Obter a capacidade da fila */
     func capacity() -> Int {
         nums.count
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     func size() -> Int {
         _size
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     func push(num: Int) {
         if size() == capacity() {
-            print("Queue is full")
+            print("A fila está cheia")
             return
         }
-        // Compute the index one slot past the rear element
-        // Use the remainder to wrap rear back to the start of the array
+        // Calcular o índice da posição logo após o último elemento da fila
+        // Com o resto da divisão, rear volta ao começo do vetor se passar do final
         let rear = (front + size()) % capacity()
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num
         _size += 1
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     @discardableResult
     func pop() -> Int {
         let num = peek()
-        // Advance the front index by one, wrapping to the start if it passes the end
+        // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
         front = (front + 1) % capacity()
         _size -= 1
         return num
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     func peek() -> Int {
         if isEmpty() {
-            fatalError("Queue is empty")
+            fatalError("A fila está vazia")
         }
         return nums[front]
     }
 
-    /* Return the queue elements as an array */
+    /* Retornar os elementos da fila em um vetor */
     func toArray() -> [Int] {
-        // Copy only the elements currently in the queue
+        // Copiar apenas os elementos que estão na fila
         (front ..< front + size()).map { nums[$0 % capacity()] }
     }
 }
 
 @main
 enum _ArrayQueue {
-    /* Driver code */
+    /* Código de teste */
     static func main() {
-        /* Initialize the queue */
+        /* Inicializar a fila */
         let capacity = 10
         let queue = ArrayQueue(capacity: capacity)
 
-        /* Enqueue elements */
+        /* Enfileirar elementos */
         queue.push(num: 1)
         queue.push(num: 3)
         queue.push(num: 2)
@@ -87,27 +87,27 @@ enum _ArrayQueue {
         queue.push(num: 4)
         print("queue = \(queue.toArray())")
 
-        /* Peek at the front element */
+        /* Consultar o elemento do início */
         let peek = queue.peek()
-        print("Front element (peek) = \(peek)")
+        print("Elemento do início (peek) = \(peek)")
 
-        /* Dequeue an element */
+        /* Desenfileirar um elemento */
         let pop = queue.pop()
-        print("Dequeued element (pop) = \(pop), queue after removal = \(queue.toArray())")
+        print("Elemento desenfileirado (pop) = \(pop), após desenfileirar, queue = \(queue.toArray())")
 
-        /* Get the queue size */
+        /* Obter o tamanho da fila */
         let size = queue.size()
-        print("Queue size = \(size)")
+        print("Tamanho da fila = \(size)")
 
-        /* Check whether the queue is empty */
+        /* Verificar se a fila está vazia */
         let isEmpty = queue.isEmpty()
-        print("Queue is empty = \(isEmpty)")
+        print("A fila está vazia = \(isEmpty)")
 
-        /* Test the circular array */
+        /* Testar o vetor circular */
         for i in 0 ..< 10 {
             queue.push(num: i)
             queue.pop()
-            print("After enqueue/dequeue round \(i), queue = \(queue.toArray())")
+            print("Após a rodada de enfileirar e desenfileirar nº \(i), queue = \(queue.toArray())")
         }
     }
 }

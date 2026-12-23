@@ -6,17 +6,17 @@
 
 #include "../utils/common.hpp"
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 class ArrayQueue {
   private:
-    int *nums;       // Array that stores the queue elements
-    int front;       // Index of the front element
-    int queSize;     // Queue size
-    int queCapacity; // Queue capacity
+    int *nums;       // Vetor que armazena os elementos da fila
+    int front;       // Índice do elemento do início da fila
+    int queSize;     // Tamanho da fila
+    int queCapacity; // Capacidade da fila
 
   public:
     ArrayQueue(int capacity) {
-        // Initialize the array
+        // Inicializar o vetor
         nums = new int[capacity];
         queCapacity = capacity;
         front = queSize = 0;
@@ -26,54 +26,54 @@ class ArrayQueue {
         delete[] nums;
     }
 
-    /* Get the queue capacity */
+    /* Obter a capacidade da fila */
     int capacity() {
         return queCapacity;
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     int size() {
         return queSize;
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     bool isEmpty() {
         return size() == 0;
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     void push(int num) {
         if (queSize == queCapacity) {
-            cout << "Queue is full" << endl;
+            cout << "A fila está cheia" << endl;
             return;
         }
-        // Compute the index one slot past the rear element
-        // Use the remainder to wrap rear back to the start of the array
+        // Calcular o índice da posição logo após o último elemento da fila
+        // Com o resto da divisão, rear volta ao começo do vetor se passar do final
         int rear = (front + queSize) % queCapacity;
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num;
         queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     int pop() {
         int num = peek();
-        // Advance the front index by one, wrapping to the start if it passes the end
+        // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
         front = (front + 1) % queCapacity;
         queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     int peek() {
         if (isEmpty())
-            throw out_of_range("Queue is empty");
+            throw out_of_range("A fila está vazia");
         return nums[front];
     }
 
-    /* Return the array elements as a vector */
+    /* Retornar os elementos do vetor em um vector */
     vector<int> toVector() {
-        // Copy only the elements currently in the queue
+        // Copiar apenas os elementos que estão na fila
         vector<int> arr(queSize);
         for (int i = 0, j = front; i < queSize; i++, j++) {
             arr[i] = nums[j % queCapacity];
@@ -82,13 +82,13 @@ class ArrayQueue {
     }
 };
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     int capacity = 10;
     ArrayQueue *queue = new ArrayQueue(capacity);
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     queue->push(1);
     queue->push(3);
     queue->push(2);
@@ -97,32 +97,32 @@ int main() {
     cout << "queue = ";
     printVector(queue->toVector());
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     int peek = queue->peek();
-    cout << "Front element (peek) = " << peek << endl;
+    cout << "Elemento do início (peek) = " << peek << endl;
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     peek = queue->pop();
-    cout << "Dequeued element (pop) = " << peek << ", queue after removal = ";
+    cout << "Elemento desenfileirado (pop) = " << peek << ", após desenfileirar, queue = ";
     printVector(queue->toVector());
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     int size = queue->size();
-    cout << "Queue size = " << size << endl;
+    cout << "Tamanho da fila = " << size << endl;
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     bool empty = queue->isEmpty();
-    cout << "Queue is empty = " << empty << endl;
+    cout << "A fila está vazia = " << empty << endl;
 
-    /* Test the circular array */
+    /* Testar o vetor circular */
     for (int i = 0; i < 10; i++) {
         queue->push(i);
         queue->pop();
-        cout << "After round " << i << " of enqueueing and dequeueing, queue = ";
+        cout << "Após a rodada " << i << " de enfileirar e desenfileirar, queue = ";
         printVector(queue->toVector());
     }
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delete queue;
 
     return 0;

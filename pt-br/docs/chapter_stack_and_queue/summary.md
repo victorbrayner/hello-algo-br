@@ -1,31 +1,31 @@
-# Summary
+# Resumo
 
-### Key takeaways
+### Pontos principais
 
-- A stack follows the last-in, first-out rule. You can implement one with an array or a linked list.
-- An array-based stack is faster on average, but a single push takes $O(n)$ time when the array needs to grow. A linked-list stack has more consistent operation times.
-- An array-based stack may leave some memory unused. On the other hand, a linked list node takes up more memory than an array element.
-- A queue follows the first-in, first-out rule. Like a stack, it can use either an array or a linked list, with similar trade-offs in time and space.
-- A deque offers more flexibility than an ordinary queue because it allows insertion and removal at either end.
+- A pilha segue a regra “último a entrar, primeiro a sair” e pode ser implementada com um vetor ou uma lista encadeada.
+- Quanto ao tempo, a pilha implementada com vetor tem eficiência média maior, mas, durante uma expansão, uma única operação de empilhar passa a ter complexidade de tempo $O(n)$. A implementação com lista encadeada tem tempos de operação mais estáveis.
+- Quanto ao espaço, a pilha implementada com vetor pode desperdiçar alguma memória. Por outro lado, um nó da lista encadeada ocupa mais memória que um elemento de vetor.
+- A fila segue a regra “primeiro a entrar, primeiro a sair” e também pode ser implementada com um vetor ou uma lista encadeada. Na comparação de tempo e de espaço, valem conclusões parecidas com as da pilha.
+- A fila dupla é uma fila com mais liberdade: permite adicionar e remover elementos nas duas extremidades.
 
-### Q & A
+### Perguntas e respostas
 
-**Q**: Does a browser use a doubly linked list for back and forward navigation?
+**P**: Os botões de voltar e avançar do navegador usam uma lista duplamente encadeada?
 
-A browser’s back and forward navigation follows the logic of a stack. When you visit a new page, the browser pushes it onto the stack. When you click Back, the browser pops the current page off the stack. As the section on deques explains, using a deque makes it easy to support some additional operations.
+No fundo, voltar e avançar no navegador é uma aplicação da pilha. Quando você visita uma nova página, ela é adicionada ao topo da pilha; quando clica no botão de voltar, ela é retirada do topo. Com uma fila dupla, fica fácil oferecer algumas operações adicionais, como vimos na seção sobre filas duplas.
 
-**Q**: After popping a node, do I need to free its memory?
+**P**: Depois de desempilhar um nó, é preciso liberar a memória dele?
 
-If you still need the node, keep its memory allocated. Once you no longer need it, languages such as `Java` and `Python` use automatic garbage collection, so you do not have to free the memory yourself. In `C` and `C++`, you must free it manually.
+Se você ainda for usar o nó, não libere a memória. Se não precisar mais dele, linguagens como `Java` e `Python` têm coleta de lixo automática e dispensam a liberação manual; em `C` e `C++`, é preciso liberar a memória manualmente.
 
-**Q**: A deque looks like two stacks joined together. What is it used for?
+**P**: A fila dupla parece duas pilhas unidas. Para que ela serve?
 
-You can think of a deque as a stack and a queue combined, or as two stacks joined together. It supports both stack and queue operations, so it can serve all the same purposes and offers more flexibility.
+Podemos ver a fila dupla como uma combinação de pilha e fila ou como duas pilhas unidas. Ela oferece as operações das duas estruturas; por isso, serve para todas as aplicações da pilha e da fila, com mais flexibilidade.
 
-**Q**: How do undo and redo work?
+**P**: Como exatamente funcionam o desfazer (*undo*) e o refazer (*redo*)?
 
-Use two stacks, `A` for undo and `B` for redo.
+Usamos duas pilhas: a pilha `A` para desfazer e a pilha `B` para refazer.
 
-1. Whenever the user performs a new action, push it onto stack `A` and clear stack `B`.
-2. When the user selects Undo, pop the most recent action from stack `A` and push it onto stack `B`.
-3. When the user selects Redo, pop the most recent action from stack `B` and push it onto stack `A`.
+1. Sempre que o usuário executa uma nova operação, empilhe-a em `A` e esvazie `B`.
+2. Quando o usuário escolhe “desfazer”, desempilhe a operação mais recente de `A` e empilhe-a em `B`.
+3. Quando o usuário escolhe “refazer”, desempilhe a operação mais recente de `B` e empilhe-a em `A`.

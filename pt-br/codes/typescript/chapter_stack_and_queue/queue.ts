@@ -4,12 +4,12 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* Driver code */
-/* Initialize the queue */
-// TypeScript has no built-in queue, so use an Array as a queue
+/* Código de teste */
+/* Inicializar a fila */
+// TypeScript não tem fila nativa; usar Array como fila
 const queue: number[] = [];
 
-/* Enqueue elements */
+/* Enfileirar elementos */
 queue.push(1);
 queue.push(3);
 queue.push(2);
@@ -17,21 +17,21 @@ queue.push(5);
 queue.push(4);
 console.log('queue =', queue);
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 const peek = queue[0];
-console.log('Front element (peek) =', peek);
+console.log('Elemento do início (peek) =', peek);
 
-/* Dequeue an element */
-// shift() takes O(n) time because the queue uses an array
+/* Desenfileirar um elemento */
+// Como a fila usa um vetor, shift() tem complexidade de tempo O(n)
 const pop = queue.shift();
-console.log('Dequeued element (pop) =', pop, '| queue after removal = ', queue);
+console.log('Elemento desenfileirado (pop) =', pop, '| após desenfileirar, queue = ', queue);
 
-/* Get the queue size */
+/* Obter o tamanho da fila */
 const size = queue.length;
-console.log('Queue size =', size);
+console.log('Tamanho da fila =', size);
 
-/* Check whether the queue is empty */
+/* Verificar se a fila está vazia */
 const isEmpty = queue.length === 0;
-console.log('Queue is empty = ', isEmpty);
+console.log('A fila está vazia = ', isEmpty);
 
 export {};

@@ -9,32 +9,32 @@ namespace hello_algo.chapter_stack_and_queue;
 public class stack {
     [Test]
     public void Test() {
-        /* Initialize the stack */
+        /* Inicializar a pilha */
         Stack<int> stack = new();
 
-        /* Push elements onto the stack */
+        /* Empilhar elementos */
         stack.Push(1);
         stack.Push(3);
         stack.Push(2);
         stack.Push(5);
         stack.Push(4);
-        // stack.ToArray() returns the elements in reverse order, with the top of the stack at index 0
+        // stack.ToArray() retorna os elementos em ordem inversa: o topo da pilha fica no índice 0
         Console.WriteLine("stack = " + string.Join(",", stack));
 
-        /* Peek at the top element */
+        /* Consultar o elemento do topo */
         int peek = stack.Peek();
-        Console.WriteLine("Top element (peek) = " + peek);
+        Console.WriteLine("Elemento do topo (peek) = " + peek);
 
-        /* Pop the top element */
+        /* Desempilhar um elemento */
         int pop = stack.Pop();
-        Console.WriteLine("Popped element (pop) = " + pop + ", stack after the pop = " + string.Join(",", stack));
+        Console.WriteLine("Elemento desempilhado (pop) = " + pop + ", após desempilhar, stack = " + string.Join(",", stack));
 
-        /* Get the stack size */
+        /* Obter o tamanho da pilha */
         int size = stack.Count;
-        Console.WriteLine("Stack size = " + size);
+        Console.WriteLine("Tamanho da pilha = " + size);
 
-        /* Check whether the stack is empty */
+        /* Verificar se a pilha está vazia */
         bool isEmpty = stack.Count == 0;
-        Console.WriteLine("Stack is empty = " + isEmpty);
+        Console.WriteLine("A pilha está vazia = " + isEmpty);
     }
 }

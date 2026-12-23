@@ -4,12 +4,12 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* Driver code */
-/* Initialize the stack */
-// TypeScript has no built-in stack class, so use an Array as a stack
+/* Código de teste */
+/* Inicializar a pilha */
+// TypeScript não tem classe de pilha nativa; usar Array como pilha
 const stack: number[] = [];
 
-/* Push elements onto the stack */
+/* Empilhar elementos */
 stack.push(1);
 stack.push(3);
 stack.push(2);
@@ -17,21 +17,21 @@ stack.push(5);
 stack.push(4);
 console.log('stack =', stack);
 
-/* Peek at the top element */
+/* Consultar o elemento do topo */
 const peek = stack[stack.length - 1];
-console.log('Top element (peek) =', peek);
+console.log('Elemento do topo (peek) =', peek);
 
-/* Pop the top element */
+/* Desempilhar um elemento */
 const pop = stack.pop();
-console.log('Popped element (pop) =', pop);
-console.log('After the pop, stack =', stack);
+console.log('Elemento desempilhado (pop) =', pop);
+console.log('Após desempilhar, stack =', stack);
 
-/* Get the stack size */
+/* Obter o tamanho da pilha */
 const size = stack.length;
-console.log('Stack size =', size);
+console.log('Tamanho da pilha =', size);
 
-/* Check whether the stack is empty */
+/* Verificar se a pilha está vazia */
 const isEmpty = stack.length === 0;
-console.log('Stack is empty =', isEmpty);
+console.log('A pilha está vazia =', isEmpty);
 
 export {};

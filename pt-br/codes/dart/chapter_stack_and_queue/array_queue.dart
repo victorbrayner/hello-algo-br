@@ -4,65 +4,65 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 class ArrayQueue {
-  late List<int> _nums; // Array that stores the queue elements
-  late int _front; // Index of the front element
-  late int _queSize; // Queue size
+  late List<int> _nums; // Vetor que armazena os elementos da fila
+  late int _front; // Índice do elemento do início da fila
+  late int _queSize; // Tamanho da fila
 
   ArrayQueue(int capacity) {
     _nums = List.filled(capacity, 0);
     _front = _queSize = 0;
   }
 
-  /* Get the queue capacity */
+  /* Obter a capacidade da fila */
   int capaCity() {
     return _nums.length;
   }
 
-  /* Get the queue size */
+  /* Obter o tamanho da fila */
   int size() {
     return _queSize;
   }
 
-  /* Check whether the queue is empty */
+  /* Verificar se a fila está vazia */
   bool isEmpty() {
     return _queSize == 0;
   }
 
-  /* Enqueue an element */
+  /* Enfileirar um elemento */
   void push(int _num) {
     if (_queSize == capaCity()) {
-      throw Exception("Queue is full");
+      throw Exception("A fila está cheia");
     }
-    // Compute the index one slot past the rear element
-    // Use the remainder to wrap rear back to the start of the array
+    // Calcular o índice da posição logo após o último elemento da fila
+    // Com o resto da divisão, rear volta ao começo do vetor se passar do final
     int rear = (_front + _queSize) % capaCity();
-    // Add _num at the rear
+    // Adicionar _num ao fim da fila
     _nums[rear] = _num;
     _queSize++;
   }
 
-  /* Remove and return the front element */
+  /* Desenfileirar do início */
   int pop() {
     int _num = peek();
-    // Advance the front index by one, wrapping to the start if it passes the end
+    // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
     _front = (_front + 1) % capaCity();
     _queSize--;
     return _num;
   }
 
-  /* Peek at the front element */
+  /* Consultar o elemento do início */
   int peek() {
     if (isEmpty()) {
-      throw Exception("Queue is empty");
+      throw Exception("A fila está vazia");
     }
     return _nums[_front];
   }
 
-  /* Return the queue elements as a List */
+  /* Retornar os elementos da fila em uma List */
   List<int> toArray() {
-    // Copy only the elements currently in the queue
+    // Copiar apenas os elementos que estão na fila
     final List<int> res = List.filled(_queSize, 0);
     for (int i = 0, j = _front; i < _queSize; i++, j++) {
       res[i] = _nums[j % capaCity()];
@@ -71,13 +71,13 @@ class ArrayQueue {
   }
 }
 
-/* Driver code */
+/* Código de teste */
 void main() {
-  /* Initialize the queue */
+  /* Inicializar a fila */
   final int capacity = 10;
   final ArrayQueue queue = ArrayQueue(capacity);
 
-  /* Enqueue elements */
+  /* Enfileirar elementos */
   queue.push(1);
   queue.push(3);
   queue.push(2);
@@ -85,26 +85,26 @@ void main() {
   queue.push(4);
   print("queue = ${queue.toArray()}");
 
-  /* Peek at the front element */
+  /* Consultar o elemento do início */
   final int peek = queue.peek();
-  print("Front element (peek) = $peek");
+  print("Elemento do início (peek) = $peek");
 
-  /* Dequeue an element */
+  /* Desenfileirar um elemento */
   final int pop = queue.pop();
-  print("Dequeued element (pop) = $pop, queue after removal = ${queue.toArray()}");
+  print("Elemento desenfileirado (pop) = $pop, após desenfileirar, queue = ${queue.toArray()}");
 
-  /* Get the queue size */
+  /* Obter o tamanho da fila */
   final int size = queue.size();
-  print("Queue size = $size");
+  print("Tamanho da fila = $size");
 
-  /* Check whether the queue is empty */
+  /* Verificar se a fila está vazia */
   final bool isEmpty = queue.isEmpty();
-  print("Queue is empty = $isEmpty");
+  print("A fila está vazia = $isEmpty");
 
-  /* Test the circular array */
+  /* Testar o vetor circular */
   for (int i = 0; i < 10; i++) {
     queue.push(i);
     queue.pop();
-    print("After enqueue/dequeue round $i, queue = ${queue.toArray()}");
+    print("Após a rodada de enfileirar e desenfileirar nº $i, queue = ${queue.toArray()}");
   }
 }
