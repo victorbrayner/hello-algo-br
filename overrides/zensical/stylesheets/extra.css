@@ -985,3 +985,14 @@ a:hover .device-on-hover {
     max-width: 100%;
   }
 }
+
+/* Read by screen readers, not shown */
+.ha-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

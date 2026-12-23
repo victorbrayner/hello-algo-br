@@ -16,6 +16,7 @@ Para visualizar: `node tools/build/serve.mjs build/en/site 8765`. Evite o `pytho
 | `markdown.py` | Numeração, legendas, abas de código, PythonTutor |
 | `codeblocks.py` | Recorta funções e classes dos códigos-fonte |
 | `figures.py`, `dark_palette.json` | Variantes `.dark.svg` das figuras |
+| `figure_descriptions.py` | Descrições para leitores de tela, lidas dos `*.a11y.json`: um bloco oculto por figura e os textos de cada passo das animações |
 | `homepage.py`, `static/home.html` | Página inicial: conteúdo de `overrides/homepage`, layout, cena animada e `hero-assets.js` |
 | `serve.mjs` | Servidor de prévia |
 | `locales.py` | Textos e frases que variam por idioma |
@@ -49,6 +50,8 @@ Resultado em 22/12/2026: 114 de 119 páginas com Markdown idêntico (ignorando l
 | `chapter_hashing/hash_map.md` | Listagem em C | O upstream omite o método `get` |
 | `chapter_graph/exercises.md` | IDs de âncora nos títulos | Não existem na fonte |
 | `chapter_divide_and_conquer/binary_search_recur.md` | Espaços em um comentário em Go | Expansão de tabulação |
+
+As descrições das figuras não existem na branch `docs`; o gabarito delas é o HTML publicado (branch `gh-pages`). Em 22/12/2026, 221 de 222 blocos da edição inglesa tinham o mesmo conteúdo. A exceção é a Figura 8 de `chapter_heap/top_k`, em que o original põe o parágrafo do quadro antes da tabela.
 
 ## O que difere do site original
 
