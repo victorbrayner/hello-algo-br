@@ -9,6 +9,7 @@ on:
       - "en/codes/kotlin/**/*.kt"
       - "ja/codes/kotlin/**/*.kt"
       - "ko/codes/kotlin/**/*.kt"
+      - "pt-br/codes/kotlin/**/*.kt"
   pull_request:
     branches: ["main"]
     paths:
@@ -17,7 +18,13 @@ on:
       - "en/codes/kotlin/**/*.kt"
       - "ja/codes/kotlin/**/*.kt"
       - "ko/codes/kotlin/**/*.kt"
+      - "pt-br/codes/kotlin/**/*.kt"
   workflow_dispatch:
+
+# A new push to a pull request cancels the previous run
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -25,7 +32,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-        code-dir: ["codes/kotlin", "en/codes/kotlin", "ja/codes/kotlin", "ko/codes/kotlin"]
+        code-dir: ["codes/kotlin", "en/codes/kotlin", "ja/codes/kotlin", "ko/codes/kotlin", "pt-br/codes/kotlin"]
 
     name: Kotlin on ${{ matrix.os }}
     steps:

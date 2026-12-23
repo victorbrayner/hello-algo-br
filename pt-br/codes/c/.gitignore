@@ -1,0 +1,9 @@
+# Ignore everything
+*
+# Include files with extensions
+!*.*
+# Include all directories
+!*/
+*.dSYM/
+
+build/

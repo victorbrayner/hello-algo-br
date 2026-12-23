@@ -12,6 +12,7 @@ on:
       - "en/codes/java/**/*.java"
       - "ja/codes/java/**/*.java"
       - "ko/codes/java/**/*.java"
+      - "pt-br/codes/java/**/*.java"
   pull_request:
     branches: ["main"]
     paths:
@@ -20,7 +21,13 @@ on:
       - "en/codes/java/**/*.java"
       - "ja/codes/java/**/*.java"
       - "ko/codes/java/**/*.java"
+      - "pt-br/codes/java/**/*.java"
   workflow_dispatch:
+
+# A new push to a pull request cancels the previous run
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -28,7 +35,7 @@ jobs:
     strategy:
       matrix:
         java: ["11", "17"]
-        code-dir: ["codes/java", "en/codes/java", "ja/codes/java", "ko/codes/java"]
+        code-dir: ["codes/java", "en/codes/java", "ja/codes/java", "ko/codes/java", "pt-br/codes/java"]
     name: Java ${{ matrix.Java }} sample
     steps:
       - uses: actions/checkout@v6

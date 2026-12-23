@@ -1,4 +1,6 @@
-{% if page.meta.comments %}
+{# Each publisher configures its own discussion board in extra.giscus #}
+{% set giscus_config = config.extra.giscus %}
+{% if page.meta.comments and giscus_config %}
   {% from "partials/i18n.html" import ui with context %}
   <!-- Check-in button above comments -->
   {% include "partials/checkin.html" ignore missing %}
@@ -8,10 +10,10 @@
   <!-- Insert generated snippet here -->
   <script
     src="https://giscus.app/client.js"
-    data-repo="krahets/hello-algo"
-    data-repo-id="R_kgDOIXtSqw"
-    data-category="Announcements"
-    data-category-id="DIC_kwDOIXtSq84CSZk_"
+    data-repo="{{ giscus_config.repo }}"
+    data-repo-id="{{ giscus_config.repo_id }}"
+    data-category="{{ giscus_config.category }}"
+    data-category-id="{{ giscus_config.category_id }}"
     data-mapping="pathname"
     data-strict="1"
     data-reactions-enabled="1"

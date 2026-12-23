@@ -43,6 +43,14 @@
       "previous": "前のステップ",
       "next": "次のステップ"
     },
+    "pt-br": {
+      "play": "Reproduzir etapas",
+      "pause": "Pausar reprodução",
+      "paused": "Pausado. ",
+      "position": (n, total) => "Etapa " + String(n) + " de " + String(total) + ". ",
+      "previous": "Etapa anterior",
+      "next": "Próxima etapa"
+    },
     "ko": {
       "play": "단계 재생",
       "pause": "재생 일시 정지",

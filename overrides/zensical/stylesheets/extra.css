@@ -530,7 +530,8 @@ mjx-assistive-mml {
   z-index: 1;
 }
 
-.hero-div--ru {
+.hero-div--ru,
+.hero-div--pt {
   font-size: min(1.45vh, 2vw);
 }
 

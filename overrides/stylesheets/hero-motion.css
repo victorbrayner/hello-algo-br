@@ -33,7 +33,7 @@
   font-size: max(9px, min(1.8svh, 2.5vw));
 }
 
-.home-div.home-universe-bg > :is(.hero-div--en, .hero-div--ja, .hero-div--ru, .hero-div--ko) {
+.home-div.home-universe-bg > :is(.hero-div--en, .hero-div--ja, .hero-div--ru, .hero-div--ko, .hero-div--pt) {
   font-size: max(9px, min(1.5svh, 2vw));
 }
 

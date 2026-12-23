@@ -12,6 +12,7 @@ on:
       - "en/codes/swift/**/*.swift"
       - "ja/codes/swift/**/*.swift"
       - "ko/codes/swift/**/*.swift"
+      - "pt-br/codes/swift/**/*.swift"
   pull_request:
     branches: ["main"]
     paths:
@@ -20,7 +21,13 @@ on:
       - "en/codes/swift/**/*.swift"
       - "ja/codes/swift/**/*.swift"
       - "ko/codes/swift/**/*.swift"
+      - "pt-br/codes/swift/**/*.swift"
   workflow_dispatch:
+
+# A new push to a pull request cancels the previous run
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -29,7 +36,7 @@ jobs:
     strategy:
       matrix:
         os: ["ubuntu-22.04", "macos-14"]
-        code-dir: ["codes/swift", "en/codes/swift", "ja/codes/swift", "ko/codes/swift"]
+        code-dir: ["codes/swift", "en/codes/swift", "ja/codes/swift", "ko/codes/swift", "pt-br/codes/swift"]
     steps:
       - uses: actions/checkout@v6
       - name: Build

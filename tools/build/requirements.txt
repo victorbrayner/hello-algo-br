@@ -1,0 +1,4 @@
+# Pinned to the Zensical release used by the upstream site
+zensical==0.0.51
+PyYAML==6.0.5
+Jinja2==3.1.6
