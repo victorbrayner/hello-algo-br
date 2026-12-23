@@ -3,7 +3,7 @@
   "labels": {
     "astronaut": "Introdução aos algoritmos",
     "chapter_computational_complexity": "Análise de complexidade",
-    "chapter_array_and_linkedlist": "Arrays e listas encadeadas",
+    "chapter_array_and_linkedlist": "Vetores e listas encadeadas",
     "chapter_stack_and_queue": "Pilhas e filas",
     "chapter_hashing": "Tabelas hash",
     "chapter_tree": "Árvores",
