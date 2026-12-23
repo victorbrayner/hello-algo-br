@@ -6,21 +6,21 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/list_node'
 
-### Stack backed by a linked list ###
+### Pilha implementada com lista encadeada ###
 class LinkedListStack
   attr_reader :size
 
-  ### Constructor ###
+  ### Construtor ###
   def initialize
     @size = 0
   end
 
-  ### Check whether the stack is empty ###
+  ### Verificar se a pilha está vazia ###
   def is_empty?
     @peek.nil?
   end
 
-  ### Push an element onto the stack ###
+  ### Empilhar um elemento ###
   def push(val)
     node = ListNode.new(val)
     node.next = @peek
@@ -28,7 +28,7 @@ class LinkedListStack
     @size += 1
   end
 
-  ### Remove and return the top element ###
+  ### Desempilhar o elemento do topo ###
   def pop
     num = peek
     @peek = @peek.next
@@ -36,14 +36,14 @@ class LinkedListStack
     num
   end
 
-  ### Peek at the top element ###
+  ### Consultar o elemento do topo ###
   def peek
-    raise IndexError, 'Stack is empty' if is_empty?
+    raise IndexError, 'A pilha está vazia' if is_empty?
 
     @peek.val
   end
 
-  ### Return the linked list elements as an array ###
+  ### Retornar os elementos da lista encadeada em um vetor ###
   def to_array
     arr = []
     node = @peek
@@ -55,12 +55,12 @@ class LinkedListStack
   end
 end
 
-### Driver code ###
+### Código de teste ###
 if __FILE__ == $0
-  # Initialize the stack
+  # Inicializar a pilha
   stack = LinkedListStack.new
 
-  # Push elements onto the stack
+  # Empilhar elementos
   stack.push(1)
   stack.push(3)
   stack.push(2)
@@ -68,20 +68,20 @@ if __FILE__ == $0
   stack.push(4)
   puts "stack = #{stack.to_array}"
 
-  # Peek at the top element
+  # Consultar o elemento do topo
   peek = stack.peek
-  puts "Top element (peek) = #{peek}"
+  puts "Elemento do topo (peek) = #{peek}"
 
-  # Pop the top element
+  # Desempilhar um elemento
   pop = stack.pop
-  puts "Popped element (pop) = #{pop}"
-  puts "After the pop, stack = #{stack.to_array}"
+  puts "Elemento desempilhado (pop) = #{pop}"
+  puts "Após desempilhar, stack = #{stack.to_array}"
 
-  # Get the stack size
+  # Obter o tamanho da pilha
   size = stack.size
-  puts "Stack size = #{size}"
+  puts "Tamanho da pilha = #{size}"
 
-  # Check whether the stack is empty
+  # Verificar se a pilha está vazia
   is_empty = stack.is_empty?
-  puts "Stack is empty = #{is_empty}"
+  puts "A pilha está vazia = #{is_empty}"
 end

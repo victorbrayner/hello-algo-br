@@ -4,13 +4,13 @@ Created Time: 2022-11-29
 Author: Peng Chen (pengchzn@gmail.com)
 """
 
-"""Driver Code"""
+"""Código de teste"""
 if __name__ == "__main__":
-    # Initialize the stack
-    # Python has no built-in stack class, so use a list as a stack
+    # Inicializar a pilha
+    # Python não tem classe de pilha nativa; usar list como pilha
     stack: list[int] = []
 
-    # Push elements onto the stack
+    # Empilhar elementos
     stack.append(1)
     stack.append(3)
     stack.append(2)
@@ -18,19 +18,19 @@ if __name__ == "__main__":
     stack.append(4)
     print("stack =", stack)
 
-    # Peek at the top element
+    # Consultar o elemento do topo
     peek: int = stack[-1]
-    print("Top element (peek) =", peek)
+    print("Elemento do topo (peek) =", peek)
 
-    # Pop the top element
+    # Desempilhar um elemento
     pop: int = stack.pop()
-    print("Popped element (pop) =", pop)
-    print("After the pop, stack =", stack)
+    print("Elemento desempilhado (pop) =", pop)
+    print("Após desempilhar, stack =", stack)
 
-    # Get the stack size
+    # Obter o tamanho da pilha
     size: int = len(stack)
-    print("Stack size =", size)
+    print("Tamanho da pilha =", size)
 
-    # Check whether the stack is empty
+    # Verificar se a pilha está vazia
     is_empty: bool = len(stack) == 0
-    print("Stack is empty =", is_empty)
+    print("A pilha está vazia =", is_empty)

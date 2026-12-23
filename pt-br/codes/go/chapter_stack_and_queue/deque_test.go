@@ -13,11 +13,11 @@ import (
 )
 
 func TestDeque(t *testing.T) {
-	/* Initialize the deque */
-	// Use Go's list.List as a deque
+	/* Inicializar a fila dupla */
+	// Em Go, usar list.List como fila dupla
 	deque := list.New()
 
-	/* Add elements to the deque */
+	/* Enfileirar elementos */
 	deque.PushBack(2)
 	deque.PushBack(5)
 	deque.PushBack(4)
@@ -26,76 +26,76 @@ func TestDeque(t *testing.T) {
 	fmt.Print("deque = ")
 	PrintList(deque)
 
-	/* Peek at the front and rear elements */
+	/* Consultar os elementos do início e do fim */
 	front := deque.Front()
-	fmt.Println("Front element (front) =", front.Value)
+	fmt.Println("Elemento do início (front) =", front.Value)
 	rear := deque.Back()
-	fmt.Println("Rear element (rear) =", rear.Value)
+	fmt.Println("Elemento do fim (rear) =", rear.Value)
 
-	/* Remove elements from both ends */
+	/* Desenfileirar elementos das duas extremidades */
 	deque.Remove(front)
-	fmt.Print("Removed from the front (front) = ", front.Value, ", deque after removal = ")
+	fmt.Print("Desenfileirado do início (front) = ", front.Value, ", após a remoção, deque = ")
 	PrintList(deque)
 	deque.Remove(rear)
-	fmt.Print("Removed from the rear (rear) = ", rear.Value, ", deque after removal = ")
+	fmt.Print("Desenfileirado do fim (rear) = ", rear.Value, ", após a remoção, deque = ")
 	PrintList(deque)
 
-	/* Get the deque size */
+	/* Obter o tamanho da fila dupla */
 	size := deque.Len()
-	fmt.Println("Deque size =", size)
+	fmt.Println("Tamanho da fila dupla =", size)
 
-	/* Check whether the deque is empty */
+	/* Verificar se a fila dupla está vazia */
 	isEmpty := deque.Len() == 0
-	fmt.Println("Deque is empty =", isEmpty)
+	fmt.Println("A fila dupla está vazia =", isEmpty)
 }
 
 func TestArrayDeque(t *testing.T) {
-	/* Initialize the deque */
+	/* Inicializar a fila dupla */
 	deque := newArrayDeque(16)
 
-	/* Add elements to the deque */
+	/* Enfileirar elementos */
 	deque.pushLast(3)
 	deque.pushLast(2)
 	deque.pushLast(5)
 	fmt.Print("deque = ")
 	PrintSlice(deque.toSlice())
 
-	/* Peek at the front and rear elements */
+	/* Consultar os elementos do início e do fim */
 	peekFirst := deque.peekFirst()
-	fmt.Println("Front element (peekFirst) =", peekFirst)
+	fmt.Println("Elemento do início (peekFirst) =", peekFirst)
 	peekLast := deque.peekLast()
-	fmt.Println("Rear element (peekLast) =", peekLast)
+	fmt.Println("Elemento do fim (peekLast) =", peekLast)
 
-	/* Add elements to the deque */
+	/* Enfileirar elementos */
 	deque.pushLast(4)
-	fmt.Print("After adding 4 at the rear, deque = ")
+	fmt.Print("Após enfileirar 4 no fim, deque = ")
 	PrintSlice(deque.toSlice())
 	deque.pushFirst(1)
-	fmt.Print("After adding 1 at the front, deque = ")
+	fmt.Print("Após enfileirar 1 no início, deque = ")
 	PrintSlice(deque.toSlice())
 
-	/* Remove elements from both ends */
+	/* Desenfileirar elementos das duas extremidades */
 	popFirst := deque.popFirst()
-	fmt.Print("Removed from the front (popFirst) = ", popFirst, ", deque after removal = ")
+	fmt.Print("Desenfileirado do início (popFirst) = ", popFirst, ", após a remoção, deque = ")
 	PrintSlice(deque.toSlice())
 	popLast := deque.popLast()
-	fmt.Print("Removed from the rear (popLast) = ", popLast, ", deque after removal = ")
+	fmt.Print("Desenfileirado do fim (popLast) = ", popLast, ", após a remoção, deque = ")
 	PrintSlice(deque.toSlice())
 
-	/* Get the deque size */
+	/* Obter o tamanho da fila dupla */
 	size := deque.size()
-	fmt.Println("Deque size =", size)
+	fmt.Println("Tamanho da fila dupla =", size)
 
-	/* Check whether the deque is empty */
+	/* Verificar se a fila dupla está vazia */
 	isEmpty := deque.isEmpty()
-	fmt.Println("Deque is empty =", isEmpty)
+	fmt.Println("A fila dupla está vazia =", isEmpty)
 }
 
 func TestLinkedListDeque(t *testing.T) {
-	// Initialize the deque
+	// Inicializar a fila dupla
 	deque := newLinkedListDeque()
 
-	// Add elements to the deque
+	// Enfileirar elementos
 	deque.pushLast(2)
 	deque.pushLast(5)
 	deque.pushLast(4)
@@ -104,33 +104,33 @@ func TestLinkedListDeque(t *testing.T) {
 	fmt.Print("deque = ")
 	PrintList(deque.toList())
 
-	// Peek at the front element
+	// Consultar o elemento do início
 	front := deque.peekFirst()
-	fmt.Println("Front element (front) =", front)
+	fmt.Println("Elemento do início (front) =", front)
 	rear := deque.peekLast()
-	fmt.Println("Rear element (rear) =", rear)
+	fmt.Println("Elemento do fim (rear) =", rear)
 
-	// Remove elements from both ends
+	// Desenfileirar elementos das duas extremidades
 	popFirst := deque.popFirst()
-	fmt.Print("Removed from the front (popFirst) = ", popFirst, ", deque after removal = ")
+	fmt.Print("Desenfileirado do início (popFirst) = ", popFirst, ", após a remoção, deque = ")
 	PrintList(deque.toList())
 	popLast := deque.popLast()
-	fmt.Print("Removed from the rear (popLast) = ", popLast, ", deque after removal = ")
+	fmt.Print("Desenfileirado do fim (popLast) = ", popLast, ", após a remoção, deque = ")
 	PrintList(deque.toList())
 
-	// Get the deque size
+	// Obter o tamanho da fila dupla
 	size := deque.size()
-	fmt.Println("Deque size =", size)
+	fmt.Println("Tamanho da fila dupla =", size)
 
-	// Check whether the deque is empty
+	// Verificar se a fila dupla está vazia
 	isEmpty := deque.isEmpty()
-	fmt.Println("Deque is empty =", isEmpty)
+	fmt.Println("A fila dupla está vazia =", isEmpty)
 }
 
-// BenchmarkLinkedListDeque took 67.92 ns/op on a Mac with an M1 Pro
+// BenchmarkLinkedListDeque levou 67.92 ns/op em um Mac com M1 Pro
 func BenchmarkLinkedListDeque(b *testing.B) {
 	deque := newLinkedListDeque()
-	// Use b.N as the iteration count
+	// Usar b.N como número de iterações
 	for i := 0; i < b.N; i++ {
 		deque.pushLast(777)
 	}

@@ -8,12 +8,12 @@ use hello_algo_rust::include::print_util;
 
 use std::collections::VecDeque;
 
-/* Driver code */
+/* Código de teste */
 pub fn main() {
-    // Initialize the queue
+    // Inicializar a fila
     let mut queue: VecDeque<i32> = VecDeque::new();
 
-    // Enqueue elements
+    // Enfileirar elementos
     queue.push_back(1);
     queue.push_back(3);
     queue.push_back(2);
@@ -22,20 +22,20 @@ pub fn main() {
     print!("queue = ");
     print_util::print_queue(&queue);
 
-    // Peek at the front element
+    // Consultar o elemento do início
     let peek = queue.front().unwrap();
-    println!("\nFront element (peek) = {peek}");
+    println!("\nElemento do início (peek) = {peek}");
 
-    // Dequeue an element
+    // Desenfileirar um elemento
     let pop = queue.pop_front().unwrap();
-    print!("Dequeued element (pop) = {pop}, queue after removal = ");
+    print!("Elemento desenfileirado (pop) = {pop}, após desenfileirar, queue = ");
     print_util::print_queue(&queue);
 
-    // Get the queue size
+    // Obter o tamanho da fila
     let size = queue.len();
-    print!("\nQueue size = {size}");
+    print!("\nTamanho da fila = {size}");
 
-    // Check whether the queue is empty
+    // Verificar se a fila está vazia
     let is_empty = queue.is_empty();
-    print!("\nQueue is empty = {is_empty}");
+    print!("\nA fila está vazia = {is_empty}");
 }

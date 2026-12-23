@@ -6,33 +6,33 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/list_node'
 
-### Queue backed by a linked list ###
+### Fila implementada com lista encadeada ###
 class LinkedListQueue
-  ### Get the queue size ###
+  ### Obter o tamanho da fila ###
   attr_reader :size
 
-  ### Constructor ###
+  ### Construtor ###
   def initialize
-    @front = nil  # Head node (@front)
-    @rear = nil   # Tail node (@rear)
+    @front = nil  # Nó cabeça (@front)
+    @rear = nil   # Nó cauda (@rear)
     @size = 0
   end
 
-  ### Check whether the queue is empty ###
+  ### Verificar se a fila está vazia ###
   def is_empty?
     @front.nil?
   end
 
-  ### Enqueue an element ###
+  ### Enfileirar um elemento ###
   def push(num)
-    # Add a node containing num after the tail
+    # Adicionar um nó com num depois do nó cauda
     node = ListNode.new(num)
 
-    # If the queue is empty, point both the head and tail at the new node
+    # Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
     if @front.nil?
       @front = node
       @rear = node
-    # If the queue has elements, link the new node after the tail
+    # Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
     else
       @rear.next = node
       @rear = node
@@ -41,23 +41,23 @@ class LinkedListQueue
     @size += 1
   end
 
-  ### Remove and return the front element ###
+  ### Desenfileirar do início ###
   def pop
     num = peek
-    # Remove the head node
+    # Remover o nó cabeça
     @front = @front.next
     @size -= 1
     num
   end
 
-  ### Peek at the front element ###
+  ### Consultar o elemento do início ###
   def peek
-    raise IndexError, 'Queue is empty' if is_empty?
+    raise IndexError, 'A fila está vazia' if is_empty?
 
     @front.val
   end
 
-  ### Return the linked list elements as an array ###
+  ### Retornar os elementos da lista encadeada em um vetor ###
   def to_array
     queue = []
     temp = @front
@@ -69,12 +69,12 @@ class LinkedListQueue
   end
 end
 
-### Driver code ###
+### Código de teste ###
 if __FILE__ == $0
-  # Initialize the queue
+  # Inicializar a fila
   queue = LinkedListQueue.new
 
-  # Enqueue elements
+  # Enfileirar elementos
   queue.push(1)
   queue.push(3)
   queue.push(2)
@@ -82,20 +82,20 @@ if __FILE__ == $0
   queue.push(4)
   puts "queue = #{queue.to_array}"
 
-  # Peek at the front element
+  # Consultar o elemento do início
   peek = queue.peek
-  puts "Front element (front) = #{peek}"
+  puts "Elemento do início (front) = #{peek}"
 
-  # Dequeue an element
+  # Desenfileirar um elemento
   pop_front = queue.pop
-  puts "Dequeued element (pop) = #{pop_front}"
-  puts "After removal, queue = #{queue.to_array}"
+  puts "Elemento desenfileirado (pop) = #{pop_front}"
+  puts "Após desenfileirar, queue = #{queue.to_array}"
 
-  # Get the queue size
+  # Obter o tamanho da fila
   size = queue.size
-  puts "Queue size = #{size}"
+  puts "Tamanho da fila = #{size}"
 
-  # Check whether the queue is empty
+  # Verificar se a fila está vazia
   is_empty = queue.is_empty?
-  puts "Queue is empty = #{is_empty}"
+  puts "A fila está vazia = #{is_empty}"
 end

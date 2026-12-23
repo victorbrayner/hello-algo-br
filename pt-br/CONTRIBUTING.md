@@ -5,12 +5,12 @@ Obrigado por ajudar a traduzir o *Hello Algorithms*. O objetivo é um texto corr
 ## Fontes
 
 - Traduza a partir do inglês (`en/`) e confira o sentido no chinês (`docs/` e `codes/`). **O chinês é a referência.**
-- Se o original parecer errado ou ambíguo, abra uma issue. Não corrija em silêncio na tradução.
+- Se o original parecer errado ou ambíguo, avise no pull request. Não corrija em silêncio na tradução.
 - Use os termos do [glossário](GLOSSARIO.md).
 
 ## Fluxo de trabalho
 
-1. Escolha um documento e avise na issue da tradução, para ninguém traduzir o mesmo.
+1. Escolha um documento e combine com o grupo, para ninguém traduzir o mesmo.
 2. Crie uma branch a partir da `main`, por exemplo `docs/pt-br-pilha`.
 3. Traduza o documento inteiro.
 4. Faça commits com o seu nome e mensagens semânticas, como `docs(pt-br): translate the stack chapter`.
@@ -24,7 +24,12 @@ Ao contribuir, você concorda em licenciar a sua tradução sob [CC BY-NC-SA 4.0
 - Prefira frases naturais em português à tradução palavra por palavra.
 - Nos títulos, use maiúscula só na primeira palavra e em nomes próprios.
 - Mantenha um termo em inglês apenas quando for o uso corrente.
+- No texto do livro, use aspas curvas (“ ”), como no original.
 - Em fórmulas e código, mantenha os números como no original, inclusive o ponto decimal.
+- Nos comentários do código, use o infinitivo: "Inicializar a pilha", "Obter o tamanho da fila".
+- Nas mensagens impressas, mantenha o nome da variável: "Após desempilhar, stack =".
+
+O [capítulo de pilhas e filas](docs/chapter_stack_and_queue/index.md) foi o piloto da tradução e serve de modelo.
 
 ## O que traduzir
 
@@ -51,9 +56,14 @@ O site numera figuras e tabelas sozinho.
 
 Essas expressões, também na forma "na figura abaixo", viram o número da figura ou tabela. Outras formas continuam como texto.
 
+## Código, descrições e figuras
+
+Esses três itens são gerados a partir de listas de frases em `tools/translate/pt-br/`: a mesma frase recebe a mesma tradução nas 13 linguagens. Traduza as frases que faltam na lista, em vez de editar os arquivos um a um. O passo a passo está em [`tools/translate/README.md`](../tools/translate/README.md).
+
 ## Antes de abrir o pull request
 
 - Releia só o português.
 - Compare de novo com o chinês, conferindo os passos de cada exemplo e as complexidades.
+- Execute `python tools/translate/check.py pt-br` e corrija o que ele apontar.
 - Na prévia do pull request, confira fórmulas, tabelas, imagens, links, abas de código e o PythonTutor.
 - Se você mudou código, execute-o e confirme que a saída só difere no texto traduzido.

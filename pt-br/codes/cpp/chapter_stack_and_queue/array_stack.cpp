@@ -6,53 +6,53 @@
 
 #include "../utils/common.hpp"
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 class ArrayStack {
   private:
     vector<int> stack;
 
   public:
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     int size() {
         return stack.size();
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     bool isEmpty() {
         return stack.size() == 0;
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     void push(int num) {
         stack.push_back(num);
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     int pop() {
         int num = top();
         stack.pop_back();
         return num;
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     int top() {
         if (isEmpty())
-            throw out_of_range("Stack is empty");
+            throw out_of_range("A pilha está vazia");
         return stack.back();
     }
 
-    /* Return a copy of the backing vector */
+    /* Retornar uma cópia do vector interno */
     vector<int> toVector() {
         return stack;
     }
 };
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     ArrayStack *stack = new ArrayStack();
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     stack->push(1);
     stack->push(3);
     stack->push(2);
@@ -61,24 +61,24 @@ int main() {
     cout << "stack = ";
     printVector(stack->toVector());
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     int top = stack->top();
-    cout << "Top element (top) = " << top << endl;
+    cout << "Elemento do topo (top) = " << top << endl;
 
-    /* Pop the top element */
+    /* Desempilhar um elemento */
     top = stack->pop();
-    cout << "Popped element (pop) = " << top << ", stack after the pop = ";
+    cout << "Elemento desempilhado (pop) = " << top << ", após desempilhar, stack = ";
     printVector(stack->toVector());
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     int size = stack->size();
-    cout << "Stack size = " << size << endl;
+    cout << "Tamanho da pilha = " << size << endl;
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     bool empty = stack->isEmpty();
-    cout << "Stack is empty = " << empty << endl;
+    cout << "A pilha está vazia = " << empty << endl;
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delete stack;
 
     return 0;

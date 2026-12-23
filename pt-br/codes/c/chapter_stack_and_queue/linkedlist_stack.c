@@ -6,13 +6,13 @@
 
 #include "../utils/common.h"
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 typedef struct {
-    ListNode *top; // Use the head node as the top of the stack
-    int size;      // Stack size
+    ListNode *top; // Usar o nó cabeça como topo da pilha
+    int size;      // Tamanho da pilha
 } LinkedListStack;
 
-/* Constructor */
+/* Construtor */
 LinkedListStack *newLinkedListStack() {
     LinkedListStack *s = malloc(sizeof(LinkedListStack));
     s->top = NULL;
@@ -20,7 +20,7 @@ LinkedListStack *newLinkedListStack() {
     return s;
 }
 
-/* Destructor */
+/* Destrutor */
 void delLinkedListStack(LinkedListStack *s) {
     while (s->top) {
         ListNode *n = s->top->next;
@@ -30,51 +30,51 @@ void delLinkedListStack(LinkedListStack *s) {
     free(s);
 }
 
-/* Get the stack size */
+/* Obter o tamanho da pilha */
 int size(LinkedListStack *s) {
     return s->size;
 }
 
-/* Check whether the stack is empty */
+/* Verificar se a pilha está vazia */
 bool isEmpty(LinkedListStack *s) {
     return size(s) == 0;
 }
 
-/* Push an element onto the stack */
+/* Empilhar um elemento */
 void push(LinkedListStack *s, int num) {
     ListNode *node = (ListNode *)malloc(sizeof(ListNode));
-    node->next = s->top; // Link the new node to the current top
-    node->val = num;     // Set the value of the new node
-    s->top = node;       // Update the top of the stack
-    s->size++;           // Update the stack size
+    node->next = s->top; // Ligar o novo nó ao topo atual
+    node->val = num;     // Definir o valor do novo nó
+    s->top = node;       // Atualizar o topo da pilha
+    s->size++;           // Atualizar o tamanho da pilha
 }
 
-/* Peek at the top element */
+/* Consultar o elemento do topo */
 int peek(LinkedListStack *s) {
     if (s->size == 0) {
-        printf("Stack is empty\n");
+        printf("A pilha está vazia\n");
         return INT_MAX;
     }
     return s->top->val;
 }
 
-/* Remove and return the top element */
+/* Desempilhar o elemento do topo */
 int pop(LinkedListStack *s) {
     int val = peek(s);
     ListNode *tmp = s->top;
     s->top = s->top->next;
-    // Free the allocated memory
+    // Liberar a memória alocada
     free(tmp);
     s->size--;
     return val;
 }
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     LinkedListStack *stack = newLinkedListStack();
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     push(stack, 1);
     push(stack, 3);
     push(stack, 2);
@@ -84,23 +84,23 @@ int main() {
     printf("stack = ");
     printLinkedList(stack->top);
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     int val = peek(stack);
-    printf("Top element (top) = %d\r\n", val);
+    printf("Elemento do topo (top) = %d\r\n", val);
 
-    /* Pop the top element */
+    /* Desempilhar um elemento */
     val = pop(stack);
-    printf("Popped element (pop) = %d, stack after the pop =  ", val);
+    printf("Elemento desempilhado (pop) = %d, após desempilhar, stack =  ", val);
     printLinkedList(stack->top);
 
-    /* Get the stack size */
-    printf("Stack size = %d\n", size(stack));
+    /* Obter o tamanho da pilha */
+    printf("Tamanho da pilha = %d\n", size(stack));
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     bool empty = isEmpty(stack);
-    printf("Stack is empty = %s\n", empty ? "true" : "false");
+    printf("A pilha está vazia = %s\n", empty ? "true" : "false");
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delLinkedListStack(stack);
 
     return 0;

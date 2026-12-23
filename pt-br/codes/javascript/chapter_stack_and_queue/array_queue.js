@@ -4,63 +4,63 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 class ArrayQueue {
-    #nums; // Array that stores the queue elements
-    #front = 0; // Index of the front element
-    #queSize = 0; // Queue size
+    #nums; // Vetor que armazena os elementos da fila
+    #front = 0; // Índice do elemento do início da fila
+    #queSize = 0; // Tamanho da fila
 
     constructor(capacity) {
         this.#nums = new Array(capacity);
     }
 
-    /* Get the queue capacity */
+    /* Obter a capacidade da fila */
     get capacity() {
         return this.#nums.length;
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     get size() {
         return this.#queSize;
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     isEmpty() {
         return this.#queSize === 0;
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     push(num) {
         if (this.size === this.capacity) {
-            console.log('Queue is full');
+            console.log('A fila está cheia');
             return;
         }
-        // Compute the index one slot past the rear element
-        // Use the remainder to wrap rear back to the start of the array
+        // Calcular o índice da posição logo após o último elemento da fila
+        // Com o resto da divisão, rear volta ao começo do vetor se passar do final
         const rear = (this.#front + this.size) % this.capacity;
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         this.#nums[rear] = num;
         this.#queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     pop() {
         const num = this.peek();
-        // Advance the front index by one, wrapping to the start if it passes the end
+        // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
         this.#front = (this.#front + 1) % this.capacity;
         this.#queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     peek() {
-        if (this.isEmpty()) throw new Error('Queue is empty');
+        if (this.isEmpty()) throw new Error('A fila está vazia');
         return this.#nums[this.#front];
     }
 
-    /* Return the elements as an array */
+    /* Retornar os elementos em um vetor */
     toArray() {
-        // Copy only the elements currently in the queue
+        // Copiar apenas os elementos que estão na fila
         const arr = new Array(this.size);
         for (let i = 0, j = this.#front; i < this.size; i++, j++) {
             arr[i] = this.#nums[j % this.capacity];
@@ -69,12 +69,12 @@ class ArrayQueue {
     }
 }
 
-/* Driver code */
-/* Initialize the queue */
+/* Código de teste */
+/* Inicializar a fila */
 const capacity = 10;
 const queue = new ArrayQueue(capacity);
 
-/* Enqueue elements */
+/* Enfileirar elementos */
 queue.push(1);
 queue.push(3);
 queue.push(2);
@@ -82,25 +82,25 @@ queue.push(5);
 queue.push(4);
 console.log('queue =', queue.toArray());
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 const peek = queue.peek();
-console.log('Front element (peek) = ' + peek);
+console.log('Elemento do início (peek) = ' + peek);
 
-/* Dequeue an element */
+/* Desenfileirar um elemento */
 const pop = queue.pop();
-console.log('Dequeued element (pop) = ' + pop + ', queue after removal =', queue.toArray());
+console.log('Elemento desenfileirado (pop) = ' + pop + ', após desenfileirar, queue =', queue.toArray());
 
-/* Get the queue size */
+/* Obter o tamanho da fila */
 const size = queue.size;
-console.log('Queue size = ' + size);
+console.log('Tamanho da fila = ' + size);
 
-/* Check whether the queue is empty */
+/* Verificar se a fila está vazia */
 const isEmpty = queue.isEmpty();
-console.log('Queue is empty = ' + isEmpty);
+console.log('A fila está vazia = ' + isEmpty);
 
-/* Test the circular array */
+/* Testar o vetor circular */
 for (let i = 0; i < 10; i++) {
     queue.push(i);
     queue.pop();
-    console.log('After round ' + i + ' of enqueueing and dequeueing, queue =', queue.toArray());
+    console.log('Após a rodada ' + i + ' de enfileirar e desenfileirar, queue =', queue.toArray());
 }

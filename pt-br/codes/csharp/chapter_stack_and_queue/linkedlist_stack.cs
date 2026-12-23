@@ -6,26 +6,26 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 class LinkedListStack {
-    ListNode? stackPeek;  // Use the head node as the top of the stack
-    int stkSize = 0;   // Stack size
+    ListNode? stackPeek;  // Usar o nó cabeça como topo da pilha
+    int stkSize = 0;   // Tamanho da pilha
 
     public LinkedListStack() {
         stackPeek = null;
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     public int Size() {
         return stkSize;
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     public void Push(int num) {
         ListNode node = new(num) {
             next = stackPeek
@@ -34,7 +34,7 @@ class LinkedListStack {
         stkSize++;
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     public int Pop() {
         int num = Peek();
         stackPeek = stackPeek!.next;
@@ -42,14 +42,14 @@ class LinkedListStack {
         return num;
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     public int Peek() {
         if (IsEmpty())
             throw new Exception();
         return stackPeek!.val;
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     public int[] ToArray() {
         if (stackPeek == null)
             return [];
@@ -67,10 +67,10 @@ class LinkedListStack {
 public class linkedlist_stack {
     [Test]
     public void Test() {
-        /* Initialize the stack */
+        /* Inicializar a pilha */
         LinkedListStack stack = new();
 
-        /* Push elements onto the stack */
+        /* Empilhar elementos */
         stack.Push(1);
         stack.Push(3);
         stack.Push(2);
@@ -78,20 +78,20 @@ public class linkedlist_stack {
         stack.Push(4);
         Console.WriteLine("stack = " + string.Join(",", stack.ToArray()));
 
-        /* Peek at the top element */
+        /* Consultar o elemento do topo */
         int peek = stack.Peek();
-        Console.WriteLine("Top element (peek) = " + peek);
+        Console.WriteLine("Elemento do topo (peek) = " + peek);
 
-        /* Pop the top element */
+        /* Desempilhar um elemento */
         int pop = stack.Pop();
-        Console.WriteLine("Popped element (pop) = " + pop + ", stack after the pop = " + string.Join(",", stack.ToArray()));
+        Console.WriteLine("Elemento desempilhado (pop) = " + pop + ", após desempilhar, stack = " + string.Join(",", stack.ToArray()));
 
-        /* Get the stack size */
+        /* Obter o tamanho da pilha */
         int size = stack.Size();
-        Console.WriteLine("Stack size = " + size);
+        Console.WriteLine("Tamanho da pilha = " + size);
 
-        /* Check whether the stack is empty */
+        /* Verificar se a pilha está vazia */
         bool isEmpty = stack.IsEmpty();
-        Console.WriteLine("Stack is empty = " + isEmpty);
+        Console.WriteLine("A pilha está vazia = " + isEmpty);
     }
 }

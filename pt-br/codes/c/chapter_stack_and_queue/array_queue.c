@@ -6,75 +6,75 @@
 
 #include "../utils/common.h"
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 typedef struct {
-    int *nums;       // Array that stores the queue elements
-    int front;       // Index of the front element
-    int queSize;     // Number of elements currently in the queue
-    int queCapacity; // Queue capacity
+    int *nums;       // Vetor que armazena os elementos da fila
+    int front;       // Índice do elemento do início da fila
+    int queSize;     // Número atual de elementos na fila
+    int queCapacity; // Capacidade da fila
 } ArrayQueue;
 
-/* Constructor */
+/* Construtor */
 ArrayQueue *newArrayQueue(int capacity) {
     ArrayQueue *queue = (ArrayQueue *)malloc(sizeof(ArrayQueue));
-    // Initialize the array
+    // Inicializar o vetor
     queue->queCapacity = capacity;
     queue->nums = (int *)malloc(sizeof(int) * queue->queCapacity);
     queue->front = queue->queSize = 0;
     return queue;
 }
 
-/* Destructor */
+/* Destrutor */
 void delArrayQueue(ArrayQueue *queue) {
     free(queue->nums);
     free(queue);
 }
 
-/* Get the queue capacity */
+/* Obter a capacidade da fila */
 int capacity(ArrayQueue *queue) {
     return queue->queCapacity;
 }
 
-/* Get the queue size */
+/* Obter o tamanho da fila */
 int size(ArrayQueue *queue) {
     return queue->queSize;
 }
 
-/* Check whether the queue is empty */
+/* Verificar se a fila está vazia */
 bool empty(ArrayQueue *queue) {
     return queue->queSize == 0;
 }
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 int peek(ArrayQueue *queue) {
     assert(size(queue) != 0);
     return queue->nums[queue->front];
 }
 
-/* Enqueue an element */
+/* Enfileirar um elemento */
 void push(ArrayQueue *queue, int num) {
     if (size(queue) == capacity(queue)) {
-        printf("Queue is full\r\n");
+        printf("A fila está cheia\r\n");
         return;
     }
-    // Compute the index one slot past the rear element
-    // Use the remainder to wrap rear back to the start of the array
+    // Calcular o índice da posição logo após o último elemento da fila
+    // Com o resto da divisão, rear volta ao começo do vetor se passar do final
     int rear = (queue->front + queue->queSize) % queue->queCapacity;
-    // Add num at the rear
+    // Adicionar num ao fim da fila
     queue->nums[rear] = num;
     queue->queSize++;
 }
 
-/* Remove and return the front element */
+/* Desenfileirar do início */
 int pop(ArrayQueue *queue) {
     int num = peek(queue);
-    // Advance the front index by one, wrapping to the start if it passes the end
+    // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
     queue->front = (queue->front + 1) % queue->queCapacity;
     queue->queSize--;
     return num;
 }
 
-/* Return an array for printing */
+/* Retornar um vetor para impressão */
 int *toArray(ArrayQueue *queue, int *queSize) {
     *queSize = queue->queSize;
     int *res = (int *)calloc(queue->queSize, sizeof(int));
@@ -86,14 +86,14 @@ int *toArray(ArrayQueue *queue, int *queSize) {
     return res;
 }
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     int capacity = 10;
     int queSize;
     ArrayQueue *queue = newArrayQueue(capacity);
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     push(queue, 1);
     push(queue, 3);
     push(queue, 2);
@@ -102,32 +102,32 @@ int main() {
     printf("queue = ");
     printArray(toArray(queue, &queSize), queSize);
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     int peekNum = peek(queue);
-    printf("Front element (peek) = %d\r\n", peekNum);
+    printf("Elemento do início (peek) = %d\r\n", peekNum);
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     peekNum = pop(queue);
-    printf("Dequeued element (pop) = %d, queue after removal = ", peekNum);
+    printf("Elemento desenfileirado (pop) = %d, após desenfileirar, queue = ", peekNum);
     printArray(toArray(queue, &queSize), queSize);
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     int queueSize = size(queue);
-    printf("Queue size = %d\r\n", queueSize);
+    printf("Tamanho da fila = %d\r\n", queueSize);
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     bool isEmpty = empty(queue);
-    printf("Queue is empty = %s\r\n", isEmpty ? "true" : "false");
+    printf("A fila está vazia = %s\r\n", isEmpty ? "true" : "false");
 
-    /* Test the circular array */
+    /* Testar o vetor circular */
     for (int i = 0; i < 10; i++) {
         push(queue, i);
         pop(queue);
-        printf("After enqueue/dequeue round %d, queue = ", i);
+        printf("Após a rodada de enfileirar e desenfileirar nº %d, queue = ", i);
         printArray(toArray(queue, &queSize), queSize);
     }
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delArrayQueue(queue);
 
     return 0;

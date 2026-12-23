@@ -4,13 +4,13 @@ Created Time: 2024-04-06
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### Driver code ###
+### Código de teste ###
 if __FILE__ == $0
-  # Initialize the stack
-  # Ruby has no built-in stack class, so use an Array as a stack
+  # Inicializar a pilha
+  # Ruby não tem classe de pilha nativa; usar Array como pilha
   stack = []
 
-  # Push elements onto the stack
+  # Empilhar elementos
   stack << 1
   stack << 3
   stack << 2
@@ -18,20 +18,20 @@ if __FILE__ == $0
   stack << 4
   puts "stack = #{stack}"
 
-  # Peek at the top element
+  # Consultar o elemento do topo
   peek = stack.last
-  puts "Top element (peek) = #{peek}"
+  puts "Elemento do topo (peek) = #{peek}"
 
-  # Pop the top element
+  # Desempilhar um elemento
   pop = stack.pop
-  puts "Popped element (pop) = #{pop}"
-  puts "After the pop, stack = #{stack}"
+  puts "Elemento desempilhado (pop) = #{pop}"
+  puts "Após desempilhar, stack = #{stack}"
 
-  # Get the stack size
+  # Obter o tamanho da pilha
   size = stack.length
-  puts "Stack size = #{size}"
+  puts "Tamanho da pilha = #{size}"
 
-  # Check whether the stack is empty
+  # Verificar se a pilha está vazia
   is_empty = stack.empty?
-  puts "Stack is empty = #{is_empty}"
+  puts "A pilha está vazia = #{is_empty}"
 end

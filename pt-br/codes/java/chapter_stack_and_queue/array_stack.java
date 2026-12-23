@@ -8,45 +8,45 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 class ArrayStack {
     private ArrayList<Integer> stack;
 
     public ArrayStack() {
-        // Initialize the list (a dynamic array)
+        // Inicializar a lista (vetor dinâmico)
         stack = new ArrayList<>();
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     public int size() {
         return stack.size();
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     public void push(int num) {
         stack.add(num);
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     public int pop() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return stack.remove(size() - 1);
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     public int peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return stack.get(size() - 1);
     }
 
-    /* Return the list elements as an array */
+    /* Retornar os elementos da lista em um vetor */
     public Object[] toArray() {
         return stack.toArray();
     }
@@ -54,10 +54,10 @@ class ArrayStack {
 
 public class array_stack {
     public static void main(String[] args) {
-        /* Initialize the stack */
+        /* Inicializar a pilha */
         ArrayStack stack = new ArrayStack();
 
-        /* Push elements onto the stack */
+        /* Empilhar elementos */
         stack.push(1);
         stack.push(3);
         stack.push(2);
@@ -65,20 +65,20 @@ public class array_stack {
         stack.push(4);
         System.out.println("stack = " + Arrays.toString(stack.toArray()));
 
-        /* Peek at the top element */
+        /* Consultar o elemento do topo */
         int peek = stack.peek();
-        System.out.println("Top element (peek) = " + peek);
+        System.out.println("Elemento do topo (peek) = " + peek);
 
-        /* Pop the top element */
+        /* Desempilhar um elemento */
         int pop = stack.pop();
-        System.out.println("Popped element (pop) = " + pop + ", stack after the pop = " + Arrays.toString(stack.toArray()));
+        System.out.println("Elemento desempilhado (pop) = " + pop + ", após desempilhar, stack = " + Arrays.toString(stack.toArray()));
 
-        /* Get the stack size */
+        /* Obter o tamanho da pilha */
         int size = stack.size();
-        System.out.println("Stack size = " + size);
+        System.out.println("Tamanho da pilha = " + size);
 
-        /* Check whether the stack is empty */
+        /* Verificar se a pilha está vazia */
         boolean isEmpty = stack.isEmpty();
-        System.out.println("Stack is empty = " + isEmpty);
+        System.out.println("A pilha está vazia = " + isEmpty);
     }
 }

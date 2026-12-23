@@ -10,3 +10,6 @@
 
 # local planning notes, not published
 /pt-br/planejamento/
+
+# fonts downloaded by tools/translate/figures.py
+/tools/translate/.fonts/

@@ -8,103 +8,103 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* Deque backed by a circular array */
+/* Fila dupla implementada com vetor circular */
 class ArrayDeque {
-    private int[] nums; // Array that stores the deque elements
-    private int front; // Index of the front element
-    private int queSize; // Deque size
+    private int[] nums; // Vetor que armazena os elementos da fila dupla
+    private int front; // Índice do elemento do início da fila
+    private int queSize; // Tamanho da fila dupla
 
-    /* Constructor */
+    /* Construtor */
     public ArrayDeque(int capacity) {
         this.nums = new int[capacity];
         front = queSize = 0;
     }
 
-    /* Get the deque capacity */
+    /* Obter a capacidade da fila dupla */
     public int capacity() {
         return nums.length;
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     public int size() {
         return queSize;
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     public boolean isEmpty() {
         return queSize == 0;
     }
 
-    /* Compute the circular array index */
+    /* Calcular o índice no vetor circular */
     private int index(int i) {
-        // Use the remainder to wrap indices around the array
-        // When i goes past the end, wrap it back to the start
-        // When i goes before the start, wrap it around to the end
+        // Com o resto da divisão, ligar o final do vetor ao começo
+        // Quando i passa do final do vetor, volta ao começo
+        // Quando i passa do começo do vetor, volta ao final
         return (i + capacity()) % capacity();
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     public void pushFirst(int num) {
         if (queSize == capacity()) {
-            System.out.println("Deque is full");
+            System.out.println("A fila dupla está cheia");
             return;
         }
-        // Move the front index one slot to the left
-        // Use the remainder to wrap front to the end if it goes before the start
+        // Mover o índice do início da fila uma posição para a esquerda
+        // Com o resto da divisão, front volta ao final do vetor se passar do começo
         front = index(front - 1);
-        // Add num at the front
+        // Adicionar num ao início da fila
         nums[front] = num;
         queSize++;
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     public void pushLast(int num) {
         if (queSize == capacity()) {
-            System.out.println("Deque is full");
+            System.out.println("A fila dupla está cheia");
             return;
         }
-        // Compute the index one slot past the rear element
+        // Calcular o índice da posição logo após o último elemento da fila
         int rear = index(front + queSize);
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num;
         queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     public int popFirst() {
         int num = peekFirst();
-        // Advance the front index by one
+        // Avançar o índice do início da fila em uma posição
         front = index(front + 1);
         queSize--;
         return num;
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     public int popLast() {
         int num = peekLast();
         queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     public int peekFirst() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return nums[front];
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     public int peekLast() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
-        // Compute the index of the rear element
+        // Calcular o índice do último elemento da fila
         int last = index(front + queSize - 1);
         return nums[last];
     }
 
-    /* Return an array for printing */
+    /* Retornar um vetor para impressão */
     public int[] toArray() {
-        // Copy only the elements currently in the deque
+        // Copiar apenas os elementos que estão na fila dupla
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[index(j)];
@@ -115,37 +115,37 @@ class ArrayDeque {
 
 public class array_deque {
     public static void main(String[] args) {
-        /* Initialize the deque */
+        /* Inicializar a fila dupla */
         ArrayDeque deque = new ArrayDeque(10);
         deque.pushLast(3);
         deque.pushLast(2);
         deque.pushLast(5);
         System.out.println("deque = " + Arrays.toString(deque.toArray()));
 
-        /* Peek at the front and rear elements */
+        /* Consultar os elementos do início e do fim */
         int peekFirst = deque.peekFirst();
-        System.out.println("Front element (peekFirst) = " + peekFirst);
+        System.out.println("Elemento do início (peekFirst) = " + peekFirst);
         int peekLast = deque.peekLast();
-        System.out.println("Rear element (peekLast) = " + peekLast);
+        System.out.println("Elemento do fim (peekLast) = " + peekLast);
 
-        /* Add elements to the deque */
+        /* Enfileirar elementos */
         deque.pushLast(4);
-        System.out.println("After adding 4 at the rear, deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("Após enfileirar 4 no fim, deque = " + Arrays.toString(deque.toArray()));
         deque.pushFirst(1);
-        System.out.println("After adding 1 at the front, deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("Após enfileirar 1 no início, deque = " + Arrays.toString(deque.toArray()));
 
-        /* Remove elements from both ends */
+        /* Desenfileirar elementos das duas extremidades */
         int popLast = deque.popLast();
-        System.out.println("Removed from the rear = " + popLast + ", deque after removal = " + Arrays.toString(deque.toArray()));
+        System.out.println("Desenfileirado do fim = " + popLast + ", após a remoção, deque = " + Arrays.toString(deque.toArray()));
         int popFirst = deque.popFirst();
-        System.out.println("Removed from the front = " + popFirst + ", deque after removal = " + Arrays.toString(deque.toArray()));
+        System.out.println("Desenfileirado do início = " + popFirst + ", após a remoção, deque = " + Arrays.toString(deque.toArray()));
 
-        /* Get the deque size */
+        /* Obter o tamanho da fila dupla */
         int size = deque.size();
-        System.out.println("Deque size = " + size);
+        System.out.println("Tamanho da fila dupla = " + size);
 
-        /* Check whether the deque is empty */
+        /* Verificar se a fila dupla está vazia */
         boolean isEmpty = deque.isEmpty();
-        System.out.println("Deque is empty = " + isEmpty);
+        System.out.println("A fila dupla está vazia = " + isEmpty);
     }
 }

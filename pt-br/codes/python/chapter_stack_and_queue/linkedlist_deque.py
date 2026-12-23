@@ -6,110 +6,110 @@ Author: krahets (krahets@163.com)
 
 
 class ListNode:
-    """Doubly linked list node."""
+    """Nó da lista duplamente encadeada."""
 
     def __init__(self, val: int):
-        """Initialize the node."""
+        """Inicializar o nó."""
         self.val: int = val
-        self.next: ListNode | None = None  # Reference to the next node
-        self.prev: ListNode | None = None  # Reference to the previous node
+        self.next: ListNode | None = None  # Referência ao próximo nó
+        self.prev: ListNode | None = None  # Referência ao nó anterior
 
 
 class LinkedListDeque:
-    """Deque backed by a doubly linked list."""
+    """Fila dupla implementada com lista duplamente encadeada."""
 
     def __init__(self):
-        """Initialize the deque."""
-        self._front: ListNode | None = None  # Head node (_front)
-        self._rear: ListNode | None = None  # Tail node (_rear)
-        self._size: int = 0  # Deque size
+        """Inicializar a fila dupla."""
+        self._front: ListNode | None = None  # Nó cabeça (_front)
+        self._rear: ListNode | None = None  # Nó cauda (_rear)
+        self._size: int = 0  # Tamanho da fila dupla
 
     def size(self) -> int:
-        """Get the deque size."""
+        """Obter o tamanho da fila dupla."""
         return self._size
 
     def is_empty(self) -> bool:
-        """Check whether the deque is empty."""
+        """Verificar se a fila dupla está vazia."""
         return self._size == 0
 
     def push(self, num: int, is_front: bool):
-        """Add an element at either end."""
+        """Enfileirar em qualquer das extremidades."""
         node = ListNode(num)
-        # If the list is empty, point both _front and _rear at node
+        # Se a lista encadeada estiver vazia, fazer _front e _rear apontarem para node
         if self.is_empty():
             self._front = self._rear = node
-        # Add at the front
+        # Enfileirar no início
         elif is_front:
-            # Link node at the head of the list
+            # Adicionar node ao início da lista encadeada
             self._front.prev = node
             node.next = self._front
-            self._front = node  # Update the head
-        # Add at the rear
+            self._front = node  # Atualizar o nó cabeça
+        # Enfileirar no fim
         else:
-            # Link node at the tail of the list
+            # Adicionar node ao final da lista encadeada
             self._rear.next = node
             node.prev = self._rear
-            self._rear = node  # Update the tail
-        self._size += 1  # Update the deque size
+            self._rear = node  # Atualizar o nó cauda
+        self._size += 1  # Atualizar o tamanho da fila dupla
 
     def push_first(self, num: int):
-        """Add an element at the front."""
+        """Enfileirar no início."""
         self.push(num, True)
 
     def push_last(self, num: int):
-        """Add an element at the rear."""
+        """Enfileirar no fim."""
         self.push(num, False)
 
     def pop(self, is_front: bool) -> int:
-        """Remove an element from either end."""
+        """Desenfileirar de qualquer das extremidades."""
         if self.is_empty():
-            raise IndexError("Deque is empty")
-        # When the deque contains one element, the head and tail point to the same node
+            raise IndexError("A fila dupla está vazia")
+        # Quando a fila dupla tem um único elemento, a cabeça e a cauda apontam para o mesmo nó
         if self._size == 1:
             val: int = self._front.val
             self._front = None
             self._rear = None
-        # Remove from the front
+        # Desenfileirar do início
         elif is_front:
-            val: int = self._front.val  # Save the head node's value
-            # Remove the head node
+            val: int = self._front.val  # Guardar o valor do nó cabeça
+            # Remover o nó cabeça
             fnext: ListNode | None = self._front.next
             fnext.prev = None
             self._front.next = None
-            self._front = fnext  # Update the head
-        # Remove from the rear
+            self._front = fnext  # Atualizar o nó cabeça
+        # Desenfileirar do fim
         else:
-            val: int = self._rear.val  # Save the tail node's value
-            # Remove the tail node
+            val: int = self._rear.val  # Guardar o valor do nó cauda
+            # Remover o nó cauda
             rprev: ListNode | None = self._rear.prev
             rprev.next = None
             self._rear.prev = None
-            self._rear = rprev  # Update the tail
-        self._size -= 1  # Update the deque size
+            self._rear = rprev  # Atualizar o nó cauda
+        self._size -= 1  # Atualizar o tamanho da fila dupla
         return val
 
     def pop_first(self) -> int:
-        """Remove and return the front element."""
+        """Desenfileirar do início."""
         return self.pop(True)
 
     def pop_last(self) -> int:
-        """Remove and return the rear element."""
+        """Desenfileirar do fim."""
         return self.pop(False)
 
     def peek_first(self) -> int:
-        """Peek at the front element."""
+        """Consultar o elemento do início."""
         if self.is_empty():
-            raise IndexError("Deque is empty")
+            raise IndexError("A fila dupla está vazia")
         return self._front.val
 
     def peek_last(self) -> int:
-        """Peek at the rear element."""
+        """Consultar o elemento do fim."""
         if self.is_empty():
-            raise IndexError("Deque is empty")
+            raise IndexError("A fila dupla está vazia")
         return self._rear.val
 
     def to_array(self) -> list[int]:
-        """Return a list for printing."""
+        """Retornar uma lista para impressão."""
         node = self._front
         res = [0] * self.size()
         for i in range(self.size()):
@@ -118,37 +118,37 @@ class LinkedListDeque:
         return res
 
 
-"""Driver Code"""
+"""Código de teste"""
 if __name__ == "__main__":
-    # Initialize the deque
+    # Inicializar a fila dupla
     deque = LinkedListDeque()
     deque.push_last(3)
     deque.push_last(2)
     deque.push_last(5)
     print("deque =", deque.to_array())
 
-    # Peek at the front and rear elements
+    # Consultar os elementos do início e do fim
     peek_first: int = deque.peek_first()
-    print("Front element (peek_first) =", peek_first)
+    print("Elemento do início (peek_first) =", peek_first)
     peek_last: int = deque.peek_last()
-    print("Rear element (peek_last) =", peek_last)
+    print("Elemento do fim (peek_last) =", peek_last)
 
-    # Add elements to the deque
+    # Enfileirar elementos
     deque.push_last(4)
-    print("After adding 4 at the rear, deque =", deque.to_array())
+    print("Após enfileirar 4 no fim, deque =", deque.to_array())
     deque.push_first(1)
-    print("After adding 1 at the front, deque =", deque.to_array())
+    print("Após enfileirar 1 no início, deque =", deque.to_array())
 
-    # Remove elements from both ends
+    # Desenfileirar elementos das duas extremidades
     pop_last: int = deque.pop_last()
-    print("Removed from the rear =", pop_last, "| deque after removal =", deque.to_array())
+    print("Desenfileirado do fim =", pop_last, "| após a remoção, deque =", deque.to_array())
     pop_first: int = deque.pop_first()
-    print("Removed from the front =", pop_first, "| deque after removal =", deque.to_array())
+    print("Desenfileirado do início =", pop_first, "| após a remoção, deque =", deque.to_array())
 
-    # Get the deque size
+    # Obter o tamanho da fila dupla
     size: int = deque.size()
-    print("Deque size =", size)
+    print("Tamanho da fila dupla =", size)
 
-    # Check whether the deque is empty
+    # Verificar se a fila dupla está vazia
     is_empty: bool = deque.is_empty()
-    print("Deque is empty =", is_empty)
+    print("A fila dupla está vazia =", is_empty)

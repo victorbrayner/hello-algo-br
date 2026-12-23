@@ -1,48 +1,48 @@
-# Deques
+# Filas duplas (deques)
 
-An ordinary queue allows removal only at the front and insertion only at the rear. A <u>double-ended queue (deque)</u> is more flexible: as shown below, it allows insertion and removal at either end.
+Em uma fila comum, só podemos remover elementos no início e adicionar elementos no fim. A <u>fila dupla (*double-ended queue* ou *deque*)</u> é mais flexível: como mostra a figura abaixo, ela permite adicionar e remover elementos nas duas extremidades.
 
-![Deque operations](deque.assets/deque_operations.svg)
+![Operações da fila dupla](deque.assets/deque_operations.svg)
 
-## Common deque operations
+## Operações comuns da fila dupla
 
-The table below lists common deque operations. The method names depend on the programming language.
+A tabela abaixo lista as operações comuns da fila dupla. Os nomes dos métodos dependem da linguagem de programação.
 
-<p align="center"> Table <id> &nbsp; Time complexity of deque operations </p>
+<p align="center"> Tabela <id> &nbsp; Complexidade de tempo das operações da fila dupla </p>
 
-| Method name         | Description             | Time complexity |
+| Método         | Descrição             | Complexidade de tempo |
 | -------------- | ---------------- | ---------- |
-| `push_first()` | Add an element at the front | $O(1)$     |
-| `push_last()`  | Add an element at the rear | $O(1)$     |
-| `pop_first()`  | Remove the front element     | $O(1)$     |
-| `pop_last()`   | Remove the rear element     | $O(1)$     |
-| `peek_first()` | Access the front element     | $O(1)$     |
-| `peek_last()`  | Access the rear element     | $O(1)$     |
+| `push_first()` | Adiciona um elemento ao início | $O(1)$     |
+| `push_last()`  | Adiciona um elemento ao fim | $O(1)$     |
+| `pop_first()`  | Remove o elemento do início     | $O(1)$     |
+| `pop_last()`   | Remove o elemento do fim     | $O(1)$     |
+| `peek_first()` | Consulta o elemento do início     | $O(1)$     |
+| `peek_last()`  | Consulta o elemento do fim     | $O(1)$     |
 
-As with an ordinary queue, you can use the deque class your programming language provides:
+Da mesma forma, você pode usar a classe de fila dupla que a linguagem de programação já oferece:
 
 ```snippet
 deque_operations
 ```
 
-??? pythontutor "Visualize execution"
+??? pythontutor "Visualizar execução"
 
     @tutor deque_operations_tutor
 
-## Implementing a deque *
+## Implementação da fila dupla *
 
-Like an ordinary queue, a deque can use either a linked list or an array as its underlying data structure.
+A implementação da fila dupla é parecida com a da fila comum: podemos usar uma lista encadeada ou um vetor como estrutura de dados subjacente.
 
-### Doubly linked list implementation
+### Implementação com lista duplamente encadeada
 
-In the previous section, we used a singly linked list for a queue because it makes it easy to remove the head node when dequeueing and to add a new node after the tail when enqueueing.
+Na seção anterior, usamos uma lista simplesmente encadeada para implementar a fila, porque ela facilita remover o nó cabeça (ao desenfileirar) e adicionar um novo nó depois do nó cauda (ao enfileirar).
 
-A deque supports enqueueing and dequeueing at both ends, so it also needs the mirror image of each queue operation. To support these operations, we use a doubly linked list.
+Na fila dupla, é possível enfileirar e desenfileirar tanto no início quanto no fim. Em outras palavras, precisamos também das mesmas operações na direção oposta. Para isso, usamos uma lista duplamente encadeada como estrutura subjacente.
 
-As shown below, the head and tail of the doubly linked list serve as the front and rear of the deque. We implement insertion and removal at both ends.
+Como mostra a figura abaixo, tratamos o nó cabeça e o nó cauda da lista duplamente encadeada como o início e o fim da fila dupla e implementamos a adição e a remoção de nós nas duas extremidades.
 
 === "<1>"
-    ![Enqueueing and dequeueing at either end of a linked list](deque.assets/linkedlist_deque_step1.svg)
+    ![Enfileirar e desenfileirar nas duas extremidades com uma lista encadeada](deque.assets/linkedlist_deque_step1.svg)
 
 === "<2>"
     ![linkedlist_deque_push_last](deque.assets/linkedlist_deque_step2_push_last.svg)
@@ -56,18 +56,18 @@ As shown below, the head and tail of the doubly linked list serve as the front a
 === "<5>"
     ![linkedlist_deque_pop_first](deque.assets/linkedlist_deque_step5_pop_first.svg)
 
-The following code implements the deque:
+O código a seguir implementa a fila dupla:
 
 ```src
 [file]{linkedlist_deque}-[class]{linked_list_deque}-[func]{}
 ```
 
-### Array implementation
+### Implementação com vetor
 
-As with an array-based queue, we can use a circular array to implement a deque, as shown below.
+Como mostra a figura abaixo, assim como na fila implementada com vetor, também podemos usar um vetor circular para implementar a fila dupla.
 
 === "<1>"
-    ![Enqueueing and dequeueing at either end of an array-based deque](deque.assets/array_deque_step1.svg)
+    ![Enfileirar e desenfileirar nas duas extremidades com um vetor](deque.assets/array_deque_step1.svg)
 
 === "<2>"
     ![array_deque_push_last](deque.assets/array_deque_step2_push_last.svg)
@@ -81,14 +81,14 @@ As with an array-based queue, we can use a circular array to implement a deque, 
 === "<5>"
     ![array_deque_pop_first](deque.assets/array_deque_step5_pop_first.svg)
 
-Starting with the queue implementation, we need only add methods to enqueue at the front and dequeue from the rear:
+Partindo da implementação da fila, basta acrescentar os métodos para enfileirar no início e desenfileirar no fim:
 
 ```src
 [file]{array_deque}-[class]{array_deque}-[func]{}
 ```
 
-## Uses of deques
+## Aplicações da fila dupla
 
-A deque supports the behavior of both a stack and a queue, so **it can serve all the same purposes while offering more flexibility**.
+A fila dupla reúne o comportamento da pilha e o da fila. **Por isso, serve para todas as aplicações das duas e ainda oferece mais liberdade**.
 
-Software typically uses a stack for undo: the system uses `push` to add each change to the stack, then uses `pop` to undo it. Because system resources are limited, software often caps the number of undo steps it keeps, for example at $50$. When the stack grows beyond $50$ steps, the software needs to remove the oldest step from the bottom of the stack (the front of the queue). **A stack does not support this operation, so we need a deque in its place**. Undo still follows the last-in, first-out rule. The deque gives us the flexibility to handle the additional operation.
+A função “desfazer” dos programas costuma ser implementada com uma pilha: o sistema usa `push` para empilhar cada alteração e `pop` para desfazê-la. No entanto, como os recursos do sistema são limitados, os programas costumam restringir o número de passos que podem ser desfeitos (por exemplo, guardando apenas $50$). Quando a pilha passa de $50$ passos, o programa precisa remover o mais antigo, que está no fundo da pilha (o início da fila). **Mas a pilha não oferece essa operação; nesse caso, é preciso trocá-la por uma fila dupla**. Observe que a lógica central de “desfazer” continua seguindo a regra “último a entrar, primeiro a sair” da pilha; a fila dupla apenas dá mais flexibilidade para implementar a lógica adicional.

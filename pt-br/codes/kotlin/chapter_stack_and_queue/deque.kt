@@ -8,38 +8,38 @@ package chapter_stack_and_queue
 
 import java.util.*
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     val deque = LinkedList<Int>()
     deque.offerLast(3)
     deque.offerLast(2)
     deque.offerLast(5)
     println("deque = $deque")
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     val peekFirst = deque.peekFirst()
-    println("Front element (peekFirst) = $peekFirst")
+    println("Elemento do início (peekFirst) = $peekFirst")
     val peekLast = deque.peekLast()
-    println("Rear element (peekLast) = $peekLast")
+    println("Elemento do fim (peekLast) = $peekLast")
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     deque.offerLast(4)
-    println("After adding 4 at the rear, deque = $deque")
+    println("Após enfileirar 4 no fim, deque = $deque")
     deque.offerFirst(1)
-    println("After adding 1 at the front, deque = $deque")
+    println("Após enfileirar 1 no início, deque = $deque")
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     val popLast = deque.pollLast()
-    println("Removed from the rear = $popLast, deque after removal = $deque")
+    println("Desenfileirado do fim = $popLast, após a remoção, deque = $deque")
     val popFirst = deque.pollFirst()
-    println("Removed from the front = $popFirst, deque after removal = $deque")
+    println("Desenfileirado do início = $popFirst, após a remoção, deque = $deque")
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     val size = deque.size
-    println("Deque size = $size")
+    println("Tamanho da fila dupla = $size")
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     val isEmpty = deque.isEmpty()
-    println("Deque is empty = $isEmpty")
+    println("A fila dupla está vazia = $isEmpty")
 }

@@ -8,65 +8,65 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 class ArrayQueue {
-    private int[] nums; // Array that stores the queue elements
-    private int front; // Index of the front element
-    private int queSize; // Queue size
+    private int[] nums; // Vetor que armazena os elementos da fila
+    private int front; // Índice do elemento do início da fila
+    private int queSize; // Tamanho da fila
 
     public ArrayQueue(int capacity) {
         nums = new int[capacity];
         front = queSize = 0;
     }
 
-    /* Get the queue capacity */
+    /* Obter a capacidade da fila */
     public int capacity() {
         return nums.length;
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     public int size() {
         return queSize;
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     public boolean isEmpty() {
         return queSize == 0;
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     public void push(int num) {
         if (queSize == capacity()) {
-            System.out.println("Queue is full");
+            System.out.println("A fila está cheia");
             return;
         }
-        // Compute the index one slot past the rear element
-        // Use the remainder to wrap rear back to the start of the array
+        // Calcular o índice da posição logo após o último elemento da fila
+        // Com o resto da divisão, rear volta ao começo do vetor se passar do final
         int rear = (front + queSize) % capacity();
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num;
         queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     public int pop() {
         int num = peek();
-        // Advance the front index by one, wrapping to the start if it passes the end
+        // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
         front = (front + 1) % capacity();
         queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     public int peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return nums[front];
     }
 
-    /* Return the queue elements as an array */
+    /* Retornar os elementos da fila em um vetor */
     public int[] toArray() {
-        // Copy only the elements currently in the queue
+        // Copiar apenas os elementos que estão na fila
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[j % capacity()];
@@ -77,11 +77,11 @@ class ArrayQueue {
 
 public class array_queue {
     public static void main(String[] args) {
-        /* Initialize the queue */
+        /* Inicializar a fila */
         int capacity = 10;
         ArrayQueue queue = new ArrayQueue(capacity);
 
-        /* Enqueue elements */
+        /* Enfileirar elementos */
         queue.push(1);
         queue.push(3);
         queue.push(2);
@@ -89,27 +89,27 @@ public class array_queue {
         queue.push(4);
         System.out.println("queue = " + Arrays.toString(queue.toArray()));
 
-        /* Peek at the front element */
+        /* Consultar o elemento do início */
         int peek = queue.peek();
-        System.out.println("Front element (peek) = " + peek);
+        System.out.println("Elemento do início (peek) = " + peek);
 
-        /* Dequeue an element */
+        /* Desenfileirar um elemento */
         int pop = queue.pop();
-        System.out.println("Dequeued element (pop) = " + pop + ", queue after removal = " + Arrays.toString(queue.toArray()));
+        System.out.println("Elemento desenfileirado (pop) = " + pop + ", após desenfileirar, queue = " + Arrays.toString(queue.toArray()));
 
-        /* Get the queue size */
+        /* Obter o tamanho da fila */
         int size = queue.size();
-        System.out.println("Queue size = " + size);
+        System.out.println("Tamanho da fila = " + size);
 
-        /* Check whether the queue is empty */
+        /* Verificar se a fila está vazia */
         boolean isEmpty = queue.isEmpty();
-        System.out.println("Queue is empty = " + isEmpty);
+        System.out.println("A fila está vazia = " + isEmpty);
 
-        /* Test the circular array */
+        /* Testar o vetor circular */
         for (int i = 0; i < 10; i++) {
             queue.push(i);
             queue.pop();
-            System.out.println("After round " + i + " of enqueueing and dequeueing, queue = " + Arrays.toString(queue.toArray()));
+            System.out.println("Após a rodada " + i + " de enfileirar e desenfileirar, queue = " + Arrays.toString(queue.toArray()));
         }
     }
 }

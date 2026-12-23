@@ -4,16 +4,16 @@
  * Author: WSL0809 (wslzzy@outlook.com)
  */
 
-/* Queue backed by a circular array */
+/* Fila implementada com vetor circular */
 struct ArrayQueue<T> {
-    nums: Vec<T>,      // Array that stores the queue elements
-    front: i32,        // Index of the front element
-    que_size: i32,     // Queue size
-    que_capacity: i32, // Queue capacity
+    nums: Vec<T>,      // Vetor que armazena os elementos da fila
+    front: i32,        // Índice do elemento do início da fila
+    que_size: i32,     // Tamanho da fila
+    que_capacity: i32, // Capacidade da fila
 }
 
 impl<T: Copy + Default> ArrayQueue<T> {
-    /* Constructor */
+    /* Construtor */
     fn new(capacity: i32) -> ArrayQueue<T> {
         ArrayQueue {
             nums: vec![T::default(); capacity as usize],
@@ -23,53 +23,53 @@ impl<T: Copy + Default> ArrayQueue<T> {
         }
     }
 
-    /* Get the queue capacity */
+    /* Obter a capacidade da fila */
     fn capacity(&self) -> i32 {
         self.que_capacity
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     fn size(&self) -> i32 {
         self.que_size
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     fn is_empty(&self) -> bool {
         self.que_size == 0
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     fn push(&mut self, num: T) {
         if self.que_size == self.capacity() {
-            println!("Queue is full");
+            println!("A fila está cheia");
             return;
         }
-        // Compute the index one slot past the rear element
-        // Use the remainder to wrap rear back to the start of the array
+        // Calcular o índice da posição logo após o último elemento da fila
+        // Com o resto da divisão, rear volta ao começo do vetor se passar do final
         let rear = (self.front + self.que_size) % self.que_capacity;
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         self.nums[rear as usize] = num;
         self.que_size += 1;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     fn pop(&mut self) -> T {
         let num = self.peek();
-        // Advance the front index by one, wrapping to the start if it passes the end
+        // Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
         self.front = (self.front + 1) % self.que_capacity;
         self.que_size -= 1;
         num
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     fn peek(&self) -> T {
         if self.is_empty() {
-            panic!("index out of bounds");
+            panic!("índice fora dos limites");
         }
         self.nums[self.front as usize]
     }
 
-    /* Return a vector containing the queue elements */
+    /* Retornar um Vec com os elementos da fila */
     fn to_vector(&self) -> Vec<T> {
         let cap = self.que_capacity;
         let mut j = self.front;
@@ -82,13 +82,13 @@ impl<T: Copy + Default> ArrayQueue<T> {
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fn main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     let capacity = 10;
     let mut queue = ArrayQueue::new(capacity);
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     queue.push(1);
     queue.push(3);
     queue.push(2);
@@ -96,30 +96,30 @@ fn main() {
     queue.push(4);
     println!("queue = {:?}", queue.to_vector());
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     let peek = queue.peek();
-    println!("Front element (peek) = {}", peek);
+    println!("Elemento do início (peek) = {}", peek);
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     let pop = queue.pop();
     println!(
-        "Dequeued element (pop) = {:?}, queue after removal = {:?}",
+        "Elemento desenfileirado (pop) = {:?}, após desenfileirar, queue = {:?}",
         pop,
         queue.to_vector()
     );
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     let size = queue.size();
-    println!("Queue size = {}", size);
+    println!("Tamanho da fila = {}", size);
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     let is_empty = queue.is_empty();
-    println!("Queue is empty = {}", is_empty);
+    println!("A fila está vazia = {}", is_empty);
 
-    /* Test the circular array */
+    /* Testar o vetor circular */
     for i in 0..10 {
         queue.push(i);
         queue.pop();
-        println!("After enqueue/dequeue round {:?}, queue = {:?}", i, queue.to_vector());
+        println!("Após a rodada de enfileirar e desenfileirar nº {:?}, queue = {:?}", i, queue.to_vector());
     }
 }

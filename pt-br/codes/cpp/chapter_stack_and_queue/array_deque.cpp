@@ -6,105 +6,105 @@
 
 #include "../utils/common.hpp"
 
-/* Deque backed by a circular array */
+/* Fila dupla implementada com vetor circular */
 class ArrayDeque {
   private:
-    vector<int> nums; // Array that stores the deque elements
-    int front;        // Index of the front element
-    int queSize;      // Deque size
+    vector<int> nums; // Vetor que armazena os elementos da fila dupla
+    int front;        // Índice do elemento do início da fila
+    int queSize;      // Tamanho da fila dupla
 
   public:
-    /* Constructor */
+    /* Construtor */
     ArrayDeque(int capacity) {
         nums.resize(capacity);
         front = queSize = 0;
     }
 
-    /* Get the deque capacity */
+    /* Obter a capacidade da fila dupla */
     int capacity() {
         return nums.size();
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     int size() {
         return queSize;
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     bool isEmpty() {
         return queSize == 0;
     }
 
-    /* Compute the circular array index */
+    /* Calcular o índice no vetor circular */
     int index(int i) {
-        // Use the remainder to wrap indices around the array
-        // When i goes past the end, wrap it back to the start
-        // When i goes before the start, wrap it around to the end
+        // Com o resto da divisão, ligar o final do vetor ao começo
+        // Quando i passa do final do vetor, volta ao começo
+        // Quando i passa do começo do vetor, volta ao final
         return (i + capacity()) % capacity();
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     void pushFirst(int num) {
         if (queSize == capacity()) {
-            cout << "Deque is full" << endl;
+            cout << "A fila dupla está cheia" << endl;
             return;
         }
-        // Move the front index one slot to the left
-        // Use the remainder to wrap front to the end if it goes before the start
+        // Mover o índice do início da fila uma posição para a esquerda
+        // Com o resto da divisão, front volta ao final do vetor se passar do começo
         front = index(front - 1);
-        // Add num at the front
+        // Adicionar num ao início da fila
         nums[front] = num;
         queSize++;
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     void pushLast(int num) {
         if (queSize == capacity()) {
-            cout << "Deque is full" << endl;
+            cout << "A fila dupla está cheia" << endl;
             return;
         }
-        // Compute the index one slot past the rear element
+        // Calcular o índice da posição logo após o último elemento da fila
         int rear = index(front + queSize);
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num;
         queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     int popFirst() {
         int num = peekFirst();
-        // Advance the front index by one
+        // Avançar o índice do início da fila em uma posição
         front = index(front + 1);
         queSize--;
         return num;
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     int popLast() {
         int num = peekLast();
         queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     int peekFirst() {
         if (isEmpty())
-            throw out_of_range("Deque is empty");
+            throw out_of_range("A fila dupla está vazia");
         return nums[front];
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     int peekLast() {
         if (isEmpty())
-            throw out_of_range("Deque is empty");
-        // Compute the index of the rear element
+            throw out_of_range("A fila dupla está vazia");
+        // Calcular o índice do último elemento da fila
         int last = index(front + queSize - 1);
         return nums[last];
     }
 
-    /* Return a vector for printing */
+    /* Retornar um vetor para impressão */
     vector<int> toVector() {
-        // Copy only the elements currently in the deque
+        // Copiar apenas os elementos que estão na fila dupla
         vector<int> res(queSize);
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[index(j)];
@@ -113,9 +113,9 @@ class ArrayDeque {
     }
 };
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     ArrayDeque *deque = new ArrayDeque(10);
     deque->pushLast(3);
     deque->pushLast(2);
@@ -123,34 +123,34 @@ int main() {
     cout << "deque = ";
     printVector(deque->toVector());
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     int peekFirst = deque->peekFirst();
-    cout << "Front element (peekFirst) = " << peekFirst << endl;
+    cout << "Elemento do início (peekFirst) = " << peekFirst << endl;
     int peekLast = deque->peekLast();
-    cout << "Rear element (peekLast) = " << peekLast << endl;
+    cout << "Elemento do fim (peekLast) = " << peekLast << endl;
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     deque->pushLast(4);
-    cout << "After adding 4 at the rear, deque = ";
+    cout << "Após enfileirar 4 no fim, deque = ";
     printVector(deque->toVector());
     deque->pushFirst(1);
-    cout << "After adding 1 at the front, deque = ";
+    cout << "Após enfileirar 1 no início, deque = ";
     printVector(deque->toVector());
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     int popLast = deque->popLast();
-    cout << "Removed from the rear = " << popLast << ", deque after removal = ";
+    cout << "Desenfileirado do fim = " << popLast << ", após a remoção, deque = ";
     printVector(deque->toVector());
     int popFirst = deque->popFirst();
-    cout << "Removed from the front = " << popFirst << ", deque after removal = ";
+    cout << "Desenfileirado do início = " << popFirst << ", após a remoção, deque = ";
     printVector(deque->toVector());
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     int size = deque->size();
-    cout << "Deque size = " << size << endl;
+    cout << "Tamanho da fila dupla = " << size << endl;
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     bool isEmpty = deque->isEmpty();
-    cout << "Deque is empty = " << boolalpha << isEmpty << endl;
+    cout << "A fila dupla está vazia = " << boolalpha << isEmpty << endl;
     return 0;
 }

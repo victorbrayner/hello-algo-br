@@ -8,12 +8,12 @@ package chapter_stack_and_queue
 
 import java.util.*
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     val queue = LinkedList<Int>()
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     queue.offer(1)
     queue.offer(3)
     queue.offer(2)
@@ -21,19 +21,19 @@ fun main() {
     queue.offer(4)
     println("queue = $queue")
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     val peek = queue.peek()
-    println("Front element (peek) = $peek")
+    println("Elemento do início (peek) = $peek")
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     val pop = queue.poll()
-    println("Dequeued element (pop) = $pop, queue after removal = $queue")
+    println("Elemento desenfileirado (pop) = $pop, após desenfileirar, queue = $queue")
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     val size = queue.size
-    println("Queue size = $size")
+    println("Tamanho da fila = $size")
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     val isEmpty = queue.isEmpty()
-    println("Queue is empty = $isEmpty")
+    println("A fila está vazia = $isEmpty")
 }

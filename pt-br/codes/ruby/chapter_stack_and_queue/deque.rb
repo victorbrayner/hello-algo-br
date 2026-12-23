@@ -4,39 +4,39 @@ Created Time: 2024-04-06
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### Driver code ###
+### Código de teste ###
 if __FILE__ == $0
-  # Initialize the deque
-  # Ruby has no built-in deque, so use an Array as a deque
+  # Inicializar a fila dupla
+  # Ruby não tem fila dupla nativa; usar Array como fila dupla
   deque = []
 
-  # Add elements to the deque
+  # Enfileirar elementos
   deque << 2
   deque << 5
   deque << 4
-  # Array#unshift takes O(n) time because the deque uses an array
+  # Como a fila dupla usa um vetor, Array#unshift tem complexidade de tempo O(n)
   deque.unshift(3)
   deque.unshift(1)
   puts "deque = #{deque}"
 
-  # Peek at the front and rear elements
+  # Consultar os elementos do início e do fim
   peek_first = deque.first
-  puts "Front element (peek_first) = #{peek_first}"
+  puts "Elemento do início (peek_first) = #{peek_first}"
   peek_last = deque.last
-  puts "Rear element (peek_last) = #{peek_last}"
+  puts "Elemento do fim (peek_last) = #{peek_last}"
 
-  # Remove elements from both ends
-  # Array#shift takes O(n) time because the deque uses an array
+  # Desenfileirar elementos das duas extremidades
+  # Como a fila dupla usa um vetor, Array#shift tem complexidade de tempo O(n)
   pop_front = deque.shift
-  puts "Removed from the front (pop_front) = #{pop_front}, deque after removal = #{deque}"
+  puts "Desenfileirado do início (pop_front) = #{pop_front}, após a remoção, deque = #{deque}"
   pop_back = deque.pop
-  puts "Removed from the rear (pop_back) = #{pop_back}, deque after removal = #{deque}"
+  puts "Desenfileirado do fim (pop_back) = #{pop_back}, após a remoção, deque = #{deque}"
 
-  # Get the deque size
+  # Obter o tamanho da fila dupla
   size = deque.length
-  puts "Deque size = #{size}"
+  puts "Tamanho da fila dupla = #{size}"
 
-  # Check whether the deque is empty
+  # Verificar se a fila dupla está vazia
   is_empty = size.zero?
-  puts "Deque is empty = #{is_empty}"
+  puts "A fila dupla está vazia = #{is_empty}"
 end

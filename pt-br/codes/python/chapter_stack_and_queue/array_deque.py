@@ -6,124 +6,124 @@ Author: krahets (krahets@163.com)
 
 
 class ArrayDeque:
-    """Deque backed by a circular array."""
+    """Fila dupla implementada com vetor circular."""
 
     def __init__(self, capacity: int):
-        """Initialize the deque."""
+        """Inicializar a fila dupla."""
         self._nums: list[int] = [0] * capacity
         self._front: int = 0
         self._size: int = 0
 
     def capacity(self) -> int:
-        """Get the deque capacity."""
+        """Obter a capacidade da fila dupla."""
         return len(self._nums)
 
     def size(self) -> int:
-        """Get the deque size."""
+        """Obter o tamanho da fila dupla."""
         return self._size
 
     def is_empty(self) -> bool:
-        """Check whether the deque is empty."""
+        """Verificar se a fila dupla está vazia."""
         return self._size == 0
 
     def index(self, i: int) -> int:
-        """Compute the circular array index."""
-        # Use the remainder to wrap indices around the array
-        # When i goes past the end, wrap it back to the start
-        # When i goes before the start, wrap it around to the end
+        """Calcular o índice no vetor circular."""
+        # Com o resto da divisão, ligar o final do vetor ao começo
+        # Quando i passa do final do vetor, volta ao começo
+        # Quando i passa do começo do vetor, volta ao final
         return (i + self.capacity()) % self.capacity()
 
     def push_first(self, num: int):
-        """Add an element at the front."""
+        """Enfileirar no início."""
         if self._size == self.capacity():
-            print("Deque is full")
+            print("A fila dupla está cheia")
             return
-        # Move the front index one slot to the left
-        # Use the remainder to wrap front to the end if it goes before the start
+        # Mover o índice do início da fila uma posição para a esquerda
+        # Com o resto da divisão, front volta ao final do vetor se passar do começo
         self._front = self.index(self._front - 1)
-        # Add num at the front
+        # Adicionar num ao início da fila
         self._nums[self._front] = num
         self._size += 1
 
     def push_last(self, num: int):
-        """Add an element at the rear."""
+        """Enfileirar no fim."""
         if self._size == self.capacity():
-            print("Deque is full")
+            print("A fila dupla está cheia")
             return
-        # Compute the index one slot past the rear element
+        # Calcular o índice da posição logo após o último elemento da fila
         rear = self.index(self._front + self._size)
-        # Add num at the rear
+        # Adicionar num ao fim da fila
         self._nums[rear] = num
         self._size += 1
 
     def pop_first(self) -> int:
-        """Remove and return the front element."""
+        """Desenfileirar do início."""
         num = self.peek_first()
-        # Advance the front index by one
+        # Avançar o índice do início da fila em uma posição
         self._front = self.index(self._front + 1)
         self._size -= 1
         return num
 
     def pop_last(self) -> int:
-        """Remove and return the rear element."""
+        """Desenfileirar do fim."""
         num = self.peek_last()
         self._size -= 1
         return num
 
     def peek_first(self) -> int:
-        """Peek at the front element."""
+        """Consultar o elemento do início."""
         if self.is_empty():
-            raise IndexError("Deque is empty")
+            raise IndexError("A fila dupla está vazia")
         return self._nums[self._front]
 
     def peek_last(self) -> int:
-        """Peek at the rear element."""
+        """Consultar o elemento do fim."""
         if self.is_empty():
-            raise IndexError("Deque is empty")
-        # Compute the index of the rear element
+            raise IndexError("A fila dupla está vazia")
+        # Calcular o índice do último elemento da fila
         last = self.index(self._front + self._size - 1)
         return self._nums[last]
 
     def to_array(self) -> list[int]:
-        """Return a list for printing."""
-        # Copy only the elements currently in the deque
+        """Retornar uma lista para impressão."""
+        # Copiar apenas os elementos que estão na fila dupla
         res = []
         for i in range(self._size):
             res.append(self._nums[self.index(self._front + i)])
         return res
 
 
-"""Driver Code"""
+"""Código de teste"""
 if __name__ == "__main__":
-    # Initialize the deque
+    # Inicializar a fila dupla
     deque = ArrayDeque(10)
     deque.push_last(3)
     deque.push_last(2)
     deque.push_last(5)
     print("deque =", deque.to_array())
 
-    # Peek at the front and rear elements
+    # Consultar os elementos do início e do fim
     peek_first: int = deque.peek_first()
-    print("Front element (peek_first) =", peek_first)
+    print("Elemento do início (peek_first) =", peek_first)
     peek_last: int = deque.peek_last()
-    print("Rear element (peek_last) =", peek_last)
+    print("Elemento do fim (peek_last) =", peek_last)
 
-    # Add elements to the deque
+    # Enfileirar elementos
     deque.push_last(4)
-    print("After adding 4 at the rear, deque =", deque.to_array())
+    print("Após enfileirar 4 no fim, deque =", deque.to_array())
     deque.push_first(1)
-    print("After adding 1 at the front, deque =", deque.to_array())
+    print("Após enfileirar 1 no início, deque =", deque.to_array())
 
-    # Remove elements from both ends
+    # Desenfileirar elementos das duas extremidades
     pop_last: int = deque.pop_last()
-    print("Removed from the rear =", pop_last, "| deque after removal =", deque.to_array())
+    print("Desenfileirado do fim =", pop_last, "| após a remoção, deque =", deque.to_array())
     pop_first: int = deque.pop_first()
-    print("Removed from the front =", pop_first, "| deque after removal =", deque.to_array())
+    print("Desenfileirado do início =", pop_first, "| após a remoção, deque =", deque.to_array())
 
-    # Get the deque size
+    # Obter o tamanho da fila dupla
     size: int = deque.size()
-    print("Deque size =", size)
+    print("Tamanho da fila dupla =", size)
 
-    # Check whether the deque is empty
+    # Verificar se a fila dupla está vazia
     is_empty: bool = deque.is_empty()
-    print("Deque is empty =", is_empty)
+    print("A fila dupla está vazia =", is_empty)

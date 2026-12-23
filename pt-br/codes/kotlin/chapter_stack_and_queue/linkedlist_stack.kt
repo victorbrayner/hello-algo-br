@@ -6,23 +6,23 @@
 
 package chapter_stack_and_queue
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 class LinkedListStack(
-    private var stackPeek: ListNode? = null, // Use the head node as the top of the stack
-    private var stkSize: Int = 0 // Stack size
+    private var stackPeek: ListNode? = null, // Usar o nó cabeça como topo da pilha
+    private var stkSize: Int = 0 // Tamanho da pilha
 ) {
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     fun size(): Int {
         return stkSize
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     fun push(num: Int) {
         val node = ListNode(num)
         node.next = stackPeek
@@ -30,7 +30,7 @@ class LinkedListStack(
         stkSize++
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     fun pop(): Int? {
         val num = peek()
         stackPeek = stackPeek?.next
@@ -38,13 +38,13 @@ class LinkedListStack(
         return num
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     fun peek(): Int? {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return stackPeek?._val
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     fun toArray(): IntArray {
         var node = stackPeek
         val res = IntArray(size())
@@ -56,12 +56,12 @@ class LinkedListStack(
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     val stack = LinkedListStack()
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     stack.push(1)
     stack.push(3)
     stack.push(2)
@@ -69,19 +69,19 @@ fun main() {
     stack.push(4)
     println("stack = ${stack.toArray().contentToString()}")
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     val peek = stack.peek()!!
-    println("Top element (peek) = $peek")
+    println("Elemento do topo (peek) = $peek")
 
-    /* Pop the top element */
+    /* Desempilhar um elemento */
     val pop = stack.pop()!!
-    println("Popped element (pop) = $pop, stack after the pop = ${stack.toArray().contentToString()}")
+    println("Elemento desempilhado (pop) = $pop, após desempilhar, stack = ${stack.toArray().contentToString()}")
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     val size = stack.size()
-    println("Stack size = $size")
+    println("Tamanho da pilha = $size")
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     val isEmpty = stack.isEmpty()
-    println("Stack is empty = $isEmpty")
+    println("A pilha está vazia = $isEmpty")
 }

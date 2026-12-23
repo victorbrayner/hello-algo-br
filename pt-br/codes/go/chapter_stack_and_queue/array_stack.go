@@ -4,43 +4,43 @@
 
 package chapter_stack_and_queue
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 type arrayStack struct {
-	data []int // Stack elements
+	data []int // Elementos da pilha
 }
 
-/* Initialize the stack */
+/* Inicializar a pilha */
 func newArrayStack() *arrayStack {
 	return &arrayStack{
-		// Set the stack size to 0 and the capacity to 16
+		// Definir o tamanho da pilha como 0 e a capacidade como 16
 		data: make([]int, 0, 16),
 	}
 }
 
-/* Get the stack size */
+/* Obter o tamanho da pilha */
 func (s *arrayStack) size() int {
 	return len(s.data)
 }
 
-/* Check whether the stack is empty */
+/* Verificar se a pilha está vazia */
 func (s *arrayStack) isEmpty() bool {
 	return s.size() == 0
 }
 
-/* Push an element onto the stack */
+/* Empilhar um elemento */
 func (s *arrayStack) push(v int) {
-	// The slice grows automatically as needed
+	// O slice cresce automaticamente quando necessário
 	s.data = append(s.data, v)
 }
 
-/* Remove and return the top element */
+/* Desempilhar o elemento do topo */
 func (s *arrayStack) pop() any {
 	val := s.peek()
 	s.data = s.data[:len(s.data)-1]
 	return val
 }
 
-/* Peek at the top element */
+/* Consultar o elemento do topo */
 func (s *arrayStack) peek() any {
 	if s.isEmpty() {
 		return nil
@@ -49,7 +49,7 @@ func (s *arrayStack) peek() any {
 	return val
 }
 
-/* Return a slice for printing */
+/* Retornar um slice para impressão */
 func (s *arrayStack) toSlice() []int {
 	return s.data
 }

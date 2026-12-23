@@ -6,13 +6,13 @@
 
 @main
 enum Queue {
-    /* Driver code */
+    /* Código de teste */
     static func main() {
-        /* Initialize the queue */
-        // Swift has no built-in queue class, so use an Array as a queue
+        /* Inicializar a fila */
+        // Swift não tem classe de fila nativa; usar Array como fila
         var queue: [Int] = []
 
-        /* Enqueue elements */
+        /* Enfileirar elementos */
         queue.append(1)
         queue.append(3)
         queue.append(2)
@@ -20,21 +20,21 @@ enum Queue {
         queue.append(4)
         print("queue = \(queue)")
 
-        /* Peek at the front element */
+        /* Consultar o elemento do início */
         let peek = queue.first!
-        print("Front element (peek) = \(peek)")
+        print("Elemento do início (peek) = \(peek)")
 
-        /* Dequeue an element */
-        // With an Array, removeFirst takes O(n) time
+        /* Desenfileirar um elemento */
+        // Com Array, removeFirst tem complexidade de tempo O(n)
         let pop = queue.removeFirst()
-        print("Dequeued element (pop) = \(pop), queue after removal = \(queue)")
+        print("Elemento desenfileirado (pop) = \(pop), após desenfileirar, queue = \(queue)")
 
-        /* Get the queue size */
+        /* Obter o tamanho da fila */
         let size = queue.count
-        print("Queue size = \(size)")
+        print("Tamanho da fila = \(size)")
 
-        /* Check whether the queue is empty */
+        /* Verificar se a fila está vazia */
         let isEmpty = queue.isEmpty
-        print("Queue is empty = \(isEmpty)")
+        print("A fila está vazia = \(isEmpty)")
     }
 }

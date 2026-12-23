@@ -4,92 +4,92 @@ Created Time: 2024-04-05
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### Deque backed by a circular array ###
+### Fila dupla implementada com vetor circular ###
 class ArrayDeque
-  ### Get the deque size ###
+  ### Obter o tamanho da fila dupla ###
   attr_reader :size
 
-  ### Constructor ###
+  ### Construtor ###
   def initialize(capacity)
     @nums = Array.new(capacity, 0)
     @front = 0
     @size = 0
   end
 
-  ### Get the deque capacity ###
+  ### Obter a capacidade da fila dupla ###
   def capacity
     @nums.length
   end
 
-  ### Check whether the deque is empty ###
+  ### Verificar se a fila dupla está vazia ###
   def is_empty?
     size.zero?
   end
 
-  ### Add an element at the front ###
+  ### Enfileirar no início ###
   def push_first(num)
     if size == capacity
-      puts 'Deque is full'
+      puts 'A fila dupla está cheia'
       return
     end
 
-    # Move the front index one slot to the left
-    # Use the remainder to wrap front to the end if it goes before the start
+    # Mover o índice do início da fila uma posição para a esquerda
+    # Com o resto da divisão, front volta ao final do vetor se passar do começo
     @front = index(@front - 1)
-    # Add num at the front
+    # Adicionar num ao início da fila
     @nums[@front] = num
     @size += 1
   end
 
-  ### Add an element at the rear ###
+  ### Enfileirar no fim ###
   def push_last(num)
     if size == capacity
-      puts 'Deque is full'
+      puts 'A fila dupla está cheia'
       return
     end
 
-    # Compute the index one slot past the rear element
+    # Calcular o índice da posição logo após o último elemento da fila
     rear = index(@front + size)
-    # Add num at the rear
+    # Adicionar num ao fim da fila
     @nums[rear] = num
     @size += 1
   end
 
-  ### Remove and return the front element ###
+  ### Desenfileirar do início ###
   def pop_first
     num = peek_first
-    # Advance the front index by one
+    # Avançar o índice do início da fila em uma posição
     @front = index(@front + 1)
     @size -= 1
     num
   end
 
-  ### Remove and return the rear element ###
+  ### Desenfileirar do fim ###
   def pop_last
     num = peek_last
     @size -= 1
     num
   end
 
-  ### Peek at the front element ###
+  ### Consultar o elemento do início ###
   def peek_first
-    raise IndexError, 'Deque is empty' if is_empty?
+    raise IndexError, 'A fila dupla está vazia' if is_empty?
 
     @nums[@front]
   end
 
-  ### Peek at the rear element ###
+  ### Consultar o elemento do fim ###
   def peek_last
-    raise IndexError, 'Deque is empty' if is_empty?
+    raise IndexError, 'A fila dupla está vazia' if is_empty?
 
-    # Compute the index of the rear element
+    # Calcular o índice do último elemento da fila
     last = index(@front + size - 1)
     @nums[last]
   end
 
-  ### Return an array for printing ###
+  ### Retornar um vetor para impressão ###
   def to_array
-    # Copy only the elements currently in the deque
+    # Copiar apenas os elementos que estão na fila dupla
     res = []
     for i in 0...size
       res << @nums[index(@front + i)]
@@ -99,47 +99,47 @@ class ArrayDeque
 
   private
 
-  ### Compute the circular array index ###
+  ### Calcular o índice no vetor circular ###
   def index(i)
-    # Use the remainder to wrap indices around the array
-    # When i goes past the end, wrap it back to the start
-    # When i goes before the start, wrap it around to the end
+    # Com o resto da divisão, ligar o final do vetor ao começo
+    # Quando i passa do final do vetor, volta ao começo
+    # Quando i passa do começo do vetor, volta ao final
     (i + capacity) % capacity
   end
 end
 
-### Driver code ###
+### Código de teste ###
 if __FILE__ == $0
-  # Initialize the deque
+  # Inicializar a fila dupla
   deque = ArrayDeque.new(10)
   deque.push_last(3)
   deque.push_last(2)
   deque.push_last(5)
   puts "deque = #{deque.to_array}"
 
-  # Peek at the front and rear elements
+  # Consultar os elementos do início e do fim
   peek_first = deque.peek_first
-  puts "Front element (peek_first) = #{peek_first}"
+  puts "Elemento do início (peek_first) = #{peek_first}"
   peek_last = deque.peek_last
-  puts "Rear element (peek_last) = #{peek_last}"
+  puts "Elemento do fim (peek_last) = #{peek_last}"
 
-  # Add elements to the deque
+  # Enfileirar elementos
   deque.push_last(4)
-  puts "After adding 4 at the rear, deque = #{deque.to_array}"
+  puts "Após enfileirar 4 no fim, deque = #{deque.to_array}"
   deque.push_first(1)
-  puts "After adding 1 at the front, deque = #{deque.to_array}"
+  puts "Após enfileirar 1 no início, deque = #{deque.to_array}"
 
-  # Remove elements from both ends
+  # Desenfileirar elementos das duas extremidades
   pop_last = deque.pop_last
-  puts "Removed from the rear = #{pop_last}, deque after removal = #{deque.to_array}"
+  puts "Desenfileirado do fim = #{pop_last}, após a remoção, deque = #{deque.to_array}"
   pop_first = deque.pop_first
-  puts "Removed from the front = #{pop_first}, deque after removal = #{deque.to_array}"
+  puts "Desenfileirado do início = #{pop_first}, após a remoção, deque = #{deque.to_array}"
 
-  # Get the deque size
+  # Obter o tamanho da fila dupla
   size = deque.size
-  puts "Deque size = #{size}"
+  puts "Tamanho da fila dupla = #{size}"
 
-  # Check whether the deque is empty
+  # Verificar se a fila dupla está vazia
   is_empty = deque.is_empty?
-  puts "Deque is empty = #{is_empty}"
+  puts "A fila dupla está vazia = #{is_empty}"
 end

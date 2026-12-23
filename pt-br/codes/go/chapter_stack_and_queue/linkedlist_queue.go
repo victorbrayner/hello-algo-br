@@ -8,25 +8,25 @@ import (
 	"container/list"
 )
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 type linkedListQueue struct {
-	// Use the standard list package to implement the queue
+	// Usar o pacote padrão list para implementar a fila
 	data *list.List
 }
 
-/* Initialize the queue */
+/* Inicializar a fila */
 func newLinkedListQueue() *linkedListQueue {
 	return &linkedListQueue{
 		data: list.New(),
 	}
 }
 
-/* Enqueue an element */
+/* Enfileirar um elemento */
 func (s *linkedListQueue) push(value any) {
 	s.data.PushBack(value)
 }
 
-/* Remove and return the front element */
+/* Desenfileirar do início */
 func (s *linkedListQueue) pop() any {
 	if s.isEmpty() {
 		return nil
@@ -36,7 +36,7 @@ func (s *linkedListQueue) pop() any {
 	return e.Value
 }
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 func (s *linkedListQueue) peek() any {
 	if s.isEmpty() {
 		return nil
@@ -45,17 +45,17 @@ func (s *linkedListQueue) peek() any {
 	return e.Value
 }
 
-/* Get the queue size */
+/* Obter o tamanho da fila */
 func (s *linkedListQueue) size() int {
 	return s.data.Len()
 }
 
-/* Check whether the queue is empty */
+/* Verificar se a fila está vazia */
 func (s *linkedListQueue) isEmpty() bool {
 	return s.data.Len() == 0
 }
 
-/* Return the list for printing */
+/* Retornar a lista para impressão */
 func (s *linkedListQueue) toList() *list.List {
 	return s.data
 }

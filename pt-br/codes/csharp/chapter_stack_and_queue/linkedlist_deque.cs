@@ -6,128 +6,128 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* Doubly linked list node */
+/* Nó da lista duplamente encadeada */
 public class ListNode(int val) {
-    public int val = val;       // Node value
-    public ListNode? next = null; // Reference to the next node
-    public ListNode? prev = null; // Reference to the previous node
+    public int val = val;       // Valor do nó
+    public ListNode? next = null; // Referência ao próximo nó
+    public ListNode? prev = null; // Referência ao nó anterior
 }
 
-/* Deque backed by a doubly linked list */
+/* Fila dupla implementada com lista duplamente encadeada */
 public class LinkedListDeque {
-    ListNode? front, rear; // front points to the head node and rear to the tail node
-    int queSize = 0;      // Deque size
+    ListNode? front, rear; // front aponta para o nó cabeça e rear, para o nó cauda
+    int queSize = 0;      // Tamanho da fila dupla
 
     public LinkedListDeque() {
         front = null;
         rear = null;
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     public int Size() {
         return queSize;
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* Add an element at either end */
+    /* Enfileirar em qualquer das extremidades */
     void Push(int num, bool isFront) {
         ListNode node = new(num);
-        // If the list is empty, point both front and rear at node
+        // Se a lista encadeada estiver vazia, fazer front e rear apontarem para node
         if (IsEmpty()) {
             front = node;
             rear = node;
         }
-        // Add at the front
+        // Enfileirar no início
         else if (isFront) {
-            // Link node at the head of the list
+            // Adicionar node ao início da lista encadeada
             front!.prev = node;
             node.next = front;
-            front = node; // Update the head                           
+            front = node; // Atualizar o nó cabeça                           
         }
-        // Add at the rear
+        // Enfileirar no fim
         else {
-            // Link node at the tail of the list
+            // Adicionar node ao final da lista encadeada
             rear!.next = node;
             node.prev = rear;
-            rear = node;  // Update the tail
+            rear = node;  // Atualizar o nó cauda
         }
 
-        queSize++; // Update the deque size
+        queSize++; // Atualizar o tamanho da fila dupla
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     public void PushFirst(int num) {
         Push(num, true);
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     public void PushLast(int num) {
         Push(num, false);
     }
 
-    /* Remove an element from either end */
+    /* Desenfileirar de qualquer das extremidades */
     int? Pop(bool isFront) {
         if (IsEmpty())
             throw new Exception();
         int? val;
-        // When the deque contains one element, the head and tail point to the same node
+        // Quando a fila dupla tem um único elemento, a cabeça e a cauda apontam para o mesmo nó
         if (queSize == 1) {
             val = front!.val;
             front = null;
             rear = null;
         }
-        // Remove from the front
+        // Desenfileirar do início
         else if (isFront) {
-            val = front!.val; // Save the head node's value
-            // Remove the head node
+            val = front!.val; // Guardar o valor do nó cabeça
+            // Remover o nó cabeça
             ListNode? fNext = front?.next;
             fNext!.prev = null;
             front.next = null;
-            front = fNext;   // Update the head
+            front = fNext;   // Atualizar o nó cabeça
         }
-        // Remove from the rear
+        // Desenfileirar do fim
         else {
-            val = rear!.val;  // Save the tail node's value
-            // Remove the tail node
+            val = rear!.val;  // Guardar o valor do nó cauda
+            // Remover o nó cauda
             ListNode? rPrev = rear?.prev;
             rPrev!.next = null;
             rear.prev = null;
-            rear = rPrev;    // Update the tail
+            rear = rPrev;    // Atualizar o nó cauda
         }
 
-        queSize--; // Update the deque size
+        queSize--; // Atualizar o tamanho da fila dupla
         return val;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     public int? PopFirst() {
         return Pop(true);
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     public int? PopLast() {
         return Pop(false);
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     public int? PeekFirst() {
         if (IsEmpty())
             throw new Exception();
         return front?.val;
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     public int? PeekLast() {
         if (IsEmpty())
             throw new Exception();
         return rear?.val;
     }
 
-    /* Return an array for printing */
+    /* Retornar um vetor para impressão */
     public int?[] ToArray() {
         ListNode? node = front;
         int?[] res = new int?[Size()];
@@ -143,37 +143,37 @@ public class LinkedListDeque {
 public class linkedlist_deque {
     [Test]
     public void Test() {
-        /* Initialize the deque */
+        /* Inicializar a fila dupla */
         LinkedListDeque deque = new();
         deque.PushLast(3);
         deque.PushLast(2);
         deque.PushLast(5);
         Console.WriteLine("deque = " + string.Join(" ", deque.ToArray()));
 
-        /* Peek at the front and rear elements */
+        /* Consultar os elementos do início e do fim */
         int? peekFirst = deque.PeekFirst();
-        Console.WriteLine("Front element (peekFirst) = " + peekFirst);
+        Console.WriteLine("Elemento do início (peekFirst) = " + peekFirst);
         int? peekLast = deque.PeekLast();
-        Console.WriteLine("Rear element (peekLast) = " + peekLast);
+        Console.WriteLine("Elemento do fim (peekLast) = " + peekLast);
 
-        /* Add elements to the deque */
+        /* Enfileirar elementos */
         deque.PushLast(4);
-        Console.WriteLine("After adding 4 at the rear, deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Após enfileirar 4 no fim, deque = " + string.Join(" ", deque.ToArray()));
         deque.PushFirst(1);
-        Console.WriteLine("After adding 1 at the front, deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Após enfileirar 1 no início, deque = " + string.Join(" ", deque.ToArray()));
 
-        /* Remove elements from both ends */
+        /* Desenfileirar elementos das duas extremidades */
         int? popLast = deque.PopLast();
-        Console.WriteLine("Removed from the rear = " + popLast + ", deque after removal = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Desenfileirado do fim = " + popLast + ", após a remoção, deque = " + string.Join(" ", deque.ToArray()));
         int? popFirst = deque.PopFirst();
-        Console.WriteLine("Removed from the front = " + popFirst + ", deque after removal = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Desenfileirado do início = " + popFirst + ", após a remoção, deque = " + string.Join(" ", deque.ToArray()));
 
-        /* Get the deque size */
+        /* Obter o tamanho da fila dupla */
         int size = deque.Size();
-        Console.WriteLine("Deque size = " + size);
+        Console.WriteLine("Tamanho da fila dupla = " + size);
 
-        /* Check whether the deque is empty */
+        /* Verificar se a fila dupla está vazia */
         bool isEmpty = deque.IsEmpty();
-        Console.WriteLine("Deque is empty = " + isEmpty);
+        Console.WriteLine("A fila dupla está vazia = " + isEmpty);
     }
 }

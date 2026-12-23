@@ -7,11 +7,11 @@
 import 'dart:collection';
 
 void main() {
-  /* Initialize the queue */
-  // In Dart, the double-ended Queue is commonly used as a queue
+  /* Inicializar a fila */
+  // Em Dart, a classe Queue é uma fila dupla, normalmente usada como fila
   final Queue<int> queue = Queue();
 
-  /* Enqueue elements */
+  /* Enfileirar elementos */
   queue.add(1);
   queue.add(3);
   queue.add(2);
@@ -19,19 +19,19 @@ void main() {
   queue.add(4);
   print("queue = $queue");
 
-  /* Peek at the front element */
+  /* Consultar o elemento do início */
   final int peek = queue.first;
-  print("Front element (peek) = $peek");
+  print("Elemento do início (peek) = $peek");
 
-  /* Dequeue an element */
+  /* Desenfileirar um elemento */
   final int pop = queue.removeFirst();
-  print("Dequeued element (pop) = $pop, queue after removal = $queue");
+  print("Elemento desenfileirado (pop) = $pop, após desenfileirar, queue = $queue");
 
-  /* Get the queue size */
+  /* Obter o tamanho da fila */
   final int size = queue.length;
-  print("Queue size = $size");
+  print("Tamanho da fila = $size");
 
-  /* Check whether the queue is empty */
+  /* Verificar se a fila está vazia */
   final bool isEmpty = queue.isEmpty;
-  print("Queue is empty = $isEmpty");
+  print("A fila está vazia = $isEmpty");
 }

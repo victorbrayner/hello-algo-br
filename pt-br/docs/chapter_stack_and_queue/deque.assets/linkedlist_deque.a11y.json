@@ -27,55 +27,55 @@
     }
   },
   "context": [
-    "The deque is on the left and the vertical doubly linked list is on the right. Both run from front to rear down the page. The head is the front and the tail is the rear. Between neighboring nodes, next points down and prev points up."
+    "A fila dupla está à esquerda, e a lista duplamente encadeada, na vertical, à direita. As duas vão do início ao fim, de cima para baixo. A cabeça é o início e a cauda é o fim. Entre nós vizinhos, next aponta para baixo e prev aponta para cima."
   ],
   "description": [
-    "Five frames show the initial state, adding 4 at the rear, adding 1 at the front, removing 4 from the rear, and removing 1 from the front, in that order. The new node 4 is teal and 1 is orange. The original nodes 3, 2, and 5 stay in place."
+    "Cinco quadros mostram, nesta ordem, o estado inicial, a entrada de 4 no fim, a entrada de 1 no início, a saída de 4 do fim e a saída de 1 do início. O novo nó 4 é verde-azulado, e o 1 é laranja. Os nós originais 3, 2 e 5 ficam no lugar."
   ],
   "frames": [
     {
-      "announcement": "The initial doubly linked list is 3 ⇄ 2 ⇄ 5, with head 3 and tail 5.",
+      "announcement": "A lista duplamente encadeada inicial é 3 ⇄ 2 ⇄ 5, com cabeça 3 e cauda 5.",
       "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step1.png",
-      "explanation": "The doubly linked list starts as 3 ⇄ 2 ⇄ 5, with head 3 and tail 5. The deque on the left is [3, 2, 5]. There is no return value.",
+      "explanation": "A lista duplamente encadeada começa como 3 ⇄ 2 ⇄ 5, com cabeça 3 e cauda 5. A fila dupla à esquerda é [3, 2, 5]. Não há valor de retorno.",
       "id": "source-71",
-      "key_state": "Head 3, tail 5. The deque is [3, 2, 5].",
-      "title": "Initial deque"
+      "key_state": "Cabeça 3, cauda 5. A fila dupla é [3, 2, 5].",
+      "title": "Fila dupla inicial"
     },
     {
-      "announcement": "Nodes 5 and 4 are linked in both directions, and the tail reference now points to 4.",
+      "announcement": "Os nós 5 e 4 estão ligados nos dois sentidos, e a referência à cauda agora aponta para 4.",
       "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step2_push_last.png",
-      "explanation": "The call push_last(4) links a new node, 4, below 5. It sets 5.next to point to 4 and 4.prev to point to 5. The list is now 3 ⇄ 2 ⇄ 5 ⇄ 4. The head is still 3, the tail becomes 4, and the call returns no value.",
+      "explanation": "A chamada push_last(4) liga um novo nó, 4, abaixo de 5. Ela faz 5.next apontar para 4 e 4.prev apontar para 5. A lista agora é 3 ⇄ 2 ⇄ 5 ⇄ 4. A cabeça ainda é 3, a cauda passa a ser 4 e a chamada não retorna valor.",
       "id": "source-72",
-      "key_state": "Head 3, tail 4. The deque is [3, 2, 5, 4].",
-      "title": "Add 4 at the rear"
+      "key_state": "Cabeça 3, cauda 4. A fila dupla é [3, 2, 5, 4].",
+      "title": "Enfileirar 4 no fim"
     },
     {
-      "announcement": "Nodes 1 and 3 are linked in both directions, and the head reference now points to 1.",
+      "announcement": "Os nós 1 e 3 estão ligados nos dois sentidos, e a referência à cabeça agora aponta para 1.",
       "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step3_push_first.png",
-      "explanation": "The call push_first(1) links a new node, 1, above 3. It sets 1.next to point to 3 and 3.prev to point to 1. The list is now 1 ⇄ 3 ⇄ 2 ⇄ 5 ⇄ 4. The head becomes 1, the tail is still 4, and the call returns no value.",
+      "explanation": "A chamada push_first(1) liga um novo nó, 1, acima de 3. Ela faz 1.next apontar para 3 e 3.prev apontar para 1. A lista agora é 1 ⇄ 3 ⇄ 2 ⇄ 5 ⇄ 4. A cabeça passa a ser 1, a cauda ainda é 4 e a chamada não retorna valor.",
       "id": "source-73",
-      "key_state": "Head 1, tail 4. The deque is [1, 3, 2, 5, 4].",
-      "title": "Add 1 at the front"
+      "key_state": "Cabeça 1, cauda 4. A fila dupla é [1, 3, 2, 5, 4].",
+      "title": "Enfileirar 1 no início"
     },
     {
-      "announcement": "Follow 4.prev to 5 and make 5 the tail. Detach node 4 and return 4.",
+      "announcement": "Siga 4.prev até 5 e torne 5 a cauda. Desligue o nó 4 e retorne 4.",
       "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step4_pop_last.png",
-      "explanation": "The call pop_last() follows 4.prev directly to 5, makes 5 the tail, breaks the links between 5 and 4 in both directions, and returns 4. The list is now 1 ⇄ 3 ⇄ 2 ⇄ 5, with head 1 and tail 5.",
+      "explanation": "A chamada pop_last() segue 4.prev diretamente até 5, torna 5 a cauda, desfaz as ligações entre 5 e 4 nos dois sentidos e retorna 4. A lista agora é 1 ⇄ 3 ⇄ 2 ⇄ 5, com cabeça 1 e cauda 5.",
       "id": "source-74",
-      "key_state": "Head 1, tail 5. The deque is [1, 3, 2, 5]. The call returns 4.",
-      "title": "Remove 4 from the rear"
+      "key_state": "Cabeça 1, cauda 5. A fila dupla é [1, 3, 2, 5]. A chamada retorna 4.",
+      "title": "Desenfileirar 4 do fim"
     },
     {
-      "announcement": "Follow 1.next to 3 and make 3 the head. Detach node 1 and return 1.",
+      "announcement": "Siga 1.next até 3 e torne 3 a cabeça. Desligue o nó 1 e retorne 1.",
       "book_path": "chapter_stack_and_queue/deque.assets/linkedlist_deque_step5_pop_first.png",
-      "explanation": "The call pop_first() follows 1.next to 3, makes 3 the head, breaks the links between 1 and 3 in both directions, and returns 1. The list is back to 3 ⇄ 2 ⇄ 5, with head 3 and tail 5.",
+      "explanation": "A chamada pop_first() segue 1.next até 3, torna 3 a cabeça, desfaz as ligações entre 1 e 3 nos dois sentidos e retorna 1. A lista volta a ser 3 ⇄ 2 ⇄ 5, com cabeça 3 e cauda 5.",
       "id": "source-75",
-      "key_state": "Head 3, tail 5. The deque is [3, 2, 5]. The call returns 1.",
-      "title": "Remove 1 from the front"
+      "key_state": "Cabeça 3, cauda 5. A fila dupla é [3, 2, 5]. A chamada retorna 1.",
+      "title": "Desenfileirar 1 do início"
     }
   ],
-  "result": "With head and tail references, we can find the new rear directly when removing the old one. We simply follow prev from the tail. There is no need to traverse the list from the head. Insertion and removal at either end change only local references and take O(1) time.",
+  "result": "Com referências à cabeça e à cauda, encontramos diretamente o novo fim ao remover o antigo: basta seguir prev a partir da cauda. Não é preciso percorrer a lista desde a cabeça. Adicionar e remover em qualquer extremidade altera apenas referências locais e tem complexidade de tempo O(1).",
   "schema_version": 2,
-  "summary": "Head and tail references and links in both directions let us add or remove nodes at either end while the nodes in the middle stay in place.",
-  "title": "Implementing a deque with a doubly linked list"
+  "summary": "As referências à cabeça e à cauda e as ligações nos dois sentidos permitem adicionar ou remover nós em qualquer extremidade, enquanto os nós do meio ficam no lugar.",
+  "title": "Implementação da fila dupla com lista duplamente encadeada"
 }

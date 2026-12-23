@@ -4,43 +4,43 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* Driver code */
-/* Initialize the deque */
-// TypeScript has no built-in deque, so use an Array as a deque
+/* Código de teste */
+/* Inicializar a fila dupla */
+// TypeScript não tem fila dupla nativa; usar Array como fila dupla
 const deque: number[] = [];
 
-/* Add elements to the deque */
+/* Enfileirar elementos */
 deque.push(2);
 deque.push(5);
 deque.push(4);
-// unshift() takes O(n) time because the deque uses an array
+// Como a fila dupla usa um vetor, unshift() tem complexidade de tempo O(n)
 deque.unshift(3);
 deque.unshift(1);
 console.log('deque = ', deque);
 
-/* Peek at the front and rear elements */
+/* Consultar os elementos do início e do fim */
 const peekFirst: number = deque[0];
-console.log('Front element (peekFirst) = ' + peekFirst);
+console.log('Elemento do início (peekFirst) = ' + peekFirst);
 const peekLast: number = deque[deque.length - 1];
-console.log('Rear element (peekLast) = ' + peekLast);
+console.log('Elemento do fim (peekLast) = ' + peekLast);
 
-/* Remove elements from both ends */
-// shift() takes O(n) time because the deque uses an array
+/* Desenfileirar elementos das duas extremidades */
+// Como a fila dupla usa um vetor, shift() tem complexidade de tempo O(n)
 const popFront: number = deque.shift() as number;
 console.log(
-    'Removed from the front (popFront) = ' + popFront + ', deque after removal = ' + deque
+    'Desenfileirado do início (popFront) = ' + popFront + ', após a remoção, deque = ' + deque
 );
 const popBack: number = deque.pop() as number;
 console.log(
-    'Removed from the rear (popBack) = ' + popBack + ', deque after removal = ' + deque
+    'Desenfileirado do fim (popBack) = ' + popBack + ', após a remoção, deque = ' + deque
 );
 
-/* Get the deque size */
+/* Obter o tamanho da fila dupla */
 const size: number = deque.length;
-console.log('Deque size = ' + size);
+console.log('Tamanho da fila dupla = ' + size);
 
-/* Check whether the deque is empty */
+/* Verificar se a fila dupla está vazia */
 const isEmpty: boolean = size === 0;
-console.log('Deque is empty = ' + isEmpty);
+console.log('A fila dupla está vazia = ' + isEmpty);
 
 export {};

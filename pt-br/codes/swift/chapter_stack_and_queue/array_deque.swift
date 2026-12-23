@@ -4,145 +4,145 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* Deque backed by a circular array */
+/* Fila dupla implementada com vetor circular */
 class ArrayDeque {
-    private var nums: [Int] // Array that stores the deque elements
-    private var front: Int // Index of the front element
-    private var _size: Int // Deque size
+    private var nums: [Int] // Vetor que armazena os elementos da fila dupla
+    private var front: Int // Índice do elemento do início da fila
+    private var _size: Int // Tamanho da fila dupla
 
-    /* Constructor */
+    /* Construtor */
     init(capacity: Int) {
         nums = Array(repeating: 0, count: capacity)
         front = 0
         _size = 0
     }
 
-    /* Get the deque capacity */
+    /* Obter a capacidade da fila dupla */
     func capacity() -> Int {
         nums.count
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     func size() -> Int {
         _size
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* Compute the circular array index */
+    /* Calcular o índice no vetor circular */
     private func index(i: Int) -> Int {
-        // Use the remainder to wrap indices around the array
-        // When i goes past the end, wrap it back to the start
-        // When i goes before the start, wrap it around to the end
+        // Com o resto da divisão, ligar o final do vetor ao começo
+        // Quando i passa do final do vetor, volta ao começo
+        // Quando i passa do começo do vetor, volta ao final
         (i + capacity()) % capacity()
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     func pushFirst(num: Int) {
         if size() == capacity() {
-            print("Deque is full")
+            print("A fila dupla está cheia")
             return
         }
-        // Move the front index one slot to the left
-        // Use the remainder to wrap front to the end if it goes before the start
+        // Mover o índice do início da fila uma posição para a esquerda
+        // Com o resto da divisão, front volta ao final do vetor se passar do começo
         front = index(i: front - 1)
-        // Add num at the front
+        // Adicionar num ao início da fila
         nums[front] = num
         _size += 1
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     func pushLast(num: Int) {
         if size() == capacity() {
-            print("Deque is full")
+            print("A fila dupla está cheia")
             return
         }
-        // Compute the index one slot past the rear element
+        // Calcular o índice da posição logo após o último elemento da fila
         let rear = index(i: front + size())
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num
         _size += 1
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     func popFirst() -> Int {
         let num = peekFirst()
-        // Advance the front index by one
+        // Avançar o índice do início da fila em uma posição
         front = index(i: front + 1)
         _size -= 1
         return num
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     func popLast() -> Int {
         let num = peekLast()
         _size -= 1
         return num
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     func peekFirst() -> Int {
         if isEmpty() {
-            fatalError("Deque is empty")
+            fatalError("A fila dupla está vazia")
         }
         return nums[front]
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     func peekLast() -> Int {
         if isEmpty() {
-            fatalError("Deque is empty")
+            fatalError("A fila dupla está vazia")
         }
-        // Compute the index of the rear element
+        // Calcular o índice do último elemento da fila
         let last = index(i: front + size() - 1)
         return nums[last]
     }
 
-    /* Return an array for printing */
+    /* Retornar um vetor para impressão */
     func toArray() -> [Int] {
-        // Copy only the elements currently in the deque
+        // Copiar apenas os elementos que estão na fila dupla
         (front ..< front + size()).map { nums[index(i: $0)] }
     }
 }
 
 @main
 enum _ArrayDeque {
-    /* Driver code */
+    /* Código de teste */
     static func main() {
-        /* Initialize the deque */
+        /* Inicializar a fila dupla */
         let deque = ArrayDeque(capacity: 10)
         deque.pushLast(num: 3)
         deque.pushLast(num: 2)
         deque.pushLast(num: 5)
         print("deque = \(deque.toArray())")
 
-        /* Peek at the front and rear elements */
+        /* Consultar os elementos do início e do fim */
         let peekFirst = deque.peekFirst()
-        print("Front element (peekFirst) = \(peekFirst)")
+        print("Elemento do início (peekFirst) = \(peekFirst)")
         let peekLast = deque.peekLast()
-        print("Rear element (peekLast) = \(peekLast)")
+        print("Elemento do fim (peekLast) = \(peekLast)")
 
-        /* Add elements to the deque */
+        /* Enfileirar elementos */
         deque.pushLast(num: 4)
-        print("After adding 4 at the rear, deque = \(deque.toArray())")
+        print("Após enfileirar 4 no fim, deque = \(deque.toArray())")
         deque.pushFirst(num: 1)
-        print("After adding 1 at the front, deque = \(deque.toArray())")
+        print("Após enfileirar 1 no início, deque = \(deque.toArray())")
 
-        /* Remove elements from both ends */
+        /* Desenfileirar elementos das duas extremidades */
         let popLast = deque.popLast()
-        print("Removed from the rear = \(popLast), deque after removal = \(deque.toArray())")
+        print("Desenfileirado do fim = \(popLast), após a remoção, deque = \(deque.toArray())")
         let popFirst = deque.popFirst()
-        print("Removed from the front = \(popFirst), deque after removal = \(deque.toArray())")
+        print("Desenfileirado do início = \(popFirst), após a remoção, deque = \(deque.toArray())")
 
-        /* Get the deque size */
+        /* Obter o tamanho da fila dupla */
         let size = deque.size()
-        print("Deque size = \(size)")
+        print("Tamanho da fila dupla = \(size)")
 
-        /* Check whether the deque is empty */
+        /* Verificar se a fila dupla está vazia */
         let isEmpty = deque.isEmpty()
-        print("Deque is empty = \(isEmpty)")
+        print("A fila dupla está vazia = \(isEmpty)")
     }
 }

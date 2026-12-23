@@ -6,26 +6,26 @@
 
 import { ListNode } from '../modules/ListNode';
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 class LinkedListStack {
-    private stackPeek: ListNode | null; // Use the head node as the top of the stack
-    private stkSize: number = 0; // Stack size
+    private stackPeek: ListNode | null; // Usar o nó cabeça como topo da pilha
+    private stkSize: number = 0; // Tamanho da pilha
 
     constructor() {
         this.stackPeek = null;
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     get size(): number {
         return this.stkSize;
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     isEmpty(): boolean {
         return this.size === 0;
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     push(num: number): void {
         const node = new ListNode(num);
         node.next = this.stackPeek;
@@ -33,22 +33,22 @@ class LinkedListStack {
         this.stkSize++;
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     pop(): number {
         const num = this.peek();
-        if (!this.stackPeek) throw new Error('Stack is empty');
+        if (!this.stackPeek) throw new Error('A pilha está vazia');
         this.stackPeek = this.stackPeek.next;
         this.stkSize--;
         return num;
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     peek(): number {
-        if (!this.stackPeek) throw new Error('Stack is empty');
+        if (!this.stackPeek) throw new Error('A pilha está vazia');
         return this.stackPeek.val;
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     toArray(): number[] {
         let node = this.stackPeek;
         const res = new Array<number>(this.size);
@@ -60,11 +60,11 @@ class LinkedListStack {
     }
 }
 
-/* Driver code */
-/* Initialize the stack */
+/* Código de teste */
+/* Inicializar a pilha */
 const stack = new LinkedListStack();
 
-/* Push elements onto the stack */
+/* Empilhar elementos */
 stack.push(1);
 stack.push(3);
 stack.push(2);
@@ -72,20 +72,20 @@ stack.push(5);
 stack.push(4);
 console.log('stack = ' + stack.toArray());
 
-/* Peek at the top element */
+/* Consultar o elemento do topo */
 const peek = stack.peek();
-console.log('Top element (peek) = ' + peek);
+console.log('Elemento do topo (peek) = ' + peek);
 
-/* Pop the top element */
+/* Desempilhar um elemento */
 const pop = stack.pop();
-console.log('Popped element (pop) = ' + pop + ', stack after the pop = ' + stack.toArray());
+console.log('Elemento desempilhado (pop) = ' + pop + ', após desempilhar, stack = ' + stack.toArray());
 
-/* Get the stack size */
+/* Obter o tamanho da pilha */
 const size = stack.size;
-console.log('Stack size = ' + size);
+console.log('Tamanho da pilha = ' + size);
 
-/* Check whether the stack is empty */
+/* Verificar se a pilha está vazia */
 const isEmpty = stack.isEmpty();
-console.log('Stack is empty = ' + isEmpty);
+console.log('A pilha está vazia = ' + isEmpty);
 
 export {};

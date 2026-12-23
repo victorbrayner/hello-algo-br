@@ -9,12 +9,12 @@ use hello_algo_rust::include::{print_util, ListNode};
 use std::cell::RefCell;
 use std::rc::Rc;
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 #[allow(dead_code)]
 pub struct LinkedListQueue<T> {
-    front: Option<Rc<RefCell<ListNode<T>>>>, // Head node (front)
-    rear: Option<Rc<RefCell<ListNode<T>>>>,  // Tail node (rear)
-    que_size: usize,                         // Queue size
+    front: Option<Rc<RefCell<ListNode<T>>>>, // Nó cabeça (front)
+    rear: Option<Rc<RefCell<ListNode<T>>>>,  // Nó cauda (rear)
+    que_size: usize,                         // Tamanho da fila
 }
 
 impl<T: Copy> LinkedListQueue<T> {
@@ -26,27 +26,27 @@ impl<T: Copy> LinkedListQueue<T> {
         }
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     pub fn size(&self) -> usize {
         return self.que_size;
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     pub fn is_empty(&self) -> bool {
         return self.que_size == 0;
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     pub fn push(&mut self, num: T) {
-        // Add a node containing num after the tail
+        // Adicionar um nó com num depois do nó cauda
         let new_rear = ListNode::new(num);
         match self.rear.take() {
-            // If the queue has elements, link the new node after the tail
+            // Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
             Some(old_rear) => {
                 old_rear.borrow_mut().next = Some(new_rear.clone());
                 self.rear = Some(new_rear);
             }
-            // If the queue is empty, point both the head and tail at the new node
+            // Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
             None => {
                 self.front = Some(new_rear.clone());
                 self.rear = Some(new_rear);
@@ -55,7 +55,7 @@ impl<T: Copy> LinkedListQueue<T> {
         self.que_size += 1;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     pub fn pop(&mut self) -> Option<T> {
         self.front.take().map(|old_front| {
             match old_front.borrow_mut().next.take() {
@@ -71,12 +71,12 @@ impl<T: Copy> LinkedListQueue<T> {
         })
     }
 
-    /* Get a reference to the front node */
+    /* Obter uma referência ao nó do início da fila */
     pub fn peek(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.front.as_ref()
     }
 
-    /* Return the linked list elements as a vector */
+    /* Retornar os elementos da lista encadeada em um vetor */
     pub fn to_array(&self, head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
         let mut res: Vec<T> = Vec::new();
 
@@ -93,12 +93,12 @@ impl<T: Copy> LinkedListQueue<T> {
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fn main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     let mut queue = LinkedListQueue::new();
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     queue.push(1);
     queue.push(3);
     queue.push(2);
@@ -107,20 +107,20 @@ fn main() {
     print!("queue = ");
     print_util::print_array(&queue.to_array(queue.peek()));
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     let peek = queue.peek().unwrap().borrow().val;
-    print!("\nFront element (peek) = {}", peek);
+    print!("\nElemento do início (peek) = {}", peek);
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     let pop = queue.pop().unwrap();
-    print!("\nDequeued element (pop) = {}, queue after removal = ", pop);
+    print!("\nElemento desenfileirado (pop) = {}, após desenfileirar, queue = ", pop);
     print_util::print_array(&queue.to_array(queue.peek()));
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     let size = queue.size();
-    print!("\nQueue size = {}", size);
+    print!("\nTamanho da fila = {}", size);
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     let is_empty = queue.is_empty();
-    print!("\nQueue is empty = {}", is_empty);
+    print!("\nA fila está vazia = {}", is_empty);
 }

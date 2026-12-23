@@ -6,13 +6,13 @@
 
 #include "../utils/common.h"
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 typedef struct {
     ListNode *front, *rear;
     int queSize;
 } LinkedListQueue;
 
-/* Constructor */
+/* Construtor */
 LinkedListQueue *newLinkedListQueue() {
     LinkedListQueue *queue = (LinkedListQueue *)malloc(sizeof(LinkedListQueue));
     queue->front = NULL;
@@ -21,38 +21,38 @@ LinkedListQueue *newLinkedListQueue() {
     return queue;
 }
 
-/* Destructor */
+/* Destrutor */
 void delLinkedListQueue(LinkedListQueue *queue) {
-    // Free all the nodes
+    // Liberar todos os nós
     while (queue->front != NULL) {
         ListNode *tmp = queue->front;
         queue->front = queue->front->next;
         free(tmp);
     }
-    // Free the queue structure
+    // Liberar a estrutura da fila
     free(queue);
 }
 
-/* Get the queue size */
+/* Obter o tamanho da fila */
 int size(LinkedListQueue *queue) {
     return queue->queSize;
 }
 
-/* Check whether the queue is empty */
+/* Verificar se a fila está vazia */
 bool empty(LinkedListQueue *queue) {
     return (size(queue) == 0);
 }
 
-/* Enqueue an element */
+/* Enfileirar um elemento */
 void push(LinkedListQueue *queue, int num) {
-    // Add node at the tail
+    // Adicionar node depois do nó cauda
     ListNode *node = newListNode(num);
-    // If the queue is empty, point both the head and tail at the new node
+    // Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
     if (queue->front == NULL) {
         queue->front = node;
         queue->rear = node;
     }
-    // If the queue has elements, link the new node after the tail
+    // Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
     else {
         queue->rear->next = node;
         queue->rear = node;
@@ -60,13 +60,13 @@ void push(LinkedListQueue *queue, int num) {
     queue->queSize++;
 }
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 int peek(LinkedListQueue *queue) {
     assert(size(queue) && queue->front);
     return queue->front->val;
 }
 
-/* Remove and return the front element */
+/* Desenfileirar do início */
 int pop(LinkedListQueue *queue) {
     int num = peek(queue);
     ListNode *tmp = queue->front;
@@ -76,10 +76,10 @@ int pop(LinkedListQueue *queue) {
     return num;
 }
 
-/* Print the queue */
+/* Imprimir a fila */
 void printLinkedListQueue(LinkedListQueue *queue) {
     int *arr = malloc(sizeof(int) * queue->queSize);
-    // Copy the values from the linked list into an array
+    // Copiar os valores da lista encadeada para um vetor
     int i;
     ListNode *node;
     for (i = 0, node = queue->front; i < queue->queSize; i++) {
@@ -90,12 +90,12 @@ void printLinkedListQueue(LinkedListQueue *queue) {
     free(arr);
 }
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     LinkedListQueue *queue = newLinkedListQueue();
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     push(queue, 1);
     push(queue, 3);
     push(queue, 2);
@@ -104,24 +104,24 @@ int main() {
     printf("queue = ");
     printLinkedListQueue(queue);
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     int peekNum = peek(queue);
-    printf("Front element (peek) = %d\r\n", peekNum);
+    printf("Elemento do início (peek) = %d\r\n", peekNum);
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     peekNum = pop(queue);
-    printf("Dequeued element (pop) = %d, queue after removal = ", peekNum);
+    printf("Elemento desenfileirado (pop) = %d, após desenfileirar, queue = ", peekNum);
     printLinkedListQueue(queue);
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     int queueSize = size(queue);
-    printf("Queue size = %d\r\n", queueSize);
+    printf("Tamanho da fila = %d\r\n", queueSize);
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     bool isEmpty = empty(queue);
-    printf("Queue is empty = %s\r\n", isEmpty ? "true" : "false");
+    printf("A fila está vazia = %s\r\n", isEmpty ? "true" : "false");
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delLinkedListQueue(queue);
 
     return 0;

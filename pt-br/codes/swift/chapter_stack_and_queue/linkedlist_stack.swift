@@ -6,26 +6,26 @@
 
 import utils
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 class LinkedListStack {
-    private var _peek: ListNode? // Use the head node as the top of the stack
-    private var _size: Int // Stack size
+    private var _peek: ListNode? // Usar o nó cabeça como topo da pilha
+    private var _size: Int // Tamanho da pilha
 
     init() {
         _size = 0
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     func size() -> Int {
         _size
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     func push(num: Int) {
         let node = ListNode(x: num)
         node.next = _peek
@@ -33,7 +33,7 @@ class LinkedListStack {
         _size += 1
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     @discardableResult
     func pop() -> Int {
         let num = peek()
@@ -42,15 +42,15 @@ class LinkedListStack {
         return num
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     func peek() -> Int {
         if isEmpty() {
-            fatalError("Stack is empty")
+            fatalError("A pilha está vazia")
         }
         return _peek!.val
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     func toArray() -> [Int] {
         var node = _peek
         var res = Array(repeating: 0, count: size())
@@ -64,12 +64,12 @@ class LinkedListStack {
 
 @main
 enum _LinkedListStack {
-    /* Driver code */
+    /* Código de teste */
     static func main() {
-        /* Initialize the stack */
+        /* Inicializar a pilha */
         let stack = LinkedListStack()
 
-        /* Push elements onto the stack */
+        /* Empilhar elementos */
         stack.push(num: 1)
         stack.push(num: 3)
         stack.push(num: 2)
@@ -77,20 +77,20 @@ enum _LinkedListStack {
         stack.push(num: 4)
         print("stack = \(stack.toArray())")
 
-        /* Peek at the top element */
+        /* Consultar o elemento do topo */
         let peek = stack.peek()
-        print("Top element (peek) = \(peek)")
+        print("Elemento do topo (peek) = \(peek)")
 
-        /* Pop the top element */
+        /* Desempilhar um elemento */
         let pop = stack.pop()
-        print("Popped element (pop) = \(pop), stack after the pop = \(stack.toArray())")
+        print("Elemento desempilhado (pop) = \(pop), após desempilhar, stack = \(stack.toArray())")
 
-        /* Get the stack size */
+        /* Obter o tamanho da pilha */
         let size = stack.size()
-        print("Stack size = \(size)")
+        print("Tamanho da pilha = \(size)")
 
-        /* Check whether the stack is empty */
+        /* Verificar se a pilha está vazia */
         let isEmpty = stack.isEmpty()
-        print("Stack is empty = \(isEmpty)")
+        print("A pilha está vazia = \(isEmpty)")
     }
 }

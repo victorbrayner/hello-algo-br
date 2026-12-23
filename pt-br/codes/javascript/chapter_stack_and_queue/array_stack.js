@@ -4,51 +4,51 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 class ArrayStack {
     #stack;
     constructor() {
         this.#stack = [];
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     get size() {
         return this.#stack.length;
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     isEmpty() {
         return this.#stack.length === 0;
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     push(num) {
         this.#stack.push(num);
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     pop() {
-        if (this.isEmpty()) throw new Error('Stack is empty');
+        if (this.isEmpty()) throw new Error('A pilha está vazia');
         return this.#stack.pop();
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     top() {
-        if (this.isEmpty()) throw new Error('Stack is empty');
+        if (this.isEmpty()) throw new Error('A pilha está vazia');
         return this.#stack[this.#stack.length - 1];
     }
 
-    /* Return the backing array */
+    /* Retornar o vetor interno */
     toArray() {
         return this.#stack;
     }
 }
 
-/* Driver code */
-/* Initialize the stack */
+/* Código de teste */
+/* Inicializar a pilha */
 const stack = new ArrayStack();
 
-/* Push elements onto the stack */
+/* Empilhar elementos */
 stack.push(1);
 stack.push(3);
 stack.push(2);
@@ -57,19 +57,19 @@ stack.push(4);
 console.log('stack = ');
 console.log(stack.toArray());
 
-/* Peek at the top element */
+/* Consultar o elemento do topo */
 const top = stack.top();
-console.log('Top element (top) = ' + top);
+console.log('Elemento do topo (top) = ' + top);
 
-/* Pop the top element */
+/* Desempilhar um elemento */
 const pop = stack.pop();
-console.log('Popped element (pop) = ' + pop + ', stack after the pop = ');
+console.log('Elemento desempilhado (pop) = ' + pop + ', após desempilhar, stack = ');
 console.log(stack.toArray());
 
-/* Get the stack size */
+/* Obter o tamanho da pilha */
 const size = stack.size;
-console.log('Stack size = ' + size);
+console.log('Tamanho da pilha = ' + size);
 
-/* Check whether the stack is empty */
+/* Verificar se a pilha está vazia */
 const isEmpty = stack.isEmpty();
-console.log('Stack is empty = ' + isEmpty);
+console.log('A pilha está vazia = ' + isEmpty);

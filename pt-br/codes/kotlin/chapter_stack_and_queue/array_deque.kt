@@ -6,96 +6,96 @@
 
 package chapter_stack_and_queue
 
-/* Deque backed by a circular array */
-/* Constructor */
+/* Fila dupla implementada com vetor circular */
+/* Construtor */
 class ArrayDeque(capacity: Int) {
-    private var nums: IntArray = IntArray(capacity) // Array that stores the deque elements
-    private var front: Int = 0 // Index of the front element
-    private var queSize: Int = 0 // Deque size
+    private var nums: IntArray = IntArray(capacity) // Vetor que armazena os elementos da fila dupla
+    private var front: Int = 0 // Índice do elemento do início da fila
+    private var queSize: Int = 0 // Tamanho da fila dupla
 
-    /* Get the deque capacity */
+    /* Obter a capacidade da fila dupla */
     fun capacity(): Int {
         return nums.size
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     fun size(): Int {
         return queSize
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     fun isEmpty(): Boolean {
         return queSize == 0
     }
 
-    /* Compute the circular array index */
+    /* Calcular o índice no vetor circular */
     private fun index(i: Int): Int {
-        // Use the remainder to wrap indices around the array
-        // When i goes past the end, wrap it back to the start
-        // When i goes before the start, wrap it around to the end
+        // Com o resto da divisão, ligar o final do vetor ao começo
+        // Quando i passa do final do vetor, volta ao começo
+        // Quando i passa do começo do vetor, volta ao final
         return (i + capacity()) % capacity()
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     fun pushFirst(num: Int) {
         if (queSize == capacity()) {
-            println("Deque is full")
+            println("A fila dupla está cheia")
             return
         }
-        // Move the front index one slot to the left
-        // Use the remainder to wrap front to the end if it goes before the start
+        // Mover o índice do início da fila uma posição para a esquerda
+        // Com o resto da divisão, front volta ao final do vetor se passar do começo
         front = index(front - 1)
-        // Add num at the front
+        // Adicionar num ao início da fila
         nums[front] = num
         queSize++
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     fun pushLast(num: Int) {
         if (queSize == capacity()) {
-            println("Deque is full")
+            println("A fila dupla está cheia")
             return
         }
-        // Compute the index one slot past the rear element
+        // Calcular o índice da posição logo após o último elemento da fila
         val rear = index(front + queSize)
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         nums[rear] = num
         queSize++
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     fun popFirst(): Int {
         val num = peekFirst()
-        // Advance the front index by one
+        // Avançar o índice do início da fila em uma posição
         front = index(front + 1)
         queSize--
         return num
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     fun popLast(): Int {
         val num = peekLast()
         queSize--
         return num
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     fun peekFirst(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return nums[front]
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     fun peekLast(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
-        // Compute the index of the rear element
+        // Calcular o índice do último elemento da fila
         val last = index(front + queSize - 1)
         return nums[last]
     }
 
-    /* Return an array for printing */
+    /* Retornar um vetor para impressão */
     fun toArray(): IntArray {
-        // Copy only the elements currently in the deque
+        // Copiar apenas os elementos que estão na fila dupla
         val res = IntArray(queSize)
         var i = 0
         var j = front
@@ -108,38 +108,38 @@ class ArrayDeque(capacity: Int) {
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     val deque = ArrayDeque(10)
     deque.pushLast(3)
     deque.pushLast(2)
     deque.pushLast(5)
     println("deque = ${deque.toArray().contentToString()}")
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     val peekFirst = deque.peekFirst()
-    println("Front element (peekFirst) = $peekFirst")
+    println("Elemento do início (peekFirst) = $peekFirst")
     val peekLast = deque.peekLast()
-    println("Rear element (peekLast) = $peekLast")
+    println("Elemento do fim (peekLast) = $peekLast")
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     deque.pushLast(4)
-    println("After adding 4 at the rear, deque = ${deque.toArray().contentToString()}")
+    println("Após enfileirar 4 no fim, deque = ${deque.toArray().contentToString()}")
     deque.pushFirst(1)
-    println("After adding 1 at the front, deque = ${deque.toArray().contentToString()}")
+    println("Após enfileirar 1 no início, deque = ${deque.toArray().contentToString()}")
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     val popLast = deque.popLast()
-    println("Removed from the rear = ${popLast}, deque after removal = ${deque.toArray().contentToString()}")
+    println("Desenfileirado do fim = ${popLast}, após a remoção, deque = ${deque.toArray().contentToString()}")
     val popFirst = deque.popFirst()
-    println("Removed from the front = ${popFirst}, deque after removal = ${deque.toArray().contentToString()}")
+    println("Desenfileirado do início = ${popFirst}, após a remoção, deque = ${deque.toArray().contentToString()}")
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     val size = deque.size()
-    println("Deque size = $size")
+    println("Tamanho da fila dupla = $size")
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     val isEmpty = deque.isEmpty()
-    println("Deque is empty = $isEmpty")
+    println("A fila dupla está vazia = $isEmpty")
 }

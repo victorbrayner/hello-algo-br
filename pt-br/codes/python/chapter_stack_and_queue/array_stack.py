@@ -6,47 +6,47 @@ Author: Peng Chen (pengchzn@gmail.com)
 
 
 class ArrayStack:
-    """Array-backed stack."""
+    """Pilha implementada com vetor."""
 
     def __init__(self):
-        """Initialize the stack."""
+        """Inicializar a pilha."""
         self._stack: list[int] = []
 
     def size(self) -> int:
-        """Get the stack size."""
+        """Obter o tamanho da pilha."""
         return len(self._stack)
 
     def is_empty(self) -> bool:
-        """Check whether the stack is empty."""
+        """Verificar se a pilha está vazia."""
         return self.size() == 0
 
     def push(self, item: int):
-        """Push an element onto the stack."""
+        """Empilhar um elemento."""
         self._stack.append(item)
 
     def pop(self) -> int:
-        """Remove and return the top element."""
+        """Desempilhar o elemento do topo."""
         if self.is_empty():
-            raise IndexError("Stack is empty")
+            raise IndexError("A pilha está vazia")
         return self._stack.pop()
 
     def peek(self) -> int:
-        """Peek at the top element."""
+        """Consultar o elemento do topo."""
         if self.is_empty():
-            raise IndexError("Stack is empty")
+            raise IndexError("A pilha está vazia")
         return self._stack[-1]
 
     def to_list(self) -> list[int]:
-        """Return the backing list for printing."""
+        """Retornar a lista interna para impressão."""
         return self._stack
 
 
-"""Driver Code"""
+"""Código de teste"""
 if __name__ == "__main__":
-    # Initialize the stack
+    # Inicializar a pilha
     stack = ArrayStack()
 
-    # Push elements onto the stack
+    # Empilhar elementos
     stack.push(1)
     stack.push(3)
     stack.push(2)
@@ -54,19 +54,19 @@ if __name__ == "__main__":
     stack.push(4)
     print("stack =", stack.to_list())
 
-    # Peek at the top element
+    # Consultar o elemento do topo
     peek: int = stack.peek()
-    print("Top element (peek) =", peek)
+    print("Elemento do topo (peek) =", peek)
 
-    # Pop the top element
+    # Desempilhar um elemento
     pop: int = stack.pop()
-    print("Popped element (pop) =", pop)
-    print("After the pop, stack =", stack.to_list())
+    print("Elemento desempilhado (pop) =", pop)
+    print("Após desempilhar, stack =", stack.to_list())
 
-    # Get the stack size
+    # Obter o tamanho da pilha
     size: int = stack.size()
-    print("Stack size =", size)
+    print("Tamanho da pilha =", size)
 
-    # Check whether the stack is empty
+    # Verificar se a pilha está vazia
     is_empty: bool = stack.is_empty()
-    print("Stack is empty =", is_empty)
+    print("A pilha está vazia =", is_empty)

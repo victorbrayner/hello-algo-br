@@ -19,39 +19,39 @@
     }
   },
   "context": [
-    "The stack is on the left, with its top above its bottom. The vertical singly linked list on the right has its head at the top and its tail at the bottom, with next arrows pointing down. Between them, a left-pointing arrow is labeled “Linked list implementation / Stack interface.”"
+    "A pilha está à esquerda, com o topo acima do fundo. A lista simplesmente encadeada, na vertical, à direita, tem a cabeça em cima e a cauda embaixo, com as setas next apontando para baixo. Entre elas, uma seta para a esquerda tem o rótulo “Implementação com lista encadeada / Interface da pilha”."
   ],
   "description": [
-    "The top of the stack corresponds to the head node and the bottom to the tail node. Reading the stack from bottom to top therefore gives the reverse of the list’s head-to-tail order. At the opening of the stack on the left, the push arrow points down into the stack and the pop arrow points up and out."
+    "O topo da pilha corresponde ao nó cabeça, e o fundo, ao nó cauda. Por isso, ler a pilha do fundo ao topo dá a ordem inversa da lista, da cabeça à cauda. Na abertura da pilha, à esquerda, a seta de empilhar aponta para baixo, para dentro da pilha, e a de desempilhar aponta para cima, para fora."
   ],
   "frames": [
     {
-      "announcement": "The initial stack contains four elements. Head node 5 is the top and tail node 1 is the bottom.",
+      "announcement": "A pilha inicial contém quatro elementos. O nó cabeça 5 é o topo e o nó cauda 1 é o fundo.",
       "book_path": "chapter_stack_and_queue/stack.assets/linkedlist_stack_step1.png",
-      "explanation": "The stack starts with four elements, [1, 3, 2, 5] from bottom to top. The list runs 5 → 2 → 3 → 1 from head to tail. Head node 5 is the top of the stack and tail node 1 is the bottom.",
+      "explanation": "A pilha começa com quatro elementos, [1, 3, 2, 5], do fundo ao topo. A lista é 5 → 2 → 3 → 1, da cabeça à cauda. O nó cabeça 5 é o topo da pilha, e o nó cauda 1 é o fundo.",
       "id": "source-57",
-      "key_state": "The initial stack is [1, 3, 2, 5] from bottom to top. The list runs 5 → 2 → 3 → 1 from head to tail, with head node 5 at the top of the stack.",
-      "title": "Initial stack: head node 5 is on top"
+      "key_state": "A pilha inicial é [1, 3, 2, 5], do fundo ao topo. A lista é 5 → 2 → 3 → 1, da cabeça à cauda, com o nó cabeça 5 no topo da pilha.",
+      "title": "Pilha inicial: o nó cabeça 5 está no topo"
     },
     {
-      "announcement": "The call push(4) inserts node 4 at the head of the list. Node 4 becomes the new head and the top of the stack.",
+      "announcement": "A chamada push(4) insere o nó 4 na cabeça da lista. O nó 4 passa a ser a nova cabeça e o topo da pilha.",
       "book_path": "chapter_stack_and_queue/stack.assets/linkedlist_stack_step2_push.png",
-      "explanation": "The call push(4) is labeled “Add node 4 to the front of the list” on the right. The new teal node, 4, goes above the old head node, 5. Its next link points to 5, and 4 becomes the head. The list now runs 4 → 5 → 2 → 3 → 1 from head to tail. The stack has five elements, [1, 3, 2, 5, 4] from bottom to top. Node 4 is the head and the top, while 1 is still the tail and the bottom.",
+      "explanation": "A chamada push(4) aparece à direita com o rótulo “Adicionar o nó 4 ao início da lista”. O novo nó verde-azulado, 4, fica acima do antigo nó cabeça, 5. O seu next aponta para 5, e 4 passa a ser a cabeça. A lista agora é 4 → 5 → 2 → 3 → 1, da cabeça à cauda. A pilha tem cinco elementos, [1, 3, 2, 5, 4], do fundo ao topo. O nó 4 é a cabeça e o topo, enquanto 1 ainda é a cauda e o fundo.",
       "id": "source-58",
-      "key_state": "After push(4), the stack is [1, 3, 2, 5, 4] from bottom to top. The list runs 4 → 5 → 2 → 3 → 1 from head to tail. The new head node, 4, is on top.",
-      "title": "Push 4 at the head of the list"
+      "key_state": "Após push(4), a pilha é [1, 3, 2, 5, 4], do fundo ao topo. A lista é 4 → 5 → 2 → 3 → 1, da cabeça à cauda. O novo nó cabeça, 4, está no topo.",
+      "title": "Empilhar 4 na cabeça da lista"
     },
     {
-      "announcement": "The call pop() removes and returns head node 4, making 5 the head and the top of the stack again.",
+      "announcement": "A chamada pop() remove e retorna o nó cabeça 4, e 5 volta a ser a cabeça e o topo da pilha.",
       "book_path": "chapter_stack_and_queue/stack.assets/linkedlist_stack_step3_pop.png",
-      "explanation": "The call pop() is labeled “Remove the head node” on the right. It removes and returns the old head, 4, making its successor, 5, the new head. The list is back to 5 → 2 → 3 → 1 from head to tail. The stack again has four elements, [1, 3, 2, 5] from bottom to top. Node 5 is the head and the top, while 1 is still the tail and the bottom.",
+      "explanation": "A chamada pop() aparece à direita com o rótulo “Remover o nó cabeça”. Ela remove e retorna a antiga cabeça, 4, e o sucessor, 5, passa a ser a nova cabeça. A lista volta a ser 5 → 2 → 3 → 1, da cabeça à cauda. A pilha volta a ter quatro elementos, [1, 3, 2, 5], do fundo ao topo. O nó 5 é a cabeça e o topo, enquanto 1 ainda é a cauda e o fundo.",
       "id": "source-59",
-      "key_state": "After pop() removes and returns head node 4, the stack is [1, 3, 2, 5] from bottom to top. The list runs 5 → 2 → 3 → 1 from head to tail, and 5 is back on top.",
-      "title": "Pop 4 from the head of the list"
+      "key_state": "Depois que pop() remove e retorna o nó cabeça 4, a pilha é [1, 3, 2, 5], do fundo ao topo. A lista é 5 → 2 → 3 → 1, da cabeça à cauda, e 5 está de volta ao topo.",
+      "title": "Desempilhar 4 da cabeça da lista"
     }
   ],
-  "result": "A linked-list stack pushes and pops by adding and removing nodes only at the head of the list. Both operations take O(1) time.",
+  "result": "A pilha implementada com lista encadeada empilha e desempilha adicionando e removendo nós apenas na cabeça da lista. As duas operações têm complexidade de tempo O(1).",
   "schema_version": 2,
-  "summary": "The head of a singly linked list serves as the top of the stack. Both pushes and pops take place at the head.",
-  "title": "Pushing and popping with a linked list"
+  "summary": "A cabeça de uma lista simplesmente encadeada serve como topo da pilha. Empilhar e desempilhar acontecem na cabeça.",
+  "title": "Empilhar e desempilhar com uma lista encadeada"
 }

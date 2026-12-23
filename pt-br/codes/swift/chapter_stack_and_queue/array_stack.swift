@@ -4,48 +4,48 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 class ArrayStack {
     private var stack: [Int]
 
     init() {
-        // Initialize the dynamic array
+        // Inicializar o vetor dinâmico
         stack = []
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     func size() -> Int {
         stack.count
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     func isEmpty() -> Bool {
         stack.isEmpty
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     func push(num: Int) {
         stack.append(num)
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     @discardableResult
     func pop() -> Int {
         if isEmpty() {
-            fatalError("Stack is empty")
+            fatalError("A pilha está vazia")
         }
         return stack.removeLast()
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     func peek() -> Int {
         if isEmpty() {
-            fatalError("Stack is empty")
+            fatalError("A pilha está vazia")
         }
         return stack.last!
     }
 
-    /* Return the array that backs the stack */
+    /* Retornar o vetor interno da pilha */
     func toArray() -> [Int] {
         stack
     }
@@ -53,12 +53,12 @@ class ArrayStack {
 
 @main
 enum _ArrayStack {
-    /* Driver code */
+    /* Código de teste */
     static func main() {
-        /* Initialize the stack */
+        /* Inicializar a pilha */
         let stack = ArrayStack()
 
-        /* Push elements onto the stack */
+        /* Empilhar elementos */
         stack.push(num: 1)
         stack.push(num: 3)
         stack.push(num: 2)
@@ -66,20 +66,20 @@ enum _ArrayStack {
         stack.push(num: 4)
         print("stack = \(stack.toArray())")
 
-        /* Peek at the top element */
+        /* Consultar o elemento do topo */
         let peek = stack.peek()
-        print("Top element (peek) = \(peek)")
+        print("Elemento do topo (peek) = \(peek)")
 
-        /* Pop the top element */
+        /* Desempilhar um elemento */
         let pop = stack.pop()
-        print("Popped element (pop) = \(pop), stack after the pop = \(stack.toArray())")
+        print("Elemento desempilhado (pop) = \(pop), após desempilhar, stack = \(stack.toArray())")
 
-        /* Get the stack size */
+        /* Obter o tamanho da pilha */
         let size = stack.size()
-        print("Stack size = \(size)")
+        print("Tamanho da pilha = \(size)")
 
-        /* Check whether the stack is empty */
+        /* Verificar se a pilha está vazia */
         let isEmpty = stack.isEmpty()
-        print("Stack is empty = \(isEmpty)")
+        print("A pilha está vazia = \(isEmpty)")
     }
 }

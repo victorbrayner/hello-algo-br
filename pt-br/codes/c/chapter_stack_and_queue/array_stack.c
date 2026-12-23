@@ -8,69 +8,69 @@
 
 #define MAX_SIZE 5000
 
-/* Array-backed stack */
+/* Pilha implementada com vetor */
 typedef struct {
     int *data;
     int size;
 } ArrayStack;
 
-/* Constructor */
+/* Construtor */
 ArrayStack *newArrayStack() {
     ArrayStack *stack = malloc(sizeof(ArrayStack));
-    // Allocate a large array up front to avoid resizing
+    // Alocar logo de início um vetor grande, para evitar expansões
     stack->data = malloc(sizeof(int) * MAX_SIZE);
     stack->size = 0;
     return stack;
 }
 
-/* Destructor */
+/* Destrutor */
 void delArrayStack(ArrayStack *stack) {
     free(stack->data);
     free(stack);
 }
 
-/* Get the stack size */
+/* Obter o tamanho da pilha */
 int size(ArrayStack *stack) {
     return stack->size;
 }
 
-/* Check whether the stack is empty */
+/* Verificar se a pilha está vazia */
 bool isEmpty(ArrayStack *stack) {
     return stack->size == 0;
 }
 
-/* Push an element onto the stack */
+/* Empilhar um elemento */
 void push(ArrayStack *stack, int num) {
     if (stack->size == MAX_SIZE) {
-        printf("Stack is full\n");
+        printf("A pilha está cheia\n");
         return;
     }
     stack->data[stack->size] = num;
     stack->size++;
 }
 
-/* Peek at the top element */
+/* Consultar o elemento do topo */
 int peek(ArrayStack *stack) {
     if (stack->size == 0) {
-        printf("Stack is empty\n");
+        printf("A pilha está vazia\n");
         return INT_MAX;
     }
     return stack->data[stack->size - 1];
 }
 
-/* Remove and return the top element */
+/* Desempilhar o elemento do topo */
 int pop(ArrayStack *stack) {
     int val = peek(stack);
     stack->size--;
     return val;
 }
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     ArrayStack *stack = newArrayStack();
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     push(stack, 1);
     push(stack, 3);
     push(stack, 2);
@@ -79,24 +79,24 @@ int main() {
     printf("stack = ");
     printArray(stack->data, stack->size);
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     int val = peek(stack);
-    printf("Top element (top) = %d\n", val);
+    printf("Elemento do topo (top) = %d\n", val);
 
-    /* Pop the top element */
+    /* Desempilhar um elemento */
     val = pop(stack);
-    printf("Popped element (pop) = %d, stack after the pop = ", val);
+    printf("Elemento desempilhado (pop) = %d, após desempilhar, stack = ", val);
     printArray(stack->data, stack->size);
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     int size = stack->size;
-    printf("Stack size = %d\n", size);
+    printf("Tamanho da pilha = %d\n", size);
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     bool empty = isEmpty(stack);
-    printf("Stack is empty = %s\n", empty ? "true" : "false");
+    printf("A pilha está vazia = %s\n", empty ? "true" : "false");
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delArrayStack(stack);
 
     return 0;

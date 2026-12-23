@@ -4,57 +4,57 @@ Created Time: 2024-04-05
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### Queue backed by a circular array ###
+### Fila implementada com vetor circular ###
 class ArrayQueue
-  ### Get the queue size ###
+  ### Obter o tamanho da fila ###
   attr_reader :size
 
-  ### Constructor ###
+  ### Construtor ###
   def initialize(size)
-    @nums = Array.new(size, 0) # Array that stores the queue elements
-    @front = 0 # Index of the front element
-    @size = 0 # Queue size
+    @nums = Array.new(size, 0) # Vetor que armazena os elementos da fila
+    @front = 0 # Índice do elemento do início da fila
+    @size = 0 # Tamanho da fila
   end
 
-  ### Get the queue capacity ###
+  ### Obter a capacidade da fila ###
   def capacity
     @nums.length
   end
 
-  ### Check whether the queue is empty ###
+  ### Verificar se a fila está vazia ###
   def is_empty?
     size.zero?
   end
 
-  ### Enqueue an element ###
+  ### Enfileirar um elemento ###
   def push(num)
-    raise IndexError, 'Queue is full' if size == capacity
+    raise IndexError, 'A fila está cheia' if size == capacity
 
-    # Compute the index one slot past the rear element
-    # Use the remainder to wrap rear back to the start of the array
+    # Calcular o índice da posição logo após o último elemento da fila
+    # Com o resto da divisão, rear volta ao começo do vetor se passar do final
     rear = (@front + size) % capacity
-    # Add num at the rear
+    # Adicionar num ao fim da fila
     @nums[rear] = num
     @size += 1
   end
 
-  ### Remove and return the front element ###
+  ### Desenfileirar do início ###
   def pop
     num = peek
-    # Advance the front index by one, wrapping to the start if it passes the end
+    # Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
     @front = (@front + 1) % capacity
     @size -= 1
     num
   end
 
-  ### Peek at the front element ###
+  ### Consultar o elemento do início ###
   def peek
-    raise IndexError, 'Queue is empty' if is_empty?
+    raise IndexError, 'A fila está vazia' if is_empty?
 
     @nums[@front]
   end
 
-  ### Return an array for printing ###
+  ### Retornar um vetor para impressão ###
   def to_array
     res = Array.new(size, 0)
     j = @front
@@ -68,12 +68,12 @@ class ArrayQueue
   end
 end
 
-### Driver code ###
+### Código de teste ###
 if __FILE__ == $0
-  # Initialize the queue
+  # Inicializar a fila
   queue = ArrayQueue.new(10)
 
-  # Enqueue elements
+  # Enfileirar elementos
   queue.push(1)
   queue.push(3)
   queue.push(2)
@@ -81,27 +81,27 @@ if __FILE__ == $0
   queue.push(4)
   puts "queue = #{queue.to_array}"
 
-  # Peek at the front element
+  # Consultar o elemento do início
   peek = queue.peek
-  puts "Front element (peek) = #{peek}"
+  puts "Elemento do início (peek) = #{peek}"
 
-  # Dequeue an element
+  # Desenfileirar um elemento
   pop = queue.pop
-  puts "Dequeued element (pop) = #{pop}"
-  puts "After removal, queue = #{queue.to_array}"
+  puts "Elemento desenfileirado (pop) = #{pop}"
+  puts "Após desenfileirar, queue = #{queue.to_array}"
 
-  # Get the queue size
+  # Obter o tamanho da fila
   size = queue.size
-  puts "Queue size = #{size}"
+  puts "Tamanho da fila = #{size}"
 
-  # Check whether the queue is empty
+  # Verificar se a fila está vazia
   is_empty = queue.is_empty?
-  puts "Queue is empty = #{is_empty}"
+  puts "A fila está vazia = #{is_empty}"
 
-  # Test the circular array
+  # Testar o vetor circular
   for i in 0...10
     queue.push(i)
     queue.pop
-    puts "After enqueue/dequeue round #{i}, queue = #{queue.to_array}"
+    puts "Após a rodada de enfileirar e desenfileirar nº #{i}, queue = #{queue.to_array}"
   end
 end

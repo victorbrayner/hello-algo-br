@@ -4,102 +4,102 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* Deque backed by a circular array */
+/* Fila dupla implementada com vetor circular */
 class ArrayDeque {
-    private nums: number[]; // Array that stores the deque elements
-    private front: number; // Index of the front element
-    private queSize: number; // Deque size
+    private nums: number[]; // Vetor que armazena os elementos da fila dupla
+    private front: number; // Índice do elemento do início da fila
+    private queSize: number; // Tamanho da fila dupla
 
-    /* Constructor */
+    /* Construtor */
     constructor(capacity: number) {
         this.nums = new Array(capacity);
         this.front = 0;
         this.queSize = 0;
     }
 
-    /* Get the deque capacity */
+    /* Obter a capacidade da fila dupla */
     capacity(): number {
         return this.nums.length;
     }
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     size(): number {
         return this.queSize;
     }
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     isEmpty(): boolean {
         return this.queSize === 0;
     }
 
-    /* Compute the circular array index */
+    /* Calcular o índice no vetor circular */
     index(i: number): number {
-        // Use the remainder to wrap indices around the array
-        // When i goes past the end, wrap it back to the start
-        // When i goes before the start, wrap it around to the end
+        // Com o resto da divisão, ligar o final do vetor ao começo
+        // Quando i passa do final do vetor, volta ao começo
+        // Quando i passa do começo do vetor, volta ao final
         return (i + this.capacity()) % this.capacity();
     }
 
-    /* Add an element at the front */
+    /* Enfileirar no início */
     pushFirst(num: number): void {
         if (this.queSize === this.capacity()) {
-            console.log('Deque is full');
+            console.log('A fila dupla está cheia');
             return;
         }
-        // Move the front index one slot to the left
-        // Use the remainder to wrap front to the end if it goes before the start
+        // Mover o índice do início da fila uma posição para a esquerda
+        // Com o resto da divisão, front volta ao final do vetor se passar do começo
         this.front = this.index(this.front - 1);
-        // Add num at the front
+        // Adicionar num ao início da fila
         this.nums[this.front] = num;
         this.queSize++;
     }
 
-    /* Add an element at the rear */
+    /* Enfileirar no fim */
     pushLast(num: number): void {
         if (this.queSize === this.capacity()) {
-            console.log('Deque is full');
+            console.log('A fila dupla está cheia');
             return;
         }
-        // Compute the index one slot past the rear element
+        // Calcular o índice da posição logo após o último elemento da fila
         const rear: number = this.index(this.front + this.queSize);
-        // Add num at the rear
+        // Adicionar num ao fim da fila
         this.nums[rear] = num;
         this.queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     popFirst(): number {
         const num: number = this.peekFirst();
-        // Advance the front index by one
+        // Avançar o índice do início da fila em uma posição
         this.front = this.index(this.front + 1);
         this.queSize--;
         return num;
     }
 
-    /* Remove and return the rear element */
+    /* Desenfileirar do fim */
     popLast(): number {
         const num: number = this.peekLast();
         this.queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     peekFirst(): number {
-        if (this.isEmpty()) throw new Error('The Deque Is Empty.');
+        if (this.isEmpty()) throw new Error('A fila dupla está vazia.');
         return this.nums[this.front];
     }
 
-    /* Peek at the rear element */
+    /* Consultar o elemento do fim */
     peekLast(): number {
-        if (this.isEmpty()) throw new Error('The Deque Is Empty.');
-        // Compute the index of the rear element
+        if (this.isEmpty()) throw new Error('A fila dupla está vazia.');
+        // Calcular o índice do último elemento da fila
         const last = this.index(this.front + this.queSize - 1);
         return this.nums[last];
     }
 
-    /* Return an array for printing */
+    /* Retornar um vetor para impressão */
     toArray(): number[] {
-        // Copy only the elements currently in the deque
+        // Copiar apenas os elementos que estão na fila dupla
         const res: number[] = [];
         for (let i = 0, j = this.front; i < this.queSize; i++, j++) {
             res[i] = this.nums[this.index(j)];
@@ -108,8 +108,8 @@ class ArrayDeque {
     }
 }
 
-/* Driver code */
-/* Initialize the deque */
+/* Código de teste */
+/* Inicializar a fila dupla */
 const capacity = 5;
 const deque: ArrayDeque = new ArrayDeque(capacity);
 deque.pushLast(3);
@@ -117,42 +117,42 @@ deque.pushLast(2);
 deque.pushLast(5);
 console.log('deque = [' + deque.toArray() + ']');
 
-/* Peek at the front and rear elements */
+/* Consultar os elementos do início e do fim */
 const peekFirst = deque.peekFirst();
-console.log('Front element (peekFirst) = ' + peekFirst);
+console.log('Elemento do início (peekFirst) = ' + peekFirst);
 const peekLast = deque.peekLast();
-console.log('Rear element (peekLast) = ' + peekLast);
+console.log('Elemento do fim (peekLast) = ' + peekLast);
 
-/* Add elements to the deque */
+/* Enfileirar elementos */
 deque.pushLast(4);
-console.log('After adding 4 at the rear, deque = [' + deque.toArray() + ']');
+console.log('Após enfileirar 4 no fim, deque = [' + deque.toArray() + ']');
 deque.pushFirst(1);
-console.log('After adding 1 at the front, deque = [' + deque.toArray() + ']');
+console.log('Após enfileirar 1 no início, deque = [' + deque.toArray() + ']');
 
-/* Remove elements from both ends */
+/* Desenfileirar elementos das duas extremidades */
 const popLast = deque.popLast();
 console.log(
-    'Removed from the rear = ' +
+    'Desenfileirado do fim = ' +
         popLast +
-        ', deque after removal = [' +
+        ', após a remoção, deque = [' +
         deque.toArray() +
         ']'
 );
 const popFirst = deque.popFirst();
 console.log(
-    'Removed from the front = ' +
+    'Desenfileirado do início = ' +
         popFirst +
-        ', deque after removal = [' +
+        ', após a remoção, deque = [' +
         deque.toArray() +
         ']'
 );
 
-/* Get the deque size */
+/* Obter o tamanho da fila dupla */
 const size = deque.size();
-console.log('Deque size = ' + size);
+console.log('Tamanho da fila dupla = ' + size);
 
-/* Check whether the deque is empty */
+/* Verificar se a fila dupla está vazia */
 const isEmpty = deque.isEmpty();
-console.log('Deque is empty = ' + isEmpty);
+console.log('A fila dupla está vazia = ' + isEmpty);
 
 export {};

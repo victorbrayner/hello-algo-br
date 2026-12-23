@@ -6,10 +6,10 @@
 
 import { ListNode } from '../modules/ListNode';
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 class LinkedListQueue {
-    private front: ListNode | null; // Head node (front)
-    private rear: ListNode | null; // Tail node (rear)
+    private front: ListNode | null; // Nó cabeça (front)
+    private rear: ListNode | null; // Nó cauda (rear)
     private queSize: number = 0;
 
     constructor() {
@@ -17,25 +17,25 @@ class LinkedListQueue {
         this.rear = null;
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     get size(): number {
         return this.queSize;
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     isEmpty(): boolean {
         return this.size === 0;
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     push(num: number): void {
-        // Add a node containing num after the tail
+        // Adicionar um nó com num depois do nó cauda
         const node = new ListNode(num);
-        // If the queue is empty, point both the head and tail at the new node
+        // Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
         if (!this.front) {
             this.front = node;
             this.rear = node;
-            // If the queue has elements, link the new node after the tail
+            // Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
         } else {
             this.rear!.next = node;
             this.rear = node;
@@ -43,23 +43,23 @@ class LinkedListQueue {
         this.queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     pop(): number {
         const num = this.peek();
-        if (!this.front) throw new Error('Queue is empty');
-        // Remove the head node
+        if (!this.front) throw new Error('A fila está vazia');
+        // Remover o nó cabeça
         this.front = this.front.next;
         this.queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     peek(): number {
-        if (this.size === 0) throw new Error('Queue is empty');
+        if (this.size === 0) throw new Error('A fila está vazia');
         return this.front!.val;
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     toArray(): number[] {
         let node = this.front;
         const res = new Array<number>(this.size);
@@ -71,11 +71,11 @@ class LinkedListQueue {
     }
 }
 
-/* Driver code */
-/* Initialize the queue */
+/* Código de teste */
+/* Inicializar a fila */
 const queue = new LinkedListQueue();
 
-/* Enqueue elements */
+/* Enfileirar elementos */
 queue.push(1);
 queue.push(3);
 queue.push(2);
@@ -83,20 +83,20 @@ queue.push(5);
 queue.push(4);
 console.log('queue = ' + queue.toArray());
 
-/* Peek at the front element */
+/* Consultar o elemento do início */
 const peek = queue.peek();
-console.log('Front element (peek) = ' + peek);
+console.log('Elemento do início (peek) = ' + peek);
 
-/* Dequeue an element */
+/* Desenfileirar um elemento */
 const pop = queue.pop();
-console.log('Dequeued element (pop) = ' + pop + ', queue after removal = ' + queue.toArray());
+console.log('Elemento desenfileirado (pop) = ' + pop + ', após desenfileirar, queue = ' + queue.toArray());
 
-/* Get the queue size */
+/* Obter o tamanho da fila */
 const size = queue.size;
-console.log('Queue size = ' + size);
+console.log('Tamanho da fila = ' + size);
 
-/* Check whether the queue is empty */
+/* Verificar se a fila está vazia */
 const isEmpty = queue.isEmpty();
-console.log('Queue is empty = ' + isEmpty);
+console.log('A fila está vazia = ' + isEmpty);
 
 export {};

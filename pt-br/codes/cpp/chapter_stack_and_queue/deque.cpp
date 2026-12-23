@@ -6,12 +6,12 @@
 
 #include "../utils/common.hpp"
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the deque */
+    /* Inicializar a fila dupla */
     deque<int> deque;
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     deque.push_back(2);
     deque.push_back(5);
     deque.push_back(4);
@@ -20,27 +20,27 @@ int main() {
     cout << "deque = ";
     printDeque(deque);
 
-    /* Peek at the front and rear elements */
+    /* Consultar os elementos do início e do fim */
     int front = deque.front();
-    cout << "Front element (front) = " << front << endl;
+    cout << "Elemento do início (front) = " << front << endl;
     int back = deque.back();
-    cout << "Rear element (back) = " << back << endl;
+    cout << "Elemento do fim (back) = " << back << endl;
 
-    /* Remove elements from both ends */
+    /* Desenfileirar elementos das duas extremidades */
     deque.pop_front();
-    cout << "Removed from the front (popFront) = " << front << ", deque after removal = ";
+    cout << "Desenfileirado do início (popFront) = " << front << ", após a remoção, deque = ";
     printDeque(deque);
     deque.pop_back();
-    cout << "Removed from the rear (popLast) = " << back << ", deque after removal = ";
+    cout << "Desenfileirado do fim (popLast) = " << back << ", após a remoção, deque = ";
     printDeque(deque);
 
-    /* Get the deque size */
+    /* Obter o tamanho da fila dupla */
     int size = deque.size();
-    cout << "Deque size = " << size << endl;
+    cout << "Tamanho da fila dupla = " << size << endl;
 
-    /* Check whether the deque is empty */
+    /* Verificar se a fila dupla está vazia */
     bool empty = deque.empty();
-    cout << "Deque is empty = " << empty << endl;
+    cout << "A fila dupla está vazia = " << empty << endl;
 
     return 0;
 }

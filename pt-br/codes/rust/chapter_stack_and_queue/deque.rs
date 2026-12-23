@@ -7,9 +7,9 @@
 use hello_algo_rust::include::print_util;
 use std::collections::VecDeque;
 
-/* Driver code */
+/* Código de teste */
 pub fn main() {
-    // Initialize the deque
+    // Inicializar a fila dupla
     let mut deque: VecDeque<i32> = VecDeque::new();
     deque.push_back(3);
     deque.push_back(2);
@@ -17,33 +17,33 @@ pub fn main() {
     print!("deque = ");
     print_util::print_queue(&deque);
 
-    // Peek at the front and rear elements
+    // Consultar os elementos do início e do fim
     let peek_first = deque.front().unwrap();
-    print!("\nFront element (peek_first) = {peek_first}");
+    print!("\nElemento do início (peek_first) = {peek_first}");
     let peek_last = deque.back().unwrap();
-    print!("\nRear element (peek_last) = {peek_last}");
+    print!("\nElemento do fim (peek_last) = {peek_last}");
 
-    /* Add elements to the deque */
+    /* Enfileirar elementos */
     deque.push_back(4);
-    print!("\nAfter adding 4 at the rear, deque = ");
+    print!("\nApós enfileirar 4 no fim, deque = ");
     print_util::print_queue(&deque);
     deque.push_front(1);
-    print!("\nAfter adding 1 at the front, deque = ");
+    print!("\nApós enfileirar 1 no início, deque = ");
     print_util::print_queue(&deque);
 
-    // Remove elements from both ends
+    // Desenfileirar elementos das duas extremidades
     let pop_last = deque.pop_back().unwrap();
-    print!("\nRemoved from the rear = {pop_last}, deque after removal = ");
+    print!("\nDesenfileirado do fim = {pop_last}, após a remoção, deque = ");
     print_util::print_queue(&deque);
     let pop_first = deque.pop_front().unwrap();
-    print!("\nRemoved from the front = {pop_first}, deque after removal = ");
+    print!("\nDesenfileirado do início = {pop_first}, após a remoção, deque = ");
     print_util::print_queue(&deque);
 
-    // Get the deque size
+    // Obter o tamanho da fila dupla
     let size = deque.len();
-    print!("\nDeque size = {size}");
+    print!("\nTamanho da fila dupla = {size}");
 
-    // Check whether the deque is empty
+    // Verificar se a fila dupla está vazia
     let is_empty = deque.is_empty();
-    print!("\nDeque is empty = {is_empty}");
+    print!("\nA fila dupla está vazia = {is_empty}");
 }

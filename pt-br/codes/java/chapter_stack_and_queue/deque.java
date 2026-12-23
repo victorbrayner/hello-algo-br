@@ -10,37 +10,37 @@ import java.util.*;
 
 public class deque {
     public static void main(String[] args) {
-        /* Initialize the deque */
+        /* Inicializar a fila dupla */
         Deque<Integer> deque = new LinkedList<>();
         deque.offerLast(3);
         deque.offerLast(2);
         deque.offerLast(5);
         System.out.println("deque = " + deque);
 
-        /* Peek at the front and rear elements */
+        /* Consultar os elementos do início e do fim */
         int peekFirst = deque.peekFirst();
-        System.out.println("Front element (peekFirst) = " + peekFirst);
+        System.out.println("Elemento do início (peekFirst) = " + peekFirst);
         int peekLast = deque.peekLast();
-        System.out.println("Rear element (peekLast) = " + peekLast);
+        System.out.println("Elemento do fim (peekLast) = " + peekLast);
 
-        /* Add elements to the deque */
+        /* Enfileirar elementos */
         deque.offerLast(4);
-        System.out.println("After adding 4 at the rear, deque = " + deque);
+        System.out.println("Após enfileirar 4 no fim, deque = " + deque);
         deque.offerFirst(1);
-        System.out.println("After adding 1 at the front, deque = " + deque);
+        System.out.println("Após enfileirar 1 no início, deque = " + deque);
 
-        /* Remove elements from both ends */
+        /* Desenfileirar elementos das duas extremidades */
         int popLast = deque.pollLast();
-        System.out.println("Removed from the rear = " + popLast + ", deque after removal = " + deque);
+        System.out.println("Desenfileirado do fim = " + popLast + ", após a remoção, deque = " + deque);
         int popFirst = deque.pollFirst();
-        System.out.println("Removed from the front = " + popFirst + ", deque after removal = " + deque);
+        System.out.println("Desenfileirado do início = " + popFirst + ", após a remoção, deque = " + deque);
 
-        /* Get the deque size */
+        /* Obter o tamanho da fila dupla */
         int size = deque.size();
-        System.out.println("Deque size = " + size);
+        System.out.println("Tamanho da fila dupla = " + size);
 
-        /* Check whether the deque is empty */
+        /* Verificar se a fila dupla está vazia */
         boolean isEmpty = deque.isEmpty();
-        System.out.println("Deque is empty = " + isEmpty);
+        System.out.println("A fila dupla está vazia = " + isEmpty);
     }
 }

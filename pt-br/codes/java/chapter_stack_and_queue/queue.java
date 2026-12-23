@@ -10,10 +10,10 @@ import java.util.*;
 
 public class queue {
     public static void main(String[] args) {
-        /* Initialize the queue */
+        /* Inicializar a fila */
         Queue<Integer> queue = new LinkedList<>();
 
-        /* Enqueue elements */
+        /* Enfileirar elementos */
         queue.offer(1);
         queue.offer(3);
         queue.offer(2);
@@ -21,20 +21,20 @@ public class queue {
         queue.offer(4);
         System.out.println("queue = " + queue);
 
-        /* Peek at the front element */
+        /* Consultar o elemento do início */
         int peek = queue.peek();
-        System.out.println("Front element (peek) = " + peek);
+        System.out.println("Elemento do início (peek) = " + peek);
 
-        /* Dequeue an element */
+        /* Desenfileirar um elemento */
         int pop = queue.poll();
-        System.out.println("Dequeued element (pop) = " + pop + ", queue after removal = " + queue);
+        System.out.println("Elemento desenfileirado (pop) = " + pop + ", após desenfileirar, queue = " + queue);
 
-        /* Get the queue size */
+        /* Obter o tamanho da fila */
         int size = queue.size();
-        System.out.println("Queue size = " + size);
+        System.out.println("Tamanho da fila = " + size);
 
-        /* Check whether the queue is empty */
+        /* Verificar se a fila está vazia */
         boolean isEmpty = queue.isEmpty();
-        System.out.println("Queue is empty = " + isEmpty);
+        System.out.println("A fila está vazia = " + isEmpty);
     }
 }

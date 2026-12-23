@@ -9,26 +9,26 @@ package chapter_stack_and_queue;
 import java.util.*;
 import utils.*;
 
-/* Stack backed by a linked list */
+/* Pilha implementada com lista encadeada */
 class LinkedListStack {
-    private ListNode stackPeek; // Use the head node as the top of the stack
-    private int stkSize = 0; // Stack size
+    private ListNode stackPeek; // Usar o nó cabeça como topo da pilha
+    private int stkSize = 0; // Tamanho da pilha
 
     public LinkedListStack() {
         stackPeek = null;
     }
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     public int size() {
         return stkSize;
     }
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    /* Push an element onto the stack */
+    /* Empilhar um elemento */
     public void push(int num) {
         ListNode node = new ListNode(num);
         node.next = stackPeek;
@@ -36,7 +36,7 @@ class LinkedListStack {
         stkSize++;
     }
 
-    /* Remove and return the top element */
+    /* Desempilhar o elemento do topo */
     public int pop() {
         int num = peek();
         stackPeek = stackPeek.next;
@@ -44,14 +44,14 @@ class LinkedListStack {
         return num;
     }
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     public int peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return stackPeek.val;
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     public int[] toArray() {
         ListNode node = stackPeek;
         int[] res = new int[size()];
@@ -65,10 +65,10 @@ class LinkedListStack {
 
 public class linkedlist_stack {
     public static void main(String[] args) {
-        /* Initialize the stack */
+        /* Inicializar a pilha */
         LinkedListStack stack = new LinkedListStack();
 
-        /* Push elements onto the stack */
+        /* Empilhar elementos */
         stack.push(1);
         stack.push(3);
         stack.push(2);
@@ -76,20 +76,20 @@ public class linkedlist_stack {
         stack.push(4);
         System.out.println("stack = " + Arrays.toString(stack.toArray()));
 
-        /* Peek at the top element */
+        /* Consultar o elemento do topo */
         int peek = stack.peek();
-        System.out.println("Top element (peek) = " + peek);
+        System.out.println("Elemento do topo (peek) = " + peek);
 
-        /* Pop the top element */
+        /* Desempilhar um elemento */
         int pop = stack.pop();
-        System.out.println("Popped element (pop) = " + pop + ", stack after the pop = " + Arrays.toString(stack.toArray()));
+        System.out.println("Elemento desempilhado (pop) = " + pop + ", após desempilhar, stack = " + Arrays.toString(stack.toArray()));
 
-        /* Get the stack size */
+        /* Obter o tamanho da pilha */
         int size = stack.size();
-        System.out.println("Stack size = " + size);
+        System.out.println("Tamanho da pilha = " + size);
 
-        /* Check whether the stack is empty */
+        /* Verificar se a pilha está vazia */
         boolean isEmpty = stack.isEmpty();
-        System.out.println("Stack is empty = " + isEmpty);
+        System.out.println("A pilha está vazia = " + isEmpty);
     }
 }

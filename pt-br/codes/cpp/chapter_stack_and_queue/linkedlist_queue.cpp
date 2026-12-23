@@ -6,10 +6,10 @@
 
 #include "../utils/common.hpp"
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 class LinkedListQueue {
   private:
-    ListNode *front, *rear; // front points to the head node and rear to the tail node
+    ListNode *front, *rear; // front aponta para o nó cabeça e rear, para o nó cauda
     int queSize;
 
   public:
@@ -20,30 +20,30 @@ class LinkedListQueue {
     }
 
     ~LinkedListQueue() {
-        // Walk the list and delete each node to free its memory
+        // Percorrer a lista encadeada e apagar cada nó para liberar a memória
         freeMemoryLinkedList(front);
     }
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     int size() {
         return queSize;
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     bool isEmpty() {
         return queSize == 0;
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     void push(int num) {
-        // Add a node containing num after the tail
+        // Adicionar um nó com num depois do nó cauda
         ListNode *node = new ListNode(num);
-        // If the queue is empty, point both the head and tail at the new node
+        // Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
         if (front == nullptr) {
             front = node;
             rear = node;
         }
-        // If the queue has elements, link the new node after the tail
+        // Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
         else {
             rear->next = node;
             rear = node;
@@ -51,26 +51,26 @@ class LinkedListQueue {
         queSize++;
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     int pop() {
         int num = peek();
-        // Remove the head node
+        // Remover o nó cabeça
         ListNode *tmp = front;
         front = front->next;
-        // Free the allocated memory
+        // Liberar a memória alocada
         delete tmp;
         queSize--;
         return num;
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     int peek() {
         if (size() == 0)
-            throw out_of_range("Queue is empty");
+            throw out_of_range("A fila está vazia");
         return front->val;
     }
 
-    /* Return the linked list elements as a vector */
+    /* Retornar os elementos da lista encadeada em um vetor */
     vector<int> toVector() {
         ListNode *node = front;
         vector<int> res(size());
@@ -82,12 +82,12 @@ class LinkedListQueue {
     }
 };
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     LinkedListQueue *queue = new LinkedListQueue();
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     queue->push(1);
     queue->push(3);
     queue->push(2);
@@ -96,24 +96,24 @@ int main() {
     cout << "queue = ";
     printVector(queue->toVector());
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     int peek = queue->peek();
-    cout << "Front element (peek) = " << peek << endl;
+    cout << "Elemento do início (peek) = " << peek << endl;
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     peek = queue->pop();
-    cout << "Dequeued element (pop) = " << peek << ", queue after removal = ";
+    cout << "Elemento desenfileirado (pop) = " << peek << ", após desenfileirar, queue = ";
     printVector(queue->toVector());
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     int size = queue->size();
-    cout << "Queue size = " << size << endl;
+    cout << "Tamanho da fila = " << size << endl;
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     bool empty = queue->isEmpty();
-    cout << "Queue is empty = " << empty << endl;
+    cout << "A fila está vazia = " << empty << endl;
 
-    // Free the allocated memory
+    // Liberar a memória alocada
     delete queue;
 
     return 0;

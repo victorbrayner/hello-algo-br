@@ -6,61 +6,61 @@
 
 import '../utils/list_node.dart';
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 class LinkedListQueue {
-  ListNode? _front; // Head node (_front)
-  ListNode? _rear; // Tail node (_rear)
-  int _queSize = 0; // Queue size
+  ListNode? _front; // Nó cabeça (_front)
+  ListNode? _rear; // Nó cauda (_rear)
+  int _queSize = 0; // Tamanho da fila
 
   LinkedListQueue() {
     _front = null;
     _rear = null;
   }
 
-  /* Get the queue size */
+  /* Obter o tamanho da fila */
   int size() {
     return _queSize;
   }
 
-  /* Check whether the queue is empty */
+  /* Verificar se a fila está vazia */
   bool isEmpty() {
     return _queSize == 0;
   }
 
-  /* Enqueue an element */
+  /* Enfileirar um elemento */
   void push(int _num) {
-    // Add a node containing _num after the tail
+    // Adicionar um nó com _num depois do nó cauda
     final node = ListNode(_num);
-    // If the queue is empty, point both the head and tail at the new node
+    // Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
     if (_front == null) {
       _front = node;
       _rear = node;
     } else {
-      // If the queue has elements, link the new node after the tail
+      // Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
       _rear!.next = node;
       _rear = node;
     }
     _queSize++;
   }
 
-  /* Remove and return the front element */
+  /* Desenfileirar do início */
   int pop() {
     final int _num = peek();
-    // Remove the head node
+    // Remover o nó cabeça
     _front = _front!.next;
     _queSize--;
     return _num;
   }
 
-  /* Peek at the front element */
+  /* Consultar o elemento do início */
   int peek() {
     if (_queSize == 0) {
-      throw Exception('Queue is empty');
+      throw Exception('A fila está vazia');
     }
     return _front!.val;
   }
 
-  /* Return the linked list values as a List */
+  /* Retornar os valores da lista encadeada em uma List */
   List<int> toArray() {
     ListNode? node = _front;
     final List<int> queue = [];
@@ -72,12 +72,12 @@ class LinkedListQueue {
   }
 }
 
-/* Driver code */
+/* Código de teste */
 void main() {
-  /* Initialize the queue */
+  /* Inicializar a fila */
   final queue = LinkedListQueue();
 
-  /* Enqueue elements */
+  /* Enfileirar elementos */
   queue.push(1);
   queue.push(3);
   queue.push(2);
@@ -85,19 +85,19 @@ void main() {
   queue.push(4);
   print("queue = ${queue.toArray()}");
 
-  /* Peek at the front element */
+  /* Consultar o elemento do início */
   final int peek = queue.peek();
-  print("Front element (peek) = $peek");
+  print("Elemento do início (peek) = $peek");
 
-  /* Dequeue an element */
+  /* Desenfileirar um elemento */
   final int pop = queue.pop();
-  print("Dequeued element (pop) = $pop, queue after removal = ${queue.toArray()}");
+  print("Elemento desenfileirado (pop) = $pop, após desenfileirar, queue = ${queue.toArray()}");
 
-  /* Get the queue size */
+  /* Obter o tamanho da fila */
   final int size = queue.size();
-  print("Queue size = $size");
+  print("Tamanho da fila = $size");
 
-  /* Check whether the queue is empty */
+  /* Verificar se a fila está vazia */
   final bool isEmpty = queue.isEmpty();
-  print("Queue is empty = $isEmpty");
+  print("A fila está vazia = $isEmpty");
 }

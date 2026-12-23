@@ -9,10 +9,10 @@ namespace hello_algo.chapter_stack_and_queue;
 public class queue {
     [Test]
     public void Test() {
-        /* Initialize the queue */
+        /* Inicializar a fila */
         Queue<int> queue = new();
 
-        /* Enqueue elements */
+        /* Enfileirar elementos */
         queue.Enqueue(1);
         queue.Enqueue(3);
         queue.Enqueue(2);
@@ -20,20 +20,20 @@ public class queue {
         queue.Enqueue(4);
         Console.WriteLine("queue = " + string.Join(",", queue));
 
-        /* Peek at the front element */
+        /* Consultar o elemento do início */
         int peek = queue.Peek();
-        Console.WriteLine("Front element (peek) = " + peek);
+        Console.WriteLine("Elemento do início (peek) = " + peek);
 
-        /* Dequeue an element */
+        /* Desenfileirar um elemento */
         int pop = queue.Dequeue();
-        Console.WriteLine("Dequeued element (pop) = " + pop + ", queue after removal = " + string.Join(",", queue));
+        Console.WriteLine("Elemento desenfileirado (pop) = " + pop + ", após desenfileirar, queue = " + string.Join(",", queue));
 
-        /* Get the queue size */
+        /* Obter o tamanho da fila */
         int size = queue.Count;
-        Console.WriteLine("Queue size = " + size);
+        Console.WriteLine("Tamanho da fila = " + size);
 
-        /* Check whether the queue is empty */
+        /* Verificar se a fila está vazia */
         bool isEmpty = queue.Count == 0;
-        Console.WriteLine("Queue is empty = " + isEmpty);
+        Console.WriteLine("A fila está vazia = " + isEmpty);
     }
 }

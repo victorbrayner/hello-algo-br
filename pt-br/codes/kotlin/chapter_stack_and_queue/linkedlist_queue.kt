@@ -6,33 +6,33 @@
 
 package chapter_stack_and_queue
 
-/* Queue backed by a linked list */
+/* Fila implementada com lista encadeada */
 class LinkedListQueue(
-    // front points to the head node and rear to the tail node
+    // front aponta para o nó cabeça e rear, para o nó cauda
     private var front: ListNode? = null,
     private var rear: ListNode? = null,
     private var queSize: Int = 0
 ) {
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     fun size(): Int {
         return queSize
     }
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* Enqueue an element */
+    /* Enfileirar um elemento */
     fun push(num: Int) {
-        // Add a node containing num after the tail
+        // Adicionar um nó com num depois do nó cauda
         val node = ListNode(num)
-        // If the queue is empty, point both the head and tail at the new node
+        // Se a fila estiver vazia, fazer a cabeça e a cauda apontarem para o novo nó
         if (front == null) {
             front = node
             rear = node
-            // If the queue has elements, link the new node after the tail
+            // Se a fila não estiver vazia, adicionar o novo nó depois do nó cauda
         } else {
             rear?.next = node
             rear = node
@@ -40,22 +40,22 @@ class LinkedListQueue(
         queSize++
     }
 
-    /* Remove and return the front element */
+    /* Desenfileirar do início */
     fun pop(): Int {
         val num = peek()
-        // Remove the head node
+        // Remover o nó cabeça
         front = front?.next
         queSize--
         return num
     }
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     fun peek(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return front!!._val
     }
 
-    /* Return the linked list elements as an array */
+    /* Retornar os elementos da lista encadeada em um vetor */
     fun toArray(): IntArray {
         var node = front
         val res = IntArray(size())
@@ -67,12 +67,12 @@ class LinkedListQueue(
     }
 }
 
-/* Driver code */
+/* Código de teste */
 fun main() {
-    /* Initialize the queue */
+    /* Inicializar a fila */
     val queue = LinkedListQueue()
 
-    /* Enqueue elements */
+    /* Enfileirar elementos */
     queue.push(1)
     queue.push(3)
     queue.push(2)
@@ -80,19 +80,19 @@ fun main() {
     queue.push(4)
     println("queue = ${queue.toArray().contentToString()}")
 
-    /* Peek at the front element */
+    /* Consultar o elemento do início */
     val peek = queue.peek()
-    println("Front element (peek) = $peek")
+    println("Elemento do início (peek) = $peek")
 
-    /* Dequeue an element */
+    /* Desenfileirar um elemento */
     val pop = queue.pop()
-    println("Dequeued element (pop) = $pop, queue after removal = ${queue.toArray().contentToString()}")
+    println("Elemento desenfileirado (pop) = $pop, após desenfileirar, queue = ${queue.toArray().contentToString()}")
 
-    /* Get the queue size */
+    /* Obter o tamanho da fila */
     val size = queue.size()
-    println("Queue size = $size")
+    println("Tamanho da fila = $size")
 
-    /* Check whether the queue is empty */
+    /* Verificar se a fila está vazia */
     val isEmpty = queue.isEmpty()
-    println("Queue is empty = $isEmpty")
+    println("A fila está vazia = $isEmpty")
 }

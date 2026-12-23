@@ -6,12 +6,12 @@
 
 #include "../utils/common.hpp"
 
-/* Driver code */
+/* Código de teste */
 int main() {
-    /* Initialize the stack */
+    /* Inicializar a pilha */
     stack<int> stack;
 
-    /* Push elements onto the stack */
+    /* Empilhar elementos */
     stack.push(1);
     stack.push(3);
     stack.push(2);
@@ -20,22 +20,22 @@ int main() {
     cout << "stack = ";
     printStack(stack);
 
-    /* Peek at the top element */
+    /* Consultar o elemento do topo */
     int top = stack.top();
-    cout << "Top element (top) = " << top << endl;
+    cout << "Elemento do topo (top) = " << top << endl;
 
-    /* Pop the top element */
-    stack.pop(); // Returns no value
-    cout << "Popped element (pop) = " << top << ", stack after the pop = ";
+    /* Desempilhar um elemento */
+    stack.pop(); // Não retorna valor
+    cout << "Elemento desempilhado (pop) = " << top << ", após desempilhar, stack = ";
     printStack(stack);
 
-    /* Get the stack size */
+    /* Obter o tamanho da pilha */
     int size = stack.size();
-    cout << "Stack size = " << size << endl;
+    cout << "Tamanho da pilha = " << size << endl;
 
-    /* Check whether the stack is empty */
+    /* Verificar se a pilha está vazia */
     bool empty = stack.empty();
-    cout << "Stack is empty = " << empty << endl;
+    cout << "A pilha está vazia = " << empty << endl;
 
     return 0;
 }

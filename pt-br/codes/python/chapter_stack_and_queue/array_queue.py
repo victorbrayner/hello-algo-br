@@ -6,53 +6,53 @@ Author: Peng Chen (pengchzn@gmail.com)
 
 
 class ArrayQueue:
-    """Queue backed by a circular array."""
+    """Fila implementada com vetor circular."""
 
     def __init__(self, size: int):
-        """Initialize the queue."""
-        self._nums: list[int] = [0] * size  # Array that stores the queue elements
-        self._front: int = 0  # Index of the front element
-        self._size: int = 0  # Queue size
+        """Inicializar a fila."""
+        self._nums: list[int] = [0] * size  # Vetor que armazena os elementos da fila
+        self._front: int = 0  # Índice do elemento do início da fila
+        self._size: int = 0  # Tamanho da fila
 
     def capacity(self) -> int:
-        """Get the queue capacity."""
+        """Obter a capacidade da fila."""
         return len(self._nums)
 
     def size(self) -> int:
-        """Get the queue size."""
+        """Obter o tamanho da fila."""
         return self._size
 
     def is_empty(self) -> bool:
-        """Check whether the queue is empty."""
+        """Verificar se a fila está vazia."""
         return self._size == 0
 
     def push(self, num: int):
-        """Enqueue an element."""
+        """Enfileirar um elemento."""
         if self._size == self.capacity():
-            raise IndexError("Queue is full")
-        # Compute the index one slot past the rear element
-        # Use the remainder to wrap rear back to the start of the array
+            raise IndexError("A fila está cheia")
+        # Calcular o índice da posição logo após o último elemento da fila
+        # Com o resto da divisão, rear volta ao começo do vetor se passar do final
         rear: int = (self._front + self._size) % self.capacity()
-        # Add num at the rear
+        # Adicionar num ao fim da fila
         self._nums[rear] = num
         self._size += 1
 
     def pop(self) -> int:
-        """Remove and return the front element."""
+        """Desenfileirar do início."""
         num: int = self.peek()
-        # Advance the front index by one, wrapping to the start if it passes the end
+        # Avançar o índice do início da fila em uma posição, voltando ao começo do vetor se passar do final
         self._front = (self._front + 1) % self.capacity()
         self._size -= 1
         return num
 
     def peek(self) -> int:
-        """Peek at the front element."""
+        """Consultar o elemento do início."""
         if self.is_empty():
-            raise IndexError("Queue is empty")
+            raise IndexError("A fila está vazia")
         return self._nums[self._front]
 
     def to_list(self) -> list[int]:
-        """Return a list for printing."""
+        """Retornar uma lista para impressão."""
         res = [0] * self.size()
         j: int = self._front
         for i in range(self.size()):
@@ -61,12 +61,12 @@ class ArrayQueue:
         return res
 
 
-"""Driver Code"""
+"""Código de teste"""
 if __name__ == "__main__":
-    # Initialize the queue
+    # Inicializar a fila
     queue = ArrayQueue(10)
 
-    # Enqueue elements
+    # Enfileirar elementos
     queue.push(1)
     queue.push(3)
     queue.push(2)
@@ -74,25 +74,25 @@ if __name__ == "__main__":
     queue.push(4)
     print("queue =", queue.to_list())
 
-    # Peek at the front element
+    # Consultar o elemento do início
     peek: int = queue.peek()
-    print("Front element (peek) =", peek)
+    print("Elemento do início (peek) =", peek)
 
-    # Dequeue an element
+    # Desenfileirar um elemento
     pop: int = queue.pop()
-    print("Dequeued element (pop) =", pop)
-    print("After removal, queue =", queue.to_list())
+    print("Elemento desenfileirado (pop) =", pop)
+    print("Após desenfileirar, queue =", queue.to_list())
 
-    # Get the queue size
+    # Obter o tamanho da fila
     size: int = queue.size()
-    print("Queue size =", size)
+    print("Tamanho da fila =", size)
 
-    # Check whether the queue is empty
+    # Verificar se a fila está vazia
     is_empty: bool = queue.is_empty()
-    print("Queue is empty =", is_empty)
+    print("A fila está vazia =", is_empty)
 
-    # Test the circular array
+    # Testar o vetor circular
     for i in range(10):
         queue.push(i)
         queue.pop()
-        print("After round", i, "of enqueueing and dequeueing, queue = ", queue.to_list())
+        print("Após a rodada", i, "de enfileirar e desenfileirar, queue = ", queue.to_list())

@@ -6,14 +6,14 @@ Author: Peng Chen (pengchzn@gmail.com)
 
 from collections import deque
 
-"""Driver Code"""
+"""Código de teste"""
 if __name__ == "__main__":
-    # Initialize the queue
-    # In Python, the double-ended queue class deque is commonly used as a FIFO queue
-    # queue.Queue() creates a dedicated queue, but it is less convenient here
+    # Inicializar a fila
+    # Em Python, a classe de fila dupla deque é normalmente usada como fila
+    # queue.Queue() é uma classe própria de fila, mas pouco prática aqui
     que: deque[int] = deque()
 
-    # Enqueue elements
+    # Enfileirar elementos
     que.append(1)
     que.append(3)
     que.append(2)
@@ -21,19 +21,19 @@ if __name__ == "__main__":
     que.append(4)
     print("que =", que)
 
-    # Peek at the front element
+    # Consultar o elemento do início
     front: int = que[0]
-    print("Front element (front) =", front)
+    print("Elemento do início (front) =", front)
 
-    # Dequeue an element
+    # Desenfileirar um elemento
     pop: int = que.popleft()
-    print("Dequeued element (pop) =", pop)
-    print("After removal, que =", que)
+    print("Elemento desenfileirado (pop) =", pop)
+    print("Após desenfileirar, que =", que)
 
-    # Get the queue size
+    # Obter o tamanho da fila
     size: int = len(que)
-    print("Queue size =", size)
+    print("Tamanho da fila =", size)
 
-    # Check whether the queue is empty
+    # Verificar se a fila está vazia
     is_empty: bool = len(que) == 0
-    print("Queue is empty =", is_empty)
+    print("A fila está vazia =", is_empty)

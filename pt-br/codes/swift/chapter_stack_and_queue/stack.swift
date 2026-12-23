@@ -6,13 +6,13 @@
 
 @main
 enum Stack {
-    /* Driver code */
+    /* Código de teste */
     static func main() {
-        /* Initialize the stack */
-        // Swift has no built-in stack class, so use an Array as a stack
+        /* Inicializar a pilha */
+        // Swift não tem classe de pilha nativa; usar Array como pilha
         var stack: [Int] = []
 
-        /* Push elements onto the stack */
+        /* Empilhar elementos */
         stack.append(1)
         stack.append(3)
         stack.append(2)
@@ -20,20 +20,20 @@ enum Stack {
         stack.append(4)
         print("stack = \(stack)")
 
-        /* Peek at the top element */
+        /* Consultar o elemento do topo */
         let peek = stack.last!
-        print("Top element (peek) = \(peek)")
+        print("Elemento do topo (peek) = \(peek)")
 
-        /* Pop the top element */
+        /* Desempilhar um elemento */
         let pop = stack.removeLast()
-        print("Popped element (pop) = \(pop), stack after the pop = \(stack)")
+        print("Elemento desempilhado (pop) = \(pop), após desempilhar, stack = \(stack)")
 
-        /* Get the stack size */
+        /* Obter o tamanho da pilha */
         let size = stack.count
-        print("Stack size = \(size)")
+        print("Tamanho da pilha = \(size)")
 
-        /* Check whether the stack is empty */
+        /* Verificar se a pilha está vazia */
         let isEmpty = stack.isEmpty
-        print("Stack is empty = \(isEmpty)")
+        print("A pilha está vazia = \(isEmpty)")
     }
 }

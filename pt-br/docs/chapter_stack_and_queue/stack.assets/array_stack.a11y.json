@@ -19,39 +19,39 @@
     }
   },
   "context": [
-    "The stack is on the left, with its top above its bottom. The vertical array on the right has its first element at the bottom and its last element at the top. Between them, a left-pointing arrow is labeled “Array implementation / Stack interface.”"
+    "A pilha está à esquerda, com o topo acima do fundo. O vetor vertical à direita tem o primeiro elemento embaixo e o último em cima. Entre eles, uma seta para a esquerda tem o rótulo “Implementação com vetor / Interface da pilha”."
   ],
   "description": [
-    "The array’s first-to-last order matches the stack’s bottom-to-top order. Read both from the bottom up in this figure. The gray dashed cells and ellipsis above the last element are labeled “Unused array slots.”"
+    "A ordem do vetor, do primeiro ao último, corresponde à ordem da pilha, do fundo ao topo. Nesta figura, leia os dois de baixo para cima. As posições em cinza tracejado e as reticências acima do último elemento têm o rótulo “Posições não usadas do vetor”."
   ],
   "frames": [
     {
-      "announcement": "The array starts with four active elements, [1, 3, 2, 5]. The last element, 5, is the top of the stack.",
+      "announcement": "O vetor começa com quatro elementos ativos, [1, 3, 2, 5]. O último elemento, 5, é o topo da pilha.",
       "book_path": "chapter_stack_and_queue/stack.assets/array_stack_step1.png",
-      "explanation": "The array starts with four active elements, [1, 3, 2, 5] from first to last. The stack has the same order from bottom to top. The first element, 1, is the bottom, and the last element, 5, is the top. Two gray dashed empty slots and an ellipsis appear above 5.",
+      "explanation": "O vetor começa com quatro elementos ativos, [1, 3, 2, 5], do primeiro ao último. A pilha tem a mesma ordem, do fundo ao topo. O primeiro elemento, 1, é o fundo, e o último, 5, é o topo. Duas posições vazias, em cinza tracejado, e reticências aparecem acima de 5.",
       "id": "source-60",
-      "key_state": "The initial active array elements are [1, 3, 2, 5] from first to last. The first element, 1, is the bottom of the stack. The last element, 5, is the top, with unused slots above it.",
-      "title": "Initial stack: the last array element, 5, is on top"
+      "key_state": "Os elementos ativos iniciais do vetor são [1, 3, 2, 5], do primeiro ao último. O primeiro elemento, 1, é o fundo da pilha. O último elemento, 5, é o topo, com posições não usadas acima.",
+      "title": "Pilha inicial: o último elemento do vetor, 5, está no topo"
     },
     {
-      "announcement": "The call push(4) writes 4 in the empty slot at the end of the array. The last element and the top of the stack are now 4.",
+      "announcement": "A chamada push(4) grava 4 na posição vazia no final do vetor. O último elemento e o topo da pilha agora são 4.",
       "book_path": "chapter_stack_and_queue/stack.assets/array_stack_step2_push.png",
-      "explanation": "The call push(4) is labeled “Add element 4 to the end of the array” on the right. The teal 4 goes into the first empty slot above the old last element, 5. The last-element marker moves up to 4. The array now has five active elements, [1, 3, 2, 5, 4] from first to last, matching the stack from bottom to top. The first element and stack bottom are still 1. The last element and stack top are now 4, with empty space still above.",
+      "explanation": "A chamada push(4) aparece à direita com o rótulo “Adicionar o elemento 4 ao final do vetor”. O 4 verde-azulado entra na primeira posição vazia acima do antigo último elemento, 5. O marcador de último elemento sobe para 4. O vetor agora tem cinco elementos ativos, [1, 3, 2, 5, 4], do primeiro ao último, na mesma ordem da pilha, do fundo ao topo. O primeiro elemento e o fundo da pilha ainda são 1. O último elemento e o topo da pilha agora são 4, e ainda há espaço vazio acima.",
       "id": "source-61",
-      "key_state": "After push(4), the active array elements are [1, 3, 2, 5, 4] from first to last. The last element and the top of the stack are now 4.",
-      "title": "Push 4 at the end of the array"
+      "key_state": "Após push(4), os elementos ativos do vetor são [1, 3, 2, 5, 4], do primeiro ao último. O último elemento e o topo da pilha agora são 4.",
+      "title": "Empilhar 4 no final do vetor"
     },
     {
-      "announcement": "The call pop() removes and returns the last array element, 4. The last element and the top of the stack are back to 5.",
+      "announcement": "A chamada pop() remove e retorna o último elemento do vetor, 4. O último elemento e o topo da pilha voltam a ser 5.",
       "book_path": "chapter_stack_and_queue/stack.assets/array_stack_step3_pop.png",
-      "explanation": "The call pop() is labeled “Remove the last array element” on the right. It removes and returns the last element, 4. The slot that held 4 again has a gray dashed outline, and the last-element marker moves down to 5. The array is back to four active elements, [1, 3, 2, 5] from first to last, matching the stack from bottom to top. The first element and stack bottom are 1. The last element and stack top are 5.",
+      "explanation": "A chamada pop() aparece à direita com o rótulo “Remover o último elemento do vetor”. Ela remove e retorna o último elemento, 4. A posição que guardava 4 volta a ter contorno cinza tracejado, e o marcador de último elemento desce para 5. O vetor volta a ter quatro elementos ativos, [1, 3, 2, 5], do primeiro ao último, na mesma ordem da pilha, do fundo ao topo. O primeiro elemento e o fundo da pilha são 1. O último elemento e o topo da pilha são 5.",
       "id": "source-62",
-      "key_state": "After pop() removes and returns the last element, 4, the active array elements are [1, 3, 2, 5] from first to last. The last element and the top of the stack are back to 5.",
-      "title": "Pop 4 from the end of the array"
+      "key_state": "Depois que pop() remove e retorna o último elemento, 4, os elementos ativos do vetor são [1, 3, 2, 5], do primeiro ao último. O último elemento e o topo da pilha voltam a ser 5.",
+      "title": "Desempilhar 4 do final do vetor"
     }
   ],
-  "result": "In an array-based stack, a push appends an element to the end of the array and a pop removes the last element. When the array does not need to grow, both take O(1) time and the existing elements stay in place.",
+  "result": "Na pilha implementada com vetor, empilhar adiciona um elemento ao final do vetor, e desempilhar remove o último elemento. Quando o vetor não precisa crescer, as duas operações têm complexidade de tempo O(1), e os elementos existentes ficam no lugar.",
   "schema_version": 2,
-  "summary": "The end of the array serves as the top of the stack. Both pushes and pops take place at that end.",
-  "title": "Pushing and popping with an array"
+  "summary": "O final do vetor serve como topo da pilha. Empilhar e desempilhar acontecem nessa extremidade.",
+  "title": "Empilhar e desempilhar com um vetor"
 }

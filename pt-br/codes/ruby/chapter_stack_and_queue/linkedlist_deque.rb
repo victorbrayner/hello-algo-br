@@ -4,123 +4,123 @@ Created Time: 2024-04-06
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### Doubly linked list node ###
+### Nó da lista duplamente encadeada ###
 class ListNode
   attr_accessor :val
-  attr_accessor :next # Reference to the next node
-  attr_accessor :prev # Reference to the previous node
+  attr_accessor :next # Referência ao próximo nó
+  attr_accessor :prev # Referência ao nó anterior
 
-  ### Constructor ###
+  ### Construtor ###
   def initialize(val)
     @val = val
   end
 end
 
-### Deque backed by a doubly linked list ###
+### Fila dupla implementada com lista duplamente encadeada ###
 class LinkedListDeque
-  ### Get the deque size ###
+  ### Obter o tamanho da fila dupla ###
   attr_reader :size
 
-  ### Constructor ###
+  ### Construtor ###
   def initialize
-    @front = nil  # Head node (@front)
-    @rear = nil   # Tail node (@rear)
-    @size = 0     # Deque size
+    @front = nil  # Nó cabeça (@front)
+    @rear = nil   # Nó cauda (@rear)
+    @size = 0     # Tamanho da fila dupla
   end
 
-  ### Check whether the deque is empty ###
+  ### Verificar se a fila dupla está vazia ###
   def is_empty?
     size.zero?
   end
 
-  ### Add an element at either end ###
+  ### Enfileirar em qualquer das extremidades ###
   def push(num, is_front)
     node = ListNode.new(num)
-    # If the list is empty, point both @front and @rear at node
+    # Se a lista encadeada estiver vazia, fazer @front e @rear apontarem para node
     if is_empty?
       @front = @rear = node
-    # Add at the front
+    # Enfileirar no início
     elsif is_front
-      # Link node at the head of the list
+      # Adicionar node ao início da lista encadeada
       @front.prev = node
       node.next = @front
-      @front = node # Update the head
-    # Add at the rear
+      @front = node # Atualizar o nó cabeça
+    # Enfileirar no fim
     else
-      # Link node at the tail of the list
+      # Adicionar node ao final da lista encadeada
       @rear.next = node
       node.prev = @rear
-      @rear = node # Update the tail
+      @rear = node # Atualizar o nó cauda
     end
-    @size += 1 # Update the deque size
+    @size += 1 # Atualizar o tamanho da fila dupla
   end
 
-  ### Add an element at the front ###
+  ### Enfileirar no início ###
   def push_first(num)
     push(num, true)
   end
 
-  ### Add an element at the rear ###
+  ### Enfileirar no fim ###
   def push_last(num)
     push(num, false)
   end
 
-  ### Remove an element from either end ###
+  ### Desenfileirar de qualquer das extremidades ###
   def pop(is_front)
-    raise IndexError, 'Deque is empty' if is_empty?
+    raise IndexError, 'A fila dupla está vazia' if is_empty?
 
-    # When the deque contains one element, the head and tail point to the same node
+    # Quando a fila dupla tem um único elemento, a cabeça e a cauda apontam para o mesmo nó
     if @size == 1
       val = @front.val
       @front = nil
       @rear = nil
-    # Remove from the front
+    # Desenfileirar do início
     elsif is_front
-      val = @front.val # Save the head node's value
-      # Remove the head node
+      val = @front.val # Guardar o valor do nó cabeça
+      # Remover o nó cabeça
       fnext = @front.next
       fnext.prev = nil
       @front.next = nil
-      @front = fnext # Update the head
-    # Remove from the rear
+      @front = fnext # Atualizar o nó cabeça
+    # Desenfileirar do fim
     else
-      val = @rear.val # Save the tail node's value
-      # Remove the tail node
+      val = @rear.val # Guardar o valor do nó cauda
+      # Remover o nó cauda
       rprev = @rear.prev
       rprev.next = nil
       @rear.prev = nil
-      @rear = rprev # Update the tail
+      @rear = rprev # Atualizar o nó cauda
     end
-    @size -= 1 # Update the deque size
+    @size -= 1 # Atualizar o tamanho da fila dupla
 
     val
   end
 
-  ### Remove and return the front element ###
+  ### Desenfileirar do início ###
   def pop_first
     pop(true)
   end
 
-  ### Remove and return the rear element ###
+  ### Desenfileirar do fim ###
   def pop_last
     pop(false)
   end
 
-  ### Peek at the front element ###
+  ### Consultar o elemento do início ###
   def peek_first
-    raise IndexError, 'Deque is empty' if is_empty?
+    raise IndexError, 'A fila dupla está vazia' if is_empty?
 
     @front.val
   end
 
-  ### Peek at the rear element ###
+  ### Consultar o elemento do fim ###
   def peek_last
-    raise IndexError, 'Deque is empty' if is_empty?
+    raise IndexError, 'A fila dupla está vazia' if is_empty?
 
     @rear.val
   end
 
-  ### Return an array for printing ###
+  ### Retornar um vetor para impressão ###
   def to_array
     node = @front
     res = Array.new(size, 0)
@@ -132,38 +132,38 @@ class LinkedListDeque
   end
 end
 
-### Driver code ###
+### Código de teste ###
 if __FILE__ == $0
-  # Initialize the deque
+  # Inicializar a fila dupla
   deque = LinkedListDeque.new
   deque.push_last(3)
   deque.push_last(2)
   deque.push_last(5)
   puts "deque = #{deque.to_array}"
 
-  # Peek at the front and rear elements
+  # Consultar os elementos do início e do fim
   peek_first = deque.peek_first
-  puts "Front element (peek_first) = #{peek_first}"
+  puts "Elemento do início (peek_first) = #{peek_first}"
   peek_last = deque.peek_last
-  puts "Rear element (peek_last) = #{peek_last}"
+  puts "Elemento do fim (peek_last) = #{peek_last}"
 
-  # Add elements to the deque
+  # Enfileirar elementos
   deque.push_last(4)
-  puts "After adding 4 at the rear, deque = #{deque.to_array}"
+  puts "Após enfileirar 4 no fim, deque = #{deque.to_array}"
   deque.push_first(1)
-  puts "After adding 1 at the front, deque = #{deque.to_array}"
+  puts "Após enfileirar 1 no início, deque = #{deque.to_array}"
 
-  # Remove elements from both ends
+  # Desenfileirar elementos das duas extremidades
   pop_last = deque.pop_last
-  puts "Removed from the rear = #{pop_last}, deque after removal = #{deque.to_array}"
+  puts "Desenfileirado do fim = #{pop_last}, após a remoção, deque = #{deque.to_array}"
   pop_first = deque.pop_first
-  puts "Removed from the front = #{pop_first}, deque after removal = #{deque.to_array}"
+  puts "Desenfileirado do início = #{pop_first}, após a remoção, deque = #{deque.to_array}"
 
-  # Get the deque size
+  # Obter o tamanho da fila dupla
   size = deque.size
-  puts "Deque size = #{size}"
+  puts "Tamanho da fila dupla = #{size}"
 
-  # Check whether the deque is empty
+  # Verificar se a fila dupla está vazia
   is_empty = deque.is_empty?
-  puts "Deque is empty = #{is_empty}"
+  puts "A fila dupla está vazia = #{is_empty}"
 end

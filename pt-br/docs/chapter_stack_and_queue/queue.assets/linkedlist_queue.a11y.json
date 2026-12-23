@@ -19,39 +19,39 @@
     }
   },
   "context": [
-    "The queue is on the left and the vertical singly linked list is on the right. The label between them reads “Linked list implementation / Queue interface.” Both run from front to rear down the page. The list’s next arrows point down, with the head at the front of the queue and the tail at the rear."
+    "A fila está à esquerda, e a lista simplesmente encadeada, na vertical, à direita. O rótulo entre elas diz “Implementação com lista encadeada / Interface da fila”. As duas vão do início ao fim, de cima para baixo. As setas next da lista apontam para baixo; a cabeça corresponde ao início da fila, e a cauda, ao fim."
   ],
   "description": [
-    "Nodes can be added only at the tail of the list and removed only from the head. In the initial view, the arrow beside the front points up and out of the queue. The arrow beside the rear points up into the queue from below."
+    "Só é possível adicionar nós na cauda da lista e removê-los da cabeça. No quadro inicial, a seta ao lado do início aponta para cima e para fora da fila. A seta ao lado do fim aponta para cima, entrando na fila por baixo."
   ],
   "frames": [
     {
-      "announcement": "The initial queue has four elements, [1, 3, 2, 5]. Head node 1 is at the front and tail node 5 is at the rear.",
+      "announcement": "A fila inicial tem quatro elementos, [1, 3, 2, 5]. O nó cabeça 1 está no início e o nó cauda 5 está no fim.",
       "book_path": "chapter_stack_and_queue/queue.assets/linkedlist_queue_step1.png",
-      "explanation": "The initial list is 1 → 3 → 2 → 5, corresponding to the four-element queue [1, 3, 2, 5]. Node 1 is both the head and the front. Node 5 is both the tail and the rear.",
+      "explanation": "A lista inicial é 1 → 3 → 2 → 5, correspondente à fila de quatro elementos [1, 3, 2, 5]. O nó 1 é a cabeça e também o início. O nó 5 é a cauda e também o fim.",
       "id": "source-64",
-      "key_state": "The initial queue is [1, 3, 2, 5] from front to rear. The list runs 1 → 3 → 2 → 5 from head to tail. Head node 1 is the front and tail node 5 is the rear.",
-      "title": "Initial queue: out at the head, in at the tail"
+      "key_state": "A fila inicial é [1, 3, 2, 5], do início ao fim. A lista é 1 → 3 → 2 → 5, da cabeça à cauda. O nó cabeça 1 é o início e o nó cauda 5 é o fim.",
+      "title": "Fila inicial: saída pela cabeça, entrada pela cauda"
     },
     {
-      "announcement": "The call push(4) adds node 4 at the end of the list. Node 4 becomes the tail of the list and the rear of the queue.",
+      "announcement": "A chamada push(4) adiciona o nó 4 ao final da lista. O nó 4 passa a ser a cauda da lista e o fim da fila.",
       "book_path": "chapter_stack_and_queue/queue.assets/linkedlist_queue_step2_push.png",
-      "explanation": "The call push(4) is labeled “Add node 4 to the end of the list” on the right. The old tail, 5, now points to the new teal node, 4, directly below it. The tail marker moves down to 4. The list now runs 1 → 3 → 2 → 5 → 4, the same order as the five elements in the queue from front to rear. The head and front are still 1. The tail and rear are now 4.",
+      "explanation": "A chamada push(4) aparece à direita com o rótulo “Adicionar o nó 4 ao final da lista”. A antiga cauda, 5, agora aponta para o novo nó verde-azulado, 4, logo abaixo. O marcador da cauda desce para 4. A lista agora é 1 → 3 → 2 → 5 → 4, na mesma ordem dos cinco elementos da fila, do início ao fim. A cabeça e o início ainda são 1. A cauda e o fim agora são 4.",
       "id": "source-65",
-      "key_state": "After push(4), the queue is [1, 3, 2, 5, 4] and the list is 1 → 3 → 2 → 5 → 4. The front is still 1, and the new tail node, 4, is the rear.",
-      "title": "Enqueue 4 at the tail"
+      "key_state": "Após push(4), a fila é [1, 3, 2, 5, 4] e a lista é 1 → 3 → 2 → 5 → 4. O início ainda é 1, e o novo nó cauda, 4, é o fim.",
+      "title": "Enfileirar 4 na cauda"
     },
     {
-      "announcement": "The call pop() removes head node 1. Node 3 becomes the head and front, leaving the queue [3, 2, 5, 4].",
+      "announcement": "A chamada pop() remove o nó cabeça 1. O nó 3 passa a ser a cabeça e o início, e a fila fica [3, 2, 5, 4].",
       "book_path": "chapter_stack_and_queue/queue.assets/linkedlist_queue_step3_pop.png",
-      "explanation": "The call pop() is labeled “Remove the head node” on the right. It removes and returns 1. The head marker moves down to its successor, 3. The list now runs 3 → 2 → 5 → 4, the same order as the four elements in the queue from front to rear. The head and front are now 3. The teal node, 4, is still the tail and rear.",
+      "explanation": "A chamada pop() aparece à direita com o rótulo “Remover o nó cabeça”. Ela remove e retorna 1. O marcador da cabeça desce para o sucessor, 3. A lista agora é 3 → 2 → 5 → 4, na mesma ordem dos quatro elementos da fila, do início ao fim. A cabeça e o início agora são 3. O nó verde-azulado, 4, ainda é a cauda e o fim.",
       "id": "source-66",
-      "key_state": "After pop() removes head node 1, the queue is [3, 2, 5, 4] and the list is 3 → 2 → 5 → 4. Head node 3 is the new front, and 4 is still the tail.",
-      "title": "Dequeue 1 from the head"
+      "key_state": "Depois que pop() remove o nó cabeça 1, a fila é [3, 2, 5, 4] e a lista é 3 → 2 → 5 → 4. O nó cabeça 3 é o novo início, e 4 ainda é a cauda.",
+      "title": "Desenfileirar 1 da cabeça"
     }
   ],
-  "result": "With references to both the head and the tail, enqueueing at the tail and dequeueing from the head change only local references. Both take O(1) time.",
+  "result": "Com referências à cabeça e à cauda, enfileirar na cauda e desenfileirar da cabeça alteram apenas referências locais. As duas operações têm complexidade de tempo O(1).",
   "schema_version": 2,
-  "summary": "The head of a singly linked list serves as the front of the queue, and the tail serves as the rear. Elements enter at the tail and leave from the head.",
-  "title": "Enqueueing and dequeueing with a linked list"
+  "summary": "A cabeça de uma lista simplesmente encadeada serve como início da fila, e a cauda, como fim. Os elementos entram pela cauda e saem pela cabeça.",
+  "title": "Enfileirar e desenfileirar com uma lista encadeada"
 }
