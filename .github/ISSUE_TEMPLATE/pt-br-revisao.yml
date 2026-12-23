@@ -1,0 +1,67 @@
+name: Revisão da tradução (pt-BR)
+description: Aponte um problema ou sugira uma melhoria na edição em português.
+title: "[pt-BR] "
+labels: ["pt-br"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por revisar a tradução! Abra **uma issue para cada problema** e complete o título com um resumo, como `[pt-BR] Pilhas: frase confusa sobre desempilhar`.
+
+        Antes, veja se alguém já apontou o mesmo problema. A issue é pública: não inclua dados pessoais.
+
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: Copie o endereço da página em https://helloalgobr.netlify.app
+      placeholder: https://helloalgobr.netlify.app/chapter_stack_and_queue/stack/
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de problema
+      options:
+        - Texto confuso ou pouco natural
+        - Sentido errado ou conteúdo incorreto
+        - Termo técnico
+        - Gramática, ortografia ou digitação
+        - Figura, tabela ou fórmula
+        - Código, comentário ou saída do programa
+        - Acessibilidade (leitor de tela, teclado, contraste)
+        - Site (link, layout, navegação)
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: trecho
+    attributes:
+      label: Como está
+      description: Copie o trecho exato da página. Se não for texto, descreva o que você vê e onde.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Como poderia ficar
+      description: Opcional. Se não souber como corrigir, deixe em branco.
+
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por quê?
+      description: O que você entendeu, o que ficou em dúvida ou qual fonte você consultou.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: licenca
+    attributes:
+      label: Licença
+      options:
+        - label: Concordo em licenciar a minha sugestão sob CC BY-NC-SA 4.0.
+          required: true

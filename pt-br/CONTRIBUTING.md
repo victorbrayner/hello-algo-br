@@ -2,6 +2,14 @@
 
 Obrigado por ajudar a traduzir o *Hello Algorithms*. O objetivo é um texto correto, claro e agradável para quem está aprendendo.
 
+## Revisar sem programar
+
+Você não precisa usar Git para ajudar, só de uma conta no GitHub. Leia uma página em <https://helloalgobr.netlify.app> e, ao encontrar um problema, [abra uma issue de revisão](https://github.com/victorbrayner/hello-algo-br/issues/new?template=pt-br-revisao.yml).
+
+- Abra uma issue para cada problema.
+- Dúvidas também valem: se um trecho não ficou claro para você, o texto pode melhorar.
+- Os termos seguem o [glossário](GLOSSARIO.md). Se discordar de um deles, explique o motivo.
+
 ## Fontes
 
 - Traduza a partir do inglês (`en/`) e confira o sentido no chinês (`docs/` e `codes/`). **O chinês é a referência.**
