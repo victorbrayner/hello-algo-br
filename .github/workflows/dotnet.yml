@@ -24,6 +24,11 @@ on:
       - "pt-br/codes/csharp/**/*.cs"
   workflow_dispatch:
 
+# A new push to a pull request cancels the previous run
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     name: .NET ${{ matrix.dotnet-version }} on ${{ matrix.os }}
